@@ -532,7 +532,7 @@ function downloadAll(){
 @media (max-width:820px){#housePad{left:10px;right:10px;width:auto;bottom:8px;}}
 </style>
 <script>
-window.HOUSE = { filePrefix:"Resistance_orale", title:"La Résistance française — préparation orale" };
+window.HOUSE = { noPad:true, filePrefix:"Resistance_orale", title:"La Résistance française — préparation orale" };
 (function () {
   "use strict";
   var CFG = window.HOUSE || {};
@@ -550,7 +550,7 @@ window.HOUSE = { filePrefix:"Resistance_orale", title:"La Résistance française
     var bar = document.createElement('div');
     bar.id = 'houseNameBar';
     bar.innerHTML =
-      '<label for="houseName">Votre nom / Your name — obligatoire pour télécharger votre travail</label>' +
+      '<label for="houseName">Your name (optional) — it goes on your downloaded work</label>' +
       '<input type="text" id="houseName" placeholder="Prénom et nom — ex. Léa Martin" autocomplete="name" maxlength="60">' +
       '<div id="houseNameWarn">⚠ Écrivez votre nom avant de télécharger : il apparaîtra en tête du fichier.</div>';
     var host = document.querySelector('main, .page, .container, .wrap, body');
@@ -577,7 +577,7 @@ window.HOUSE = { filePrefix:"Resistance_orale", title:"La Résistance française
     if (!b || b.id === 'housePadToggle') return;
     var t = (b.textContent || '').toLowerCase();
     if (!/t[ée]l[ée]charg|download|export|\.txt|\.pdf/.test(t)) return;
-    if (!studentName()) { e.preventDefault(); e.stopImmediatePropagation(); demandName(); }
+    /* name optional (Dec 2026): no block on download */
     else { var w = document.getElementById('houseNameWarn'); if (w) w.style.display = 'none'; }
   }, true);
 
@@ -644,7 +644,7 @@ window.HOUSE = { filePrefix:"Resistance_orale", title:"La Résistance française
 
     btn.addEventListener('click', function () {
       var name = studentName();
-      if (!name) { demandName(); return; }
+      if (!name) name = '(no name)';
       var L = [], now = new Date();
       L.push((CFG.title || document.title).toUpperCase());
       L.push(''.padEnd(64, '='));

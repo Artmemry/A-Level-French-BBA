@@ -1,226 +1,171 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>French Writing Accuracy Bootcamp</title>
+<title>Précision écrite — L'Étranger et La Haine</title>
 <style>
-  body {font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px;}
-  h1, h2 {color: #2c3e50;}
-  .section {margin-bottom: 2em; border: 1px solid #ccc; border-radius: 8px; padding: 1em;}
-  .prompt {font-weight: bold;}
-  .gap {width: 100px; padding: 3px;}
-  .feedback {margin-left: 8px; font-weight: bold;}
-  .correct {color: green;}
-  .incorrect {color: red;}
-  #summary {margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 5px;}
-  button {padding: 8px 18px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;}
-  button:hover {background: #0056b3;}
-  #printout {display: none;}
-  @media print {
-    #summary, #printBtn, button {display: none !important;}
-    #printout {display: block !important;}
-  }
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C0142E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.75;padding:24px 16px 150px}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 4px}
+  .focus{font-size:.95rem;color:var(--soft);margin:0 0 10px}
+  .rule{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.95rem;margin:0 0 12px}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:6px 12px;margin:0 0 12px;font-size:.95rem}
+  .bank b{color:var(--bleu)}
+  p.txt{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:9.5em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6em} input.g.xs{width:4em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  .hint{color:var(--soft);font-size:.9em}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  p.txt .bba-tip{display:inline!important;margin:0 4px 0 2px!important;font-size:.82em!important;line-height:1.4;background:#F3F6FB;padding:1px 6px!important;border-radius:4px}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:10px;min-height:120px;background:#fff;color:inherit}
 </style>
 </head>
 <body>
-<h1>French Writing Accuracy Bootcamp</h1>
-<p>
-  <strong>Instructions :</strong> Remplissez chaque case. Appuyez sur <b>Entrée</b> ou cliquez sur <b>Vérifier</b> pour chaque section.<br>
-  Feedback immédiat. À la fin, imprimez ou téléchargez vos erreurs pour révision.
-</p>
+<div class="wrap">
+  <h1>Précision écrite — L'Étranger et La Haine</h1>
+  <p class="sub">Paper 2 accuracy bootcamp · the slips that cost marks in essays, practised on the two works</p>
 
-<!-- VERBS -->
-<div class="section" id="verbs">
-  <h2>Verbes : Conjugaisons et Accord</h2>
-  <div class="exercise"><span class="prompt">1. Hier, il ___ (aller) à l’école.</span> <input class="gap" data-answer="est allé,est alle" /></div>
-  <div class="exercise"><span class="prompt">2. Nous ___ (faire) nos devoirs chaque soir.</span> <input class="gap" data-answer="faisons" /></div>
-  <div class="exercise"><span class="prompt">3. Elle ___ (prendre) le bus ce matin.</span> <input class="gap" data-answer="a pris" /></div>
-  <div class="exercise"><span class="prompt">4. Vous ___ (être) en retard hier.</span> <input class="gap" data-answer="avez été,avez ete" /></div>
-  <div class="exercise"><span class="prompt">5. Ils ___ (venir) à la fête ?</span> <input class="gap" data-answer="sont venus" /></div>
-  <div class="exercise"><span class="prompt">6. Je ___ (voir) Marie hier.</span> <input class="gap" data-answer="ai vu" /></div>
-  <div class="exercise"><span class="prompt">7. Elle ___ (finir) ses devoirs.</span> <input class="gap" data-answer="a fini" /></div>
-  <div class="exercise"><span class="prompt">8. Nous ___ (avoir) un problème.</span> <input class="gap" data-answer="avons eu" /></div>
-  <div class="exercise"><span class="prompt">9. Tu ___ (dire) la vérité ?</span> <input class="gap" data-answer="as dit" /></div>
-  <div class="exercise"><span class="prompt">10. Il ___ (pouvoir) sortir hier soir.</span> <input class="gap" data-answer="a pu" /></div>
+  <div class="intro">
+    Six short texts about <em>L'Étranger</em> and <em>La Haine</em>. Each one trains one family of errors that examiners see again and again.
+    Type the missing words, then press <b>Check my answers</b> in the bar at the bottom: you get a clue first and the answer only after a second try, with the reason.
+    The verb or adjective to use is given in brackets just before each box.
+  </div>
+
+  <!-- 1 -->
+  <section>
+    <h2>1. Le passé composé : <em>être</em> ou <em>avoir</em> ?</h2>
+    <p class="focus">L'Étranger, première partie — the days before the beach</p>
+    <div class="rule">Verbs of movement and change of state (aller, venir, arriver, partir, rester, mourir…) and all reflexive verbs take <b>être</b>; the others take <b>avoir</b>.</div>
+    <p class="txt">« Aujourd'hui, maman est morte. » Après le télégramme de l'asile, Meursault
+      <span class="hint">(prendre)</span> <input class="g" data-answer="a pris" data-why="prendre takes avoir: il a pris."> l'autobus à deux heures et il
+      <span class="hint">(arriver)</span> <input class="g" data-answer="est arrivé" data-why="arriver is a verb of movement: être, so est arrivé."> à Marengo dans l'après-midi.
+      Pendant la veillée, il <span class="hint">(boire)</span> <input class="g" data-answer="a bu" data-why="boire takes avoir; irregular participle bu."> un café au lait et il
+      <span class="hint">(fumer)</span> <input class="g" data-answer="a fumé" data-why="fumer takes avoir: a fumé."> une cigarette devant le cercueil de sa mère.
+      Les amis de maman <span class="hint">(venir)</span> <input class="g" data-answer="sont venus" data-why="venir takes être; the subject is masculine plural (les amis), so venus."> s'asseoir en face de lui.</p>
+    <p class="txt">Le lendemain de l'enterrement, Meursault <span class="hint">(aller)</span> <input class="g" data-answer="est allé" data-why="aller takes être: est allé (Meursault is masculine)."> se baigner au port, où il
+      <span class="hint">(retrouver)</span> <input class="g" data-answer="a retrouvé" data-why="retrouver takes avoir: a retrouvé."> Marie Cardona. Le soir, ils
+      <span class="hint">(voir)</span> <input class="g" data-answer="ont vu" data-why="voir takes avoir; irregular participle vu."> un film de Fernandel et Marie
+      <span class="hint">(rester)</span> <input class="g" data-answer="est restée" data-why="rester takes être; Marie is feminine, so restée with -e."> chez lui.
+      Quelques jours plus tard, son voisin Raymond lui <span class="hint">(demander)</span> <input class="g" data-answer="a demandé" data-why="demander takes avoir: a demandé."> d'écrire une lettre à sa maîtresse.</p>
+    <p class="txt">Un dimanche, les trois amis <span class="hint">(partir)</span> <input class="g" data-answer="sont partis" data-why="partir takes être; masculine plural (a mixed group) gives partis."> pour le cabanon de Masson, au bord de la mer.
+      Marie <span class="hint">(se baigner)</span> <input class="g" data-answer="s'est baignée | s’est baignée" data-why="se baigner is reflexive, so être; Marie is feminine: baignée."> avec Meursault.</p>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2. L'accord du participe passé</h2>
+    <p class="focus">L'Étranger, from the beach to the trial</p>
+    <div class="rule">With <b>être</b>, the participle agrees with the subject. With <b>avoir</b>, it agrees only with a direct object placed <b>before</b> the verb (que, la, les…).</div>
+    <p class="txt">Sur la plage, Raymond est <span class="hint">(revenir)</span> <input class="g" data-answer="revenu" data-why="être: agrees with Raymond, masculine singular, so revenu with no ending."> blessé au bras par le couteau d'un Arabe.
+      La lettre que Meursault a <span class="hint">(écrire)</span> <input class="g" data-answer="écrite" data-why="avoir + direct object before the verb: que = la lettre (feminine singular), so écrite."> pour Raymond sera retenue contre lui au procès.
+      Les coups que Raymond a <span class="hint">(donner)</span> <input class="g" data-answer="donnés" data-why="que = les coups, masculine plural, placed before avoir: donnés."> à sa maîtresse avaient déjà
+      <span class="hint">(attirer)</span> <input class="g" data-answer="attiré" data-why="the direct object (l'attention) comes after the verb: no agreement, attiré."> l'attention de la police.</p>
+    <p class="txt">Après le premier coup de feu, Meursault a tiré quatre autres balles sur le corps inerte. Ces quatre balles, il les a
+      <span class="hint">(tirer)</span> <input class="g" data-answer="tirées" data-why="les = ces quatre balles, feminine plural, placed before avoir: tirées."> « comme quatre coups brefs » frappés sur la porte du malheur.
+      Au procès, les témoins se sont <span class="hint">(se succéder)</span> <input class="g" data-answer="succédé" data-why="se succéder: the se is an indirect object (succéder à quelqu'un), so no agreement: succédé."> à la barre.
+      Marie est <span class="hint">(partir)</span> <input class="g" data-answer="partie" data-why="partir takes être; Marie is feminine: partie."> en larmes.
+      La plaidoirie que l'avocat a <span class="hint">(prononcer)</span> <input class="g" data-answer="prononcée" data-why="que = la plaidoirie, feminine singular, before avoir: prononcée."> n'a pas sauvé Meursault.</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3. Les accords de l'adjectif</h2>
+    <p class="focus">La Haine — portraits and places</p>
+    <div class="rule">The adjective takes the gender and number of its noun. Watch the irregular feminines: -eux → -euse, -if → -ive, -el → -elle, long → longue, blanc → blanche.</div>
+    <p class="txt">Le film commence au lendemain d'une nuit d'émeutes très
+      <span class="hint">(violent)</span> <input class="g" data-answer="violentes" data-why="émeutes is feminine plural: violentes.">.
+      Abdel, un jeune de la cité, est à l'hôpital dans un état
+      <span class="hint">(grave)</span> <input class="g" data-answer="grave" data-why="grave has the same form in masculine and feminine; état is masculine singular: grave."> après une bavure policière.
+      Vinz rêve d'une vengeance <span class="hint">(sanglant)</span> <input class="g" data-answer="sanglante" data-why="vengeance is feminine singular: sanglante."> ; Saïd reste
+      <span class="hint">(bavard)</span> <input class="g" data-answer="bavard" data-why="Saïd is masculine singular: bavard."> et provocateur, tandis qu'Hubert, dont la salle de boxe a été incendiée, se montre plus
+      <span class="hint">(réfléchi)</span> <input class="g" data-answer="réfléchi" data-why="Hubert, masculine singular: réfléchi.">.</p>
+    <p class="txt">Pendant leur <span class="hint">(long)</span> <input class="g" data-answer="longue" data-why="nuit is feminine singular; long → longue."> nuit à Paris, les trois amis se sentent
+      <span class="hint">(exclu)</span> <input class="g" data-answer="exclus" data-why="les trois amis, masculine plural: exclus (exclu + s)."> : les rues sont
+      <span class="hint">(désert)</span> <input class="g" data-answer="désertes" data-why="rues, feminine plural: désertes.">, les policiers du commissariat se montrent
+      <span class="hint">(brutal)</span> <input class="g" data-answer="brutaux" data-why="policiers, masculine plural; -al → -aux: brutaux."> avec Hubert et Saïd.
+      Les images, en noir et blanc, rendent la cité encore plus
+      <span class="hint">(gris)</span> <input class="g" data-answer="grise" data-why="cité, feminine singular: grise.">.
+      La scène finale est d'une ironie <span class="hint">(cruel)</span> <input class="g" data-answer="cruelle" data-why="ironie, feminine singular; -el → -elle: cruelle.">.</p>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4. Prépositions et articles contractés</h2>
+    <p class="focus">La Haine — twenty-four hours, from the cité to Paris and back</p>
+    <div class="rule">à + le → <b>au</b>, à + les → <b>aux</b>, de + le → <b>du</b>, de + les → <b>des</b>. Use <b>à</b> before a city, <b>chez</b> before a person, <b>dans</b> for "inside".</div>
+    <div class="bank">Word bank: <b>au · d' · à · chez · dans · à · de la · au · à · dans</b></div>
+    <p class="txt">Vinz, Saïd et Hubert vivent <input class="g s" data-answer="dans" data-why="dans = inside a place: dans une cité."> une cité de la banlieue parisienne.
+      Vinz a trouvé le revolver qu'un policier a perdu pendant les émeutes et il pense sans cesse
+      <input class="g s" data-answer="au" data-why="penser à + le revolver → au revolver."> revolver.
+      Les trois amis prennent le train pour aller <input class="g s" data-answer="à" data-why="à before a city: à Paris."> Paris, où ils montent
+      <input class="g s" data-answer="chez" data-why="chez before a person: chez Astérix."> Astérix, qui doit de l'argent à Saïd.</p>
+    <p class="txt">Hubert et Saïd sont emmenés <input class="g s" data-answer="au" data-why="à + le commissariat → au commissariat."> commissariat, où des policiers les humilient.
+      Ils ratent le dernier train et passent la nuit <input class="g s" data-answer="dans" data-why="dans les rues = in the streets."> les rues de Paris.
+      Sur un écran géant, ils apprennent la mort <input class="g xs" data-answer="d'|d’" data-why="de + Abdel: elision before a vowel, d'Abdel."> Abdel.
+      Au matin, ils reviennent <input class="g s" data-answer="à" data-why="revenir à + la cité: à la cité (no contraction with la)."> la cité et Vinz donne le revolver
+      <input class="g s" data-answer="à" data-why="donner quelque chose à quelqu'un: à Hubert."> Hubert.
+      Le film parle <input class="g s" data-answer="de la" data-why="parler de + la violence: de la (no contraction with la)."> violence policière autant que de la violence des jeunes.</p>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5. Les homophones dans la dissertation</h2>
+    <p class="focus">An essay paragraph on L'Étranger — choose the right spelling</p>
+    <div class="rule">Swap test: <b>a</b> = avait, <b>à</b> = preposition · <b>est</b> = était, <b>et</b> = and · <b>son</b> = mon, <b>sont</b> = étaient · <b>ou</b> = ou bien, <b>où</b> = place or time · <b>sa</b> = ma, <b>ça</b> = cela · <b>c'est</b> = it is, <b>s'est</b> = reflexive · <b>ces</b> = these, <b>ses</b> = his/her · <b>ce</b> + noun, <b>se</b> + verb.</div>
+    <p class="txt">Meursault ne pleure pas à l'enterrement de
+      <span class="hint">(sa/ça)</span> <input class="g xs" data-answer="sa" data-why="sa mère = ma mère: possessive."> mère, et
+      <span class="hint">(sa/ça)</span> <input class="g xs" data-answer="ça" data-why="ça = cela: pronoun."> choque le tribunal.
+      Le procureur <span class="hint">(c'est/s'est)</span> <input class="g s" data-answer="s'est|s’est" data-why="se servir: reflexive verb, so s'est servi."> servi de
+      <span class="hint">(ce/se)</span> <input class="g xs" data-answer="ce" data-why="ce + noun: ce détail."> détail pour faire de lui un monstre.
+      Meursault ne <span class="hint">(ce/se)</span> <input class="g xs" data-answer="se" data-why="se + verb: se défend (se défendre)."> défend pas :
+      <span class="hint">(ces/ses)</span> <input class="g xs" data-answer="ses" data-why="ses réponses = his answers."> réponses sont honnêtes, mais elles le condamnent.</p>
+    <p class="txt">Il <span class="hint">(a/à)</span> <input class="g xs" data-answer="a" data-why="a = avait: il avait tué."> tué un homme
+      <span class="hint">(a/à)</span> <input class="g xs" data-answer="à" data-why="à cause de: preposition."> cause du soleil, dit-il.
+      Il <span class="hint">(et/est)</span> <input class="g xs" data-answer="est" data-why="est = était: il était condamné."> condamné à mort
+      <span class="hint">(et/est)</span> <input class="g xs" data-answer="et" data-why="et = and."> il refuse de voir l'aumônier.
+      Dans la cellule <span class="hint">(ou/où)</span> <input class="g xs" data-answer="où" data-why="où = where: la cellule où il attend."> il attend l'exécution, il comprend que
+      <span class="hint">(c'est/s'est)</span> <input class="g s" data-answer="c'est|c’est" data-why="c'est = it is (cela est)."> le monde qui est absurde.
+      Raymond et Masson <span class="hint">(son/sont)</span> <input class="g s" data-answer="sont" data-why="sont = étaient: verb être."> venus témoigner, mais les jurés gardent
+      <span class="hint">(leur/leurs)</span> <input class="g s" data-answer="leurs" data-why="leurs préjugés: plural noun, so leurs with -s."> préjugés.</p>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2>6. Le présent de l'analyse</h2>
+    <p class="focus">Essay sentences on both works — irregular verbs in the present</p>
+    <div class="rule">Literary analysis is written in the present. These irregular verbs appear in almost every essay.</div>
+    <p class="txt">Camus <span class="hint">(faire)</span> <input class="g" data-answer="fait" data-why="faire: il fait."> de Meursault un étranger à la société.
+      Le lecteur <span class="hint">(voir)</span> <input class="g" data-answer="voit" data-why="voir: il voit."> le monde à travers ses yeux, mais il ne
+      <span class="hint">(savoir)</span> <input class="g" data-answer="sait" data-why="savoir: il sait."> jamais ce qu'il ressent vraiment.
+      Au procès, Meursault <span class="hint">(dire)</span> <input class="g" data-answer="dit" data-why="dire: il dit."> la vérité, et les jurés le
+      <span class="hint">(condamner)</span> <input class="g" data-answer="condamnent" data-why="condamner, third person plural: ils condamnent."> pour cela.</p>
+    <p class="txt">Dans <em>La Haine</em>, Kassovitz <span class="hint">(mettre)</span> <input class="g" data-answer="met" data-why="mettre: il met (en scène)."> en scène vingt-quatre heures de la vie de trois jeunes.
+      La caméra <span class="hint">(suivre)</span> <input class="g" data-answer="suit" data-why="suivre: elle suit."> Vinz, Saïd et Hubert, qui ne
+      <span class="hint">(pouvoir)</span> <input class="g" data-answer="peuvent" data-why="pouvoir, third person plural: ils peuvent."> pas échapper à la spirale de la violence.
+      Vinz <span class="hint">(vouloir)</span> <input class="g" data-answer="veut" data-why="vouloir: il veut."> venger Abdel ; Hubert, lui,
+      <span class="hint">(croire)</span> <input class="g" data-answer="croit" data-why="croire: il croit."> que « la haine attire la haine ».
+      Les spectateurs <span class="hint">(comprendre)</span> <input class="g" data-answer="comprennent" data-why="comprendre, third person plural: ils comprennent (double n)."> dès le début que la chute est inévitable.</p>
+  </section>
+
+  <section class="defi">
+    <h2>Défi</h2>
+    <p class="txt">Écrivez trois phrases sur un moment clé de <em>L'Étranger</em> ou de <em>La Haine</em> : une au passé composé avec <em>être</em> (et l'accord), une avec un complément d'objet placé avant <em>avoir</em> (et l'accord), une au présent de l'analyse.</p>
+    <textarea data-model="Le dimanche, Meursault et Marie sont allés chez Masson, au bord de la mer. Les balles que Meursault a tirées sur l'Arabe scellent son destin. Camus montre ainsi qu'un geste absurde peut décider d'une vie."
+      data-ideas="être + agreement::sont allés|est allée|sont partis|est revenue|sont revenus|est morte|sont venus|est restée|est arrivée|sont arrivés;direct object before avoir::que|qu'|les a|l'a|la a;present of analysis::montre|fait|met|révèle|souligne|suit|dénonce"
+      placeholder="Vos trois phrases…"></textarea>
+  </section>
 </div>
-
-<!-- AGREEMENTS -->
-<div class="section" id="agreements">
-  <h2>Accords : Genre et Nombre</h2>
-  <div class="exercise"><span class="prompt">11. Elle est très ___ (heureux).</span> <input class="gap" data-answer="heureuse" /></div>
-  <div class="exercise"><span class="prompt">12. Les filles sont ___ (intelligent).</span> <input class="gap" data-answer="intelligentes" /></div>
-  <div class="exercise"><span class="prompt">13. Il a deux ___ (sœur).</span> <input class="gap" data-answer="sœurs,soeurs" /></div>
-  <div class="exercise"><span class="prompt">14. Les ___ (animal) sont dans la ferme.</span> <input class="gap" data-answer="animaux" /></div>
-  <div class="exercise"><span class="prompt">15. Marie et Sophie sont ___ (petit).</span> <input class="gap" data-answer="petites" /></div>
-  <div class="exercise"><span class="prompt">16. Paul est ___ (vieux).</span> <input class="gap" data-answer="vieux" /></div>
-  <div class="exercise"><span class="prompt">17. Les maisons sont ___ (blanc).</span> <input class="gap" data-answer="blanches" /></div>
-  <div class="exercise"><span class="prompt">18. C’est une ___ (beau) histoire.</span> <input class="gap" data-answer="belle" /></div>
-  <div class="exercise"><span class="prompt">19. Mes parents sont très ___ (gentil).</span> <input class="gap" data-answer="gentils" /></div>
-  <div class="exercise"><span class="prompt">20. Elle a acheté des robes ___ (bleu).</span> <input class="gap" data-answer="bleues" /></div>
-</div>
-
-<!-- ARTICLES & PREPOSITIONS -->
-<div class="section" id="articles">
-  <h2>Articles et Prépositions</h2>
-  <div class="exercise"><span class="prompt">21. Il va ___ école tous les jours.</span> <input class="gap" data-answer="à l',a l'" /></div>
-  <div class="exercise"><span class="prompt">22. Elle habite ___ Paris.</span> <input class="gap" data-answer="à,a" /></div>
-  <div class="exercise"><span class="prompt">23. Nous allons ___ cinéma ce soir.</span> <input class="gap" data-answer="au" /></div>
-  <div class="exercise"><span class="prompt">24. Je parle ___ professeur.</span> <input class="gap" data-answer="au,à l',a l',a u" /></div>
-  <div class="exercise"><span class="prompt">25. Il a ___ amis en Espagne.</span> <input class="gap" data-answer="des" /></div>
-  <div class="exercise"><span class="prompt">26. Elle revient ___ vacances.</span> <input class="gap" data-answer="de" /></div>
-  <div class="exercise"><span class="prompt">27. Il est parti ___ matin.</span> <input class="gap" data-answer="ce" /></div>
-  <div class="exercise"><span class="prompt">28. Je vais ___ supermarché.</span> <input class="gap" data-answer="au" /></div>
-  <div class="exercise"><span class="prompt">29. Elle parle ___ sa sœur tous les jours.</span> <input class="gap" data-answer="à,a" /></div>
-  <div class="exercise"><span class="prompt">30. Il a acheté ___ pommes.</span> <input class="gap" data-answer="des" /></div>
-</div>
-
-<!-- HOMOPHONES & CONFUSABLES -->
-<div class="section" id="homophones">
-  <h2>Homophones et Pièges Classiques</h2>
-  <div class="exercise"><span class="prompt">31. ___ va à la plage. (sa/ça)</span> <input class="gap" data-answer="ça,ca" /></div>
-  <div class="exercise"><span class="prompt">32. ___ maison est grande. (sa/ça)</span> <input class="gap" data-answer="sa" /></div>
-  <div class="exercise"><span class="prompt">33. Il ___ fait mal au bras. (c’est/s’est)</span> <input class="gap" data-answer="s'est,sest" /></div>
-  <div class="exercise"><span class="prompt">34. ___ est mon frère. (c’est/s’est)</span> <input class="gap" data-answer="c'est,cest" /></div>
-  <div class="exercise"><span class="prompt">35. Elle ___ lavée. (s’est/c’est)</span> <input class="gap" data-answer="s'est,sest" /></div>
-  <div class="exercise"><span class="prompt">36. ___ livre est intéressant. (ce/se)</span> <input class="gap" data-answer="ce" /></div>
-  <div class="exercise"><span class="prompt">37. Il ___ lève tôt. (ce/se)</span> <input class="gap" data-answer="se" /></div>
-  <div class="exercise"><span class="prompt">38. Ils ___ sont rencontrés. (se/ce)</span> <input class="gap" data-answer="se" /></div>
-  <div class="exercise"><span class="prompt">39. ___ sont mes amis. (ce/se)</span> <input class="gap" data-answer="ce" /></div>
-  <div class="exercise"><span class="prompt">40. ___ voiture est rouge. (sa/ça)</span> <input class="gap" data-answer="sa" /></div>
-</div>
-
-<!-- SPELLING & BASICS -->
-<div class="section" id="spelling">
-  <h2>Orthographe et Pièges de Base</h2>
-  <div class="exercise"><span class="prompt">41. Il a ___ (acheter) une voiture.</span> <input class="gap" data-answer="acheté,achete" /></div>
-  <div class="exercise"><span class="prompt">42. Elle a ___ (manger) une pomme.</span> <input class="gap" data-answer="mangé,mange" /></div>
-  <div class="exercise"><span class="prompt">43. Nous avons ___ (finir) le travail.</span> <input class="gap" data-answer="fini" /></div>
-  <div class="exercise"><span class="prompt">44. J’ai ___ (voir) ce film.</span> <input class="gap" data-answer="vu" /></div>
-  <div class="exercise"><span class="prompt">45. Elle a ___ (prendre) le train.</span> <input class="gap" data-answer="pris" /></div>
-  <div class="exercise"><span class="prompt">46. Ils ont ___ (recevoir) un cadeau.</span> <input class="gap" data-answer="reçu,recu" /></div>
-  <div class="exercise"><span class="prompt">47. Nous sommes ___ (venir) ensemble.</span> <input class="gap" data-answer="venus" /></div>
-  <div class="exercise"><span class="prompt">48. Elle est ___ (partir) tôt.</span> <input class="gap" data-answer="partie" /></div>
-  <div class="exercise"><span class="prompt">49. J’ai ___ (écrire) une lettre.</span> <input class="gap" data-answer="écrit,ecrit" /></div>
-  <div class="exercise"><span class="prompt">50. Il a ___ (mettre) la table.</span> <input class="gap" data-answer="mis" /></div>
-</div>
-
-<!-- MISCELLANEOUS -->
-<div class="section" id="misc">
-  <h2>Vocabulaire, Syntaxe et Divers</h2>
-  <div class="exercise"><span class="prompt">51. Je ___ (être) content de te voir.</span> <input class="gap" data-answer="suis" /></div>
-  <div class="exercise"><span class="prompt">52. Tu ___ (avoir) raison.</span> <input class="gap" data-answer="as" /></div>
-  <div class="exercise"><span class="prompt">53. Nous ___ (aller) à la piscine.</span> <input class="gap" data-answer="allons" /></div>
-  <div class="exercise"><span class="prompt">54. Ils ___ (faire) du sport.</span> <input class="gap" data-answer="font" /></div>
-  <div class="exercise"><span class="prompt">55. Vous ___ (prendre) le métro ?</span> <input class="gap" data-answer="prenez" /></div>
-  <div class="exercise"><span class="prompt">56. Elle ___ (vouloir) partir.</span> <input class="gap" data-answer="veut" /></div>
-  <div class="exercise"><span class="prompt">57. Nous ___ (devoir) finir avant midi.</span> <input class="gap" data-answer="devons" /></div>
-  <div class="exercise"><span class="prompt">58. Il ___ (savoir) la réponse.</span> <input class="gap" data-answer="sait" /></div>
-  <div class="exercise"><span class="prompt">59. Elles ___ (venir) demain.</span> <input class="gap" data-answer="viennent" /></div>
-  <div class="exercise"><span class="prompt">60. Je ___ (mettre) mon manteau.</span> <input class="gap" data-answer="mets" /></div>
-</div>
-
-<div id="summary"></div>
-<button onclick="checkAll()">Vérifier tout</button>
-<button id="printBtn" onclick="printResults()">Imprimer/Enregistrer les erreurs</button>
-<div id="printout"></div>
-
-<script>
-function normalize(str) {
-  return str.trim().toLowerCase()
-    .replace(/[.!?]$/, '')
-    .replace(/\s+/g, " ")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
-
-function checkAll() {
-  let errors = [];
-  let total = 0, correct = 0;
-  document.querySelectorAll('.section').forEach(section => {
-    section.querySelectorAll('.exercise').forEach((exercise, idx) => {
-      const input = exercise.querySelector('input');
-      const feedback = exercise.querySelector('.feedback') || document.createElement('span');
-      feedback.className = 'feedback';
-      const answer = normalize(input.value);
-      const answers = input.dataset.answer.split(',').map(a => normalize(a));
-      total++;
-      if (answers.includes(answer)) {
-        feedback.textContent = "✔";
-        feedback.classList.add('correct');
-        feedback.classList.remove('incorrect');
-        correct++;
-      } else {
-        feedback.textContent = "✘";
-        feedback.classList.add('incorrect');
-        feedback.classList.remove('correct');
-        errors.push({
-          prompt: exercise.querySelector('.prompt').textContent,
-          your: input.value,
-          correct: input.dataset.answer.split(',')[0]
-        });
-      }
-      if (!exercise.contains(feedback)) exercise.appendChild(feedback);
-    });
-  });
-  // Summary
-  let percent = Math.round((correct/total)*100);
-  document.getElementById('summary').innerHTML =
-    `<h2>Résultat : ${correct}/${total} (${percent}%)</h2>
-    <h3>Erreurs à corriger :</h3>
-    <ul>${errors.map(e => `<li><b>${e.prompt}</b><br>Votre réponse : <span style="color:red">${e.your||"(vide)"}</span><br>Réponse attendue : <span style="color:green">${e.correct}</span></li>`).join('')}</ul>`;
-  // For printing
-  window.lastErrors = errors;
-  window.lastScore = `${correct}/${total} (${percent}%)`;
-}
-
-function printResults() {
-  checkAll();
-  let errors = window.lastErrors || [];
-  let html = `<h2>French Writing Bootcamp - Rapport d'erreurs</h2>
-    <p><strong>Score :</strong> ${window.lastScore}</p>
-    <ol>`;
-  errors.forEach(e => {
-    html += `<li>
-      <strong>Phrase :</strong> ${e.prompt}<br>
-      <strong>Votre réponse :</strong> ${e.your||"<em>vide</em>"}<br>
-      <strong>Réponse attendue :</strong> ${e.correct}
-    </li>`;
-  });
-  html += `</ol>
-    <p><strong>Signature :</strong> ______________________</p>`;
-  const printoutDiv = document.getElementById("printout");
-  printoutDiv.innerHTML = html;
-  printoutDiv.style.display = "block";
-  window.print();
-}
-
-// Allow Enter to check current section
-document.querySelectorAll('.section').forEach(section => {
-  section.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      section.querySelectorAll('.exercise').forEach((exercise, idx) => {
-        const input = exercise.querySelector('input');
-        const feedback = exercise.querySelector('.feedback') || document.createElement('span');
-        feedback.className = 'feedback';
-        const answer = normalize(input.value);
-        const answers = input.dataset.answer.split(',').map(a => normalize(a));
-        if (answers.includes(answer)) {
-          feedback.textContent = "✔";
-          feedback.classList.add('correct');
-          feedback.classList.remove('incorrect');
-        } else {
-          feedback.textContent = "✘";
-          feedback.classList.add('incorrect');
-          feedback.classList.remove('correct');
-        }
-        if (!exercise.contains(feedback)) exercise.appendChild(feedback);
-      });
-    }
-  });
-});
-  </script>
-  <script src="bba-kit-fr.js" defer></script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {});</script>
+<script src="bba-kit-fr.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
 </body>
 </html>

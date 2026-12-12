@@ -91,6 +91,7 @@ nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;padding:.8rem 1
 .prog-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:99px;transition:.5s;width:0%;}
 .tip{background:#fff8e1;border:1.5px solid var(--gold);border-radius:8px;padding:.6rem .9rem;font-size:.83rem;margin-bottom:.8rem;color:#78550a;}
 </style>
+<style id="bba-onepad">#accentKb,#kbToggle{display:none!important}</style>
 </head>
 <body>
 
@@ -359,7 +360,6 @@ function norm(s){return s.toLowerCase().trim().replace(/\s+/g,' ');}
 
 function startApp(){
   sName=document.getElementById('nameInput').value.trim();
-  if(!sName){alert('Veuillez entrer votre nom.');return;}
   document.getElementById('nameSection').style.display='none';
   document.getElementById('appHeader').style.display='block';
   document.getElementById('appNav').style.display='flex';
@@ -634,7 +634,10 @@ function downloadResults(){
   a.click();
 }
 </script>
-   <script src="bba-kit-fr.js" defer></script>
+   <script>window.BBA_KIT=Object.assign(window.BBA_KIT||{},{pad:true});</script>
+<script src="bba-kit-fr.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
+<script>/* no name screen (Dec 2026): the activity opens straight away; the name is optional, in the bar at the bottom */
+window.addEventListener("load",function(){try{startApp()}catch(e){}});</script>
 </body>
 </html>

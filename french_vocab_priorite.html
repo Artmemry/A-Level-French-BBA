@@ -373,6 +373,8 @@
 </style>
 <link rel="stylesheet" href="bba-mobile.css">
 <script src="bba-mobile.js" defer></script>
+<script>window.BBA_SKIN={"hide": []};</script>
+<script src="bba-legacy-skin.js" defer></script>
 </head>
 <body>
 
@@ -403,7 +405,7 @@
 <div class="screen active" id="screen-welcome">
   <div class="card">
     <h2>Bienvenue ! 👋</h2>
-    <p class="sub">Enter your name to begin. Your work is saved on this device as you go, so you can stop and come back.</p>
+    <p class="sub">Your work is saved on this device as you go, so you can stop and come back.</p>
     <div class="resume-bar" id="resume-bar">
       <p id="resume-text">Tu as une série en cours.</p>
       <button class="btn btn-primary btn-sm" onclick="resumeSaved()">Reprendre</button>
@@ -1204,15 +1206,11 @@ document.getElementById('input-name').addEventListener('keydown', e => {
 
 function startApp() {
   const name = document.getElementById('input-name').value.trim();
-  if (!name) {
-    document.getElementById('input-name').focus();
-    return;
-  }
   studentName = name;
-  document.getElementById('header-name').textContent = '👤 ' + name;
+  document.getElementById('header-name').textContent = name ? '👤 ' + name : '';
   buildUnitGrid();
   showScreen('screen-units');
-  document.getElementById('units-greeting').textContent = `Bonjour, ${name} ! Choisissez une unité`;
+  document.getElementById('units-greeting').textContent = (name ? `Bonjour, ${name} ! ` : '') + 'Choisissez une unité';
   saveProgress();
 }
 
@@ -1865,5 +1863,7 @@ function showToast(msg) {
 }
 </script>
 <script src="bba-send-strip.js" defer></script>
+<script>/* no name screen (Dec 2026): the activity opens straight away; the name is optional, in the bar at the bottom */
+window.addEventListener("load",function(){try{if(!document.getElementById('resume-bar').classList.contains('show')) startApp();}catch(e){}});</script>
 </body>
 </html>
