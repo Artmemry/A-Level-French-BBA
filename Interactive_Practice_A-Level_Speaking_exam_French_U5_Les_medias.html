@@ -396,8 +396,7 @@ function resetAll(){
 }
 
 function downloadResults(){
-  const name=document.getElementById("studentName").value.trim();
-  if(!name){alert("Écrivez d'abord votre nom en haut de la page.");document.getElementById("studentName").focus();return}
+  const name=document.getElementById("studentName").value.trim()||"(no name)";
   if(!window._score){alert("Cliquez d'abord sur « Vérifier mes réponses ».");return}
   let txt="RÉSULTATS — "+document.title+"\n";
   txt+="Élève : "+name+"\nDate : "+new Date().toLocaleString("fr-FR")+"\n";

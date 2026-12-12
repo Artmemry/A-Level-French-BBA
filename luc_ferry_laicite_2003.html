@@ -823,12 +823,7 @@ function progress(){
 /* =============== download =============== */
 function downloadResults(){
   const f=document.getElementById('studentName'), name=(f.value||'').trim();
-  if(!name){
-    document.getElementById('nameWarning').style.display='block';
-    f.style.borderColor='#b3261e'; f.focus();
-    f.scrollIntoView({behavior:'smooth', block:'center'});
-    return;
-  }
+  /* name optional (Dec 2026): no block */
   document.getElementById('nameWarning').style.display='none';
   const {score,max}=progress();
   const now=new Date(), L=[];

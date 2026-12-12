@@ -119,6 +119,7 @@ input[type=text].gapin { display:inline-block; width:auto; min-width:190px; marg
   #accentPad { left:10px; right:10px; width:auto; bottom:8px; }
 }
 </style>
+<script src="bba-legacy-skin.js" defer></script>
 </head>
 <body>
 <div class="container">
@@ -138,7 +139,7 @@ input[type=text].gapin { display:inline-block; width:auto; min-width:190px; marg
   <div class="content">
 
     <div class="namebar">
-      <label for="studentName">Votre nom / Your name — obligatoire pour télécharger votre travail</label>
+      <label for="studentName">Your name (optional) — it goes on your downloaded work</label>
       <input type="text" id="studentName" placeholder="Prénom et nom — ex. Léa Martin" autocomplete="name" maxlength="60">
       <div class="name-warning" id="nameWarning">⚠ Écrivez votre nom avant de télécharger : il apparaîtra en tête du fichier.</div>
     </div>
@@ -962,7 +963,6 @@ function insertChar(ch){
 /* ================= téléchargement ================= */
 function downloadResults(){
   const f=$('studentName'), name=(f.value||'').trim();
-  if(!name){ $('nameWarning').style.display='block'; f.classList.add('bad'); f.focus(); f.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   $('nameWarning').style.display='none'; f.classList.remove('bad');
   const {score,max}=progress(), now=new Date(), L=[];
   const accents = Object.values(data.gap).concat(Object.values(data.voc)).filter(v=>v.verdict==='accent').length;

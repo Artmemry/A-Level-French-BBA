@@ -872,12 +872,7 @@ function checkPlan(){
 function downloadCard(){
   const nameEl = document.getElementById('nameInput');
   const name = (nameEl.value||'').trim();
-  if(!name){
-    const w=document.getElementById('houseNameWarn'); if(w) w.style.display='block';
-    nameEl.focus(); nameEl.scrollIntoView({behavior:'smooth',block:'center'});
-    alert('Écrivez votre nom sur la page d\'accueil avant de télécharger.');
-    return;
-  }
+  /* name optional (Dec 2026): no block */
   const txt = (el, sep) => { const n=document.getElementById(el); if(!n) return '';
     if(sep){ return [...n.children].map(c=>(c.textContent||'').replace(/\s+/g,' ').trim())
                                    .filter(Boolean).join(sep) || (n.textContent||'').replace(/\s+/g,' ').trim(); }

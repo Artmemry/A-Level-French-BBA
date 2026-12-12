@@ -355,6 +355,7 @@
             }
         }
     </style>
+<script src="bba-legacy-skin.js" defer></script>
 </head>
 <body>
     <div class="container">
@@ -362,7 +363,7 @@
         <p class="subtitle">Translation Exercise - Unité 4</p>
         
         <div class="name-section" id="nameSection">
-            <label for="studentName">Student Name (Required):</label>
+            <label for="studentName">Your name (optional):</label>
             <input type="text" id="studentName" placeholder="Enter your full name" maxlength="100">
             <div class="error-message">Please enter your name before proceeding.</div>
         </div>
@@ -526,11 +527,6 @@
         // Check answers
         checkBtn.addEventListener('click', () => {
             const name = studentNameInput.value.trim();
-            if (!name) {
-                nameSection.classList.add('error');
-                studentNameInput.focus();
-                return;
-            }
             nameSection.classList.remove('error');
 
             let correctCount = 0;
@@ -618,11 +614,6 @@
         // Download work
         downloadBtn.addEventListener('click', () => {
             const name = studentNameInput.value.trim();
-            if (!name) {
-                nameSection.classList.add('error');
-                studentNameInput.focus();
-                return;
-            }
             nameSection.classList.remove('error');
 
             let content = `La Chanson Française - Translation Exercise

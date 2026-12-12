@@ -421,6 +421,7 @@
     font-size: 12px;
   }
 </style>
+<style>.meter.timer{display:none!important}</style>
 </head>
 <body>
 
@@ -669,8 +670,7 @@ function startTimer() {
     state.remainingMs -= 1000;
     if (state.remainingMs <= 0) {
       state.remainingMs = 0;
-      clearInterval(state.timerInterval);
-      goToEnd(true);
+      clearInterval(state.timerInterval);   /* time no longer ends the workshop (Dec 2026) */
     }
     const m = Math.floor(state.remainingMs / 60000);
     const s = Math.floor((state.remainingMs % 60000) / 1000);

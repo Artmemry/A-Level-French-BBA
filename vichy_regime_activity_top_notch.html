@@ -1025,13 +1025,7 @@ const MARK = (function () {
         function downloadResults() {
             const nameField = document.getElementById('studentName');
             const name = (nameField.value || '').trim();
-            if (!name) {
-                nameField.style.borderColor = '#dc3545';
-                nameField.focus();
-                nameField.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                document.getElementById('nameWarning').style.display = 'block';
-                return;
-            }
+            /* name optional (Dec 2026): no block */
             document.getElementById('nameWarning').style.display = 'none';
             const { score, max } = totalScore();
             const now = new Date();

@@ -847,8 +847,7 @@ document.addEventListener('click', e=>{
 /* ================= téléchargement ================= */
 function downloadResults(){
   const f=$('studentName'), name=(f.value||'').trim();
-  if(!name){ $('nameWarning').style.display='block'; f.style.borderColor='#b3261e'; f.focus();
-             f.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  /* name optional (Dec 2026): no block */
   $('nameWarning').style.display='none';
   const {score,max}=progress(), now=new Date(), L=[];
   const vals=Object.values(data.voc).concat(Object.values(data.gap));
