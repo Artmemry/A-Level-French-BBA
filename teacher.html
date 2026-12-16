@@ -136,6 +136,7 @@ table.match tr.guess select{border-color:#9FB6D4;background:#F5F9FF}
 .task-list small{color:var(--muted);font-size:.74rem}
 .task-out{margin-top:12px}
 .task-out textarea.code{min-height:58px}
+.task-out textarea.code.batch{min-height:180px;white-space:pre;overflow-x:auto}
 .task-now{font-size:.85rem;color:var(--ink-soft);margin:8px 0 0}
 @media(max-width:640px){.task-form{grid-template-columns:1fr 1fr}}
 /* ── tabs, the compact overview and the profile ── */
@@ -329,6 +330,9 @@ table.pf td:nth-child(2) b{white-space:nowrap}
       Choose the class and post the link in that class's own channel: the link then also tells the site which
       class the student is in, so nobody is asked, the code they send carries the class, and the roster below
       splits by it.</p>
+    <p class="hint"><b>Prefer to see exactly what you post?</b> <i>Make a list of links</i> gives one plain link per list or
+      activity, one per line, under the task name — copy the box and paste it into Teams. <i>Start afresh</i> unticks
+      everything and clears the old homework your own test links left in this browser.</p>
     <div class="task-tabs" id="taskTabs"></div>
     <div class="task-form">
       <div class="wide"><label for="tLabel">Task name — what the student sees</label>
@@ -351,8 +355,18 @@ table.pf td:nth-child(2) b{white-space:nowrap}
     <div class="task-list" id="tList"></div>
     <div class="btn-row">
       <button class="btn primary" id="tMake">Make the link</button>
+      <button class="btn" id="tBatch" title="One plain link per list or activity, one per line, ready to paste into Teams">Make a list of links (one per line)</button>
       <button class="btn ghost" id="tClearLink">Link that removes the task</button>
+      <button class="btn ghost" id="tFresh" style="color:var(--or);border-color:var(--or)" title="Untick everything and remove every old homework task stored in this browser">Start afresh</button>
       <span id="tCount" style="font-size:.85rem;color:var(--muted);align-self:center"></span>
+    </div>
+    <div class="task-out hidden" id="tBatchOut">
+      <p class="hint" style="margin:0 0 6px">One line per list or activity, in order — vocabulary first. Copy the whole box and paste it into the Teams post: Teams turns every address into a link. Each link opens that list or activity directly. These links carry no class and no reading/dictation setting — use <i>Make the link</i> when you need those.</p>
+      <textarea class="code batch" id="tBatchText" readonly spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button class="btn primary" id="tBatchCopy">Copy all the lines</button>
+        <label style="font-size:.85rem;display:flex;gap:6px;align-items:center;margin-left:6px"><input type="checkbox" id="tBatchClear" checked> The vocabulary links also clear any older task left on the student's vocab site (recommended)</label>
+      </div>
     </div>
     <div class="task-out hidden" id="tOut">
       <textarea class="code" id="tLink" readonly spellcheck="false"></textarea>
@@ -3862,7 +3876,7 @@ function renderTaskTabs(){
   $("#tNoteWrap").style.display = TASK_SITES[taskSite].kind === "lex" ? "none" : "";
   /* reading / writing / listening apply to the A-Level vocab sites; the KS3 & KS4 sites keep their own choice */
   $("#tModeWrap").style.display = (TASK_SITES[taskSite].kind === "seq" || (TASK_SITES[taskSite].kind === "lex" && !isKS(taskSite))) ? "" : "none";
-  $("#tOut").classList.add("hidden");
+  $("#tOut").classList.add("hidden"); $("#tBatchOut").classList.add("hidden");
   const cur = savedTasks()[taskSite];
   $("#tNow").innerHTML = cur
     ? "Last link made here for this site: <b>" + esc(cur.label) + "</b> · " + (cur.items||cur.lessons||[]).length + " item" + ((cur.items||cur.lessons||[]).length>1?"s":"") + (cur.due ? " · due " + esc(cur.due) : "") + " · made " + fmtDate(cur.t)
@@ -3946,7 +3960,7 @@ function makeTask(){
   $("#tLink").value = link; $("#tOpen").href = link;
   const line = "window.ASSIGNMENT = " + JSON.stringify(Object.assign({}, o, {t:undefined})).replace(/,"t":null|"t":null,?/,"") + ";";
   $("#tLine").value = s.kind === "seq" ? "// A two-site sequence lives only in the link — post the link." : line;
-  $("#tOut").classList.remove("hidden");
+  $("#tOut").classList.remove("hidden"); $("#tBatchOut").classList.add("hidden");
   const all = savedTasks(); all[taskSite] = o; try{ localStorage.setItem(TASK_LS, JSON.stringify(all)); }catch(e){}
   recordTask(taskSite, o);
   const steps = s.kind === "seq"
@@ -3955,6 +3969,92 @@ function makeTask(){
   $("#tNow").innerHTML = "Link made for <b>" + esc(label) + "</b>" + steps + (taskCls ? " · " + taskCls + " — post it in that class's channel only; it also tells the site which class the student is in" : " · everyone") + " · " + keys.length + " item" + (keys.length>1?"s":"") + (o.due ? " · due " + esc(o.due) : "") + ". Post it where the class will see it.";
   if (link.length > 1800) $("#tNow").innerHTML += " <span style='color:var(--or)'>This link is long (" + link.length + " characters); some chat tools cut long links, so keep the name short or tick fewer items.</span>";
 }
+/* ── A LIST OF LINKS, ONE PER LINE ──────────────────────────────────
+   The transparent alternative to the one-link task: every ticked list or
+   activity becomes its own plain address, one per line, headed by the task
+   name. What is in the box is exactly what the students get. Vocabulary
+   lists open with ?l= (the form that survives Teams); activities open the
+   page itself. The task is still recorded below, so the roster can count
+   the work done since it was set. */
+function stepTitle(t){ return t.length > 60 ? t.slice(0, 58).trim() + "…" : t; }
+function makeBatch(){
+  const s = TASK_SITES[taskSite], keys = chosen();
+  const label = $("#tLabel").value.trim();
+  if (!label){ alert("Give the task a name — it heads the list of links."); $("#tLabel").focus(); return; }
+  if (!keys.length){ alert("Tick at least one " + (s.kind==="lex" ? "list" : "activity or list") + "."); return; }
+  const all = taskItems(taskSite), pos = {};
+  all.forEach((x, i) => pos[x.key] = i);
+  const ks = keys.filter(k => k in pos).sort((a, b) => pos[a] - pos[b]);
+  const clear = $("#tBatchClear").checked;
+  const lexBase = s.kind === "seq" ? s.base : (s.kind === "lex" ? s.base : null);
+  const hubBase = s.kind === "seq" ? s.hub : (s.kind === "dos" ? s.base : null);
+  const lessons = [], items = [], lines = [];
+  ks.forEach(k => {
+    const it = all[pos[k]];
+    let kind, id;
+    if (s.kind === "seq"){ kind = k[0] === "l" ? "l" : "a"; id = k.slice(2); }
+    else if (s.kind === "dos"){ kind = "a"; id = k; }
+    else { kind = "l"; id = k; }
+    let url;
+    if (kind === "l"){ lessons.push(id); url = lexBase + "?l=" + encodeURIComponent(id) + (clear ? "&task=none" : ""); }
+    else { items.push(id); url = hubBase + encodeURI(id); }
+    lines.push((lines.length + 1) + " · " + stepTitle(it.short || it.label) + " — " + url);
+  });
+  const due = $("#tDue").value || "";
+  const dueTxt = due ? new Date(due + "T12:00:00").toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"}) : "";
+  const note = s.kind === "lex" ? "" : $("#tNote").value.trim();
+  const head = label + (taskCls ? " · " + taskCls : "") + (dueTxt ? " · due " + dueTxt : "");
+  $("#tBatchText").value = [head].concat(note ? [note] : [], lines).join("\n");
+  $("#tBatchOut").classList.remove("hidden");
+  $("#tOut").classList.add("hidden");
+  const o = {label:label, since:$("#tSince").value || new Date().toISOString().slice(0,10), due:due, t:Date.now()};
+  if (taskCls) o.cls = taskCls;
+  if (lessons.length) o.lessons = lessons;
+  if (items.length) o.items = items;
+  recordTask(taskSite, o);
+  $("#tNow").innerHTML = "List made for <b>" + esc(label) + "</b> · " + lines.length + " link" + (lines.length>1?"s":"") +
+    (taskCls ? " · " + esc(taskCls) : " · everyone") + (due ? " · due " + esc(due) : "") +
+    ". What you see in the box is exactly what the students get.";
+}
+
+/* ── START AFRESH ─────────────────────────────────────────────────
+   This dashboard sits on the same address as the four A-Level sites and the
+   two KS3 & KS4 sites, so it can tidy what they keep in THIS browser: every
+   homework task a test link left behind, the sequence strip, and the class
+   the browser was told it belongs to. Progress, scores and the roster are
+   not touched, and the record of tasks set (below) stays for monitoring. */
+const SITE_STORES = ["lexique-fr-v2", "dossier-fr-v1", "lexico-es-v1", "pasaporte-es-v1", "lexique-ks-fr-v1", "lexico-ks-v1"];
+function startFresh(){
+  if (!confirm("Start afresh?\n\n• untick everything and empty the task form\n• remove every homework task that test links left in THIS browser, on all the sites, and the class the sites remember\n\nScores, progress, the roster and the record of tasks set are kept. Students' devices are not affected.")) return;
+  let n = 0;
+  try{
+    SITE_STORES.forEach(k => {
+      if (localStorage.getItem(k + ":task") !== null){ localStorage.removeItem(k + ":task"); n++; }
+      const raw = localStorage.getItem(k);
+      if (raw){ try{ const st = JSON.parse(raw); if (st && typeof st === "object" && st.cls){ delete st.cls; localStorage.setItem(k, JSON.stringify(st)); } }catch(e){} }
+    });
+    if (localStorage.getItem("bba-seq-v1") !== null){ localStorage.removeItem("bba-seq-v1"); n++; }
+    localStorage.removeItem(TASK_LS);
+  }catch(e){}
+  taskPicked = {}; taskCls = "";
+  ["#tLabel", "#tNote", "#tDue", "#tFilter"].forEach(q => { const el = $(q); if (el) el.value = ""; });
+  $("#tSince").value = new Date().toISOString().slice(0,10);
+  $("#tOut").classList.add("hidden"); $("#tBatchOut").classList.add("hidden");
+  renderTaskTabs(); renderTaskCls(); renderTaskList();
+  $("#tNow").innerHTML = "Afresh: nothing ticked, and this browser now holds no old homework" +
+    (n ? " (" + n + " stored task" + (n>1?"s":"") + " removed)" : "") + ". A link you test now shows exactly what it carries.";
+}
+(function(){
+  if (!$("#taskCard")) return;
+  $("#tBatch").addEventListener("click", makeBatch);
+  $("#tFresh").addEventListener("click", startFresh);
+  $("#tBatchCopy").addEventListener("click", async ()=>{
+    const v = $("#tBatchText").value;
+    try{ await navigator.clipboard.writeText(v); }catch(e){ $("#tBatchText").select(); document.execCommand("copy"); }
+    $("#tBatchCopy").textContent = "Copied ✓"; setTimeout(()=>{ $("#tBatchCopy").textContent = "Copy all the lines"; }, 1500);
+  });
+})();
+
 /* ============================================================
    THE SHARED FOLDER
    The roster lives in this browser, which is why a colleague sees a different
