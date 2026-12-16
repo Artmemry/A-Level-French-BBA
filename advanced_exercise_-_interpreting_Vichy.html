@@ -1,986 +1,357 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Régime de Vichy - Activité de Français Niveau B2</title>
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --success-color: #27ae60;
-            --warning-color: #f39c12;
-            --shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-        
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        header {
-            background: linear-gradient(135deg, var(--primary-color), #1a252f);
-            color: white;
-            padding: 30px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-        
-        h1 {
-            margin: 0 0 10px 0;
-            font-size: 2.2rem;
-            font-weight: 600;
-        }
-        
-        .subtitle {
-            color: #bdc3c7;
-            font-style: italic;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-        }
-        
-        .section-title {
-            color: var(--primary-color);
-            border-bottom: 3px solid var(--secondary-color);
-            padding-bottom: 10px;
-            margin: 40px 0 25px 0;
-            font-size: 1.6rem;
-        }
-        
-        .activity-section {
-            background-color: white;
-            border-radius: 10px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
-            border-left: 5px solid var(--secondary-color);
-        }
-        
-        .comprehension-text {
-            background-color: #f8f9fa;
-            padding: 25px;
-            border-radius: 8px;
-            margin: 25px 0;
-            line-height: 1.8;
-            font-size: 1.05rem;
-            border: 1px solid #e9ecef;
-        }
-        
-        .question {
-            margin-bottom: 25px;
-        }
-        
-        .question-text {
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-        
-        textarea {
-            width: 100%;
-            min-height: 120px;
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 6px;
-            font-size: 16px;
-            resize: vertical;
-            transition: border-color 0.3s;
-        }
-        
-        textarea:focus {
-            outline: none;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-        }
-        
-        /* Cloze Exercise */
-        .cloze-passage {
-            background-color: #f0f7ff;
-            padding: 25px;
-            border-radius: 8px;
-            line-height: 1.8;
-            font-size: 1.1rem;
-            margin: 20px 0;
-            position: relative;
-        }
-        
-        .gap {
-            display: inline-block;
-            width: 130px;
-            margin: 0 5px;
-        }
-        
-        .gap input {
-            width: 100%;
-            padding: 8px 10px;
-            border: 2px solid #3498db;
-            border-radius: 4px;
-            background-color: white;
-            text-align: center;
-            font-size: 1rem;
-        }
-        
-        .word-bank {
-            background-color: #e8f4fc;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        
-        .word-bank-title {
-            font-weight: bold;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-        }
-        
-        .word-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 15px;
-        }
-        
-        .word-item {
-            background-color: white;
-            padding: 10px 18px;
-            border-radius: 25px;
-            border: 2px solid #3498db;
-            color: var(--primary-color);
-            font-weight: 500;
-            cursor: move;
-            user-select: none;
-        }
-        
-        .word-item:hover {
-            background-color: #f0f7ff;
-            transform: translateY(-2px);
-            transition: all 0.2s;
-        }
-        
-        /* Grammar Exercise */
-        .grammar-exercise {
-            margin: 30px 0;
-        }
-        
-        .grammar-sentence {
-            background-color: #f9f9f9;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-left: 4px solid #9b59b6;
-            font-size: 1.1rem;
-        }
-        
-        .grammar-gap {
-            display: inline-block;
-            min-width: 200px;
-            margin: 0 8px;
-        }
-        
-        .grammar-gap input {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #9b59b6;
-            border-radius: 4px;
-            background-color: white;
-            font-size: 1rem;
-        }
-        
-        .grammar-hint {
-            font-style: italic;
-            color: #7f8c8d;
-            font-size: 0.9rem;
-            margin-top: 8px;
-            padding-left: 10px;
-        }
-        
-        /* Accent Keyboard */
-        #accentKeyboard {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-            padding: 15px;
-            z-index: 1000;
-            border: 1px solid #ddd;
-            width: 280px;
-        }
-        
-        .keyboard-title {
-            font-weight: bold;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            text-align: center;
-            font-size: 0.9rem;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-        }
-        
-        .keyboard-keys {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
-        }
-        
-        .key {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 4px;
-            padding: 10px;
-            cursor: pointer;
-            font-size: 1rem;
-            text-align: center;
-            transition: all 0.2s;
-            user-select: none;
-        }
-        
-        .key:hover {
-            background-color: var(--secondary-color);
-            color: white;
-            transform: translateY(-2px);
-        }
-        
-        /* Buttons */
-        .button-container {
-            display: flex;
-            gap: 15px;
-            margin: 40px 0;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        button {
-            padding: 14px 32px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            transition: all 0.3s;
-            min-width: 200px;
-        }
-        
-        #submitBtn {
-            background-color: var(--success-color);
-            color: white;
-        }
-        
-        #submitBtn:hover {
-            background-color: #219653;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.2);
-        }
-        
-        #resetBtn {
-            background-color: var(--warning-color);
-            color: white;
-        }
-        
-        #resetBtn:hover {
-            background-color: #e67e22;
-            transform: translateY(-3px);
-        }
-        
-        #downloadBtn {
-            background-color: var(--secondary-color);
-            color: white;
-        }
-        
-        #downloadBtn:hover {
-            background-color: #2980b9;
-            transform: translateY(-3px);
-        }
-        
-        /* Results */
-        #results {
-            margin-top: 40px;
-        }
-        
-        .results-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: var(--shadow);
-        }
-        
-        .score-display {
-            font-size: 1.8rem;
-            font-weight: bold;
-            text-align: center;
-            padding: 25px;
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            border-radius: 10px;
-            margin-bottom: 30px;
-        }
-        
-        .high-score { color: var(--success-color); }
-        .medium-score { color: var(--warning-color); }
-        .low-score { color: var(--accent-color); }
-        
-        .feedback-section {
-            margin: 30px 0;
-        }
-        
-        .feedback-title {
-            font-weight: bold;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
-        
-        .feedback-content {
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-        }
-        
-        .hidden {
-            display: none;
-        }
-        
-        /* Instructions */
-        .instructions {
-            background-color: #e8f4fc;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            border-left: 4px solid var(--secondary-color);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            #accentKeyboard {
-                position: static;
-                width: 100%;
-                margin-bottom: 20px;
-            }
-            
-            .keyboard-keys {
-                grid-template-columns: repeat(4, 1fr);
-            }
-            
-            .button-container {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            button {
-                width: 100%;
-                max-width: 300px;
-            }
-        }
-        
-        .helper {
-            font-size: 0.9rem;
-            color: #6c757d;
-            margin-top: 8px;
-            font-style: italic;
-        }
-        
-        .required {
-            color: var(--accent-color);
-        }
-        
-        .grammar-instruction {
-            background-color: #f3e8ff;
-            padding: 15px;
-            border-radius: 6px;
-            margin-bottom: 25px;
-            border-left: 4px solid #9b59b6;
-            font-size: 0.95rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vichy : cinq lectures — qui dit quoi ?</title>
+<style>
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C0142E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.7;padding:24px 16px 150px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  .intro p{margin:0 0 8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 2px}
+  .meta{font-size:.92rem;color:var(--soft);margin:0 0 10px}
+  .ctx{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.96rem;margin:0 0 12px}
+  .warn{border-left-color:var(--accent);background:#FBF1F2}
+  blockquote{margin:0 0 12px;padding:10px 16px;border-left:3px solid #B9B3A3;background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.65}
+  blockquote p{margin:0 0 9px} blockquote p:last-child{margin:0}
+  blockquote .who{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.88rem;color:var(--soft);font-weight:bold}
+  .resume{margin:0 0 12px;padding:10px 16px;border:1px dashed #B9B3A3;border-radius:6px;font-size:.98rem}
+  .resume .lab{display:block;font-size:.85rem;color:var(--soft);margin-bottom:4px}
+  .src{font-size:.82rem;color:var(--soft);margin:-4px 0 12px}
+  .src a{color:var(--bleu)}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:5px 12px;margin:0 0 10px;font-size:.94rem}
+  .bank b{color:var(--bleu)}
+  ol.q{margin:0;padding-left:1.4em} ol.q li{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:10em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6.5em} input.g.l{width:16em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:84px;background:#fff;color:inherit;margin-top:4px}
+  .defi-li{color:var(--accent)} .defi-li .subq{color:var(--ink);margin:4px 0} .defi-li b{color:var(--accent)} .defi-li textarea{color:var(--ink)}
+  .gl{border-bottom:1px dotted var(--bleu);cursor:help}
+  table.qp{width:100%;border-collapse:collapse;font-size:.97rem} table.qp td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+  table.qp td:last-child{width:11em;text-align:right}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  nav.toc{font-size:.93rem;margin:0 0 20px} nav.toc a{color:var(--bleu);text-decoration:none;margin-right:10px;white-space:nowrap}
+  .before{font-size:.95rem;margin:0 0 6px}
+  .keys{font-size:.93rem;margin:0 0 12px;color:var(--soft)} .keys b{color:var(--ink)}
+  .starters{font-size:.9rem;color:var(--soft);background:#F5F4EE;border-left:3px solid #C9C3B3;padding:4px 10px;margin:6px 0 0;border-radius:0 4px 4px 0}
+  .starters b{color:var(--ink)} .defi-li .starters{color:var(--soft)}
+  table.rep{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 12px} table.rep td,table.rep th{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left} table.rep th{color:var(--bleu)}
+  p.txt{margin:6px 0 0;line-height:2}
+  h3{font-size:1.02rem;color:var(--bleu);margin:16px 0 6px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 20px;font-size:.92rem} nav.toc a{color:var(--bleu)}
+  button.chk{margin-top:12px;font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer}
+  button.chk:hover{filter:brightness(1.1)}
+  .chkout{margin-left:12px;font-size:.95rem;color:var(--soft)}
+  select.g{font:inherit;font-size:.95em;border:1.5px solid var(--bleu);border-radius:4px;background:#F6F8FD;padding:2px 4px;color:var(--ink)}
+</style>
 </head>
 <body>
-    <!-- Floating Accent Keyboard -->
-    <div id="accentKeyboard">
-        <div class="keyboard-title">Clavier des accents français</div>
-        <div class="keyboard-keys">
-            <div class="key" data-char="é">é</div>
-            <div class="key" data-char="è">è</div>
-            <div class="key" data-char="ê">ê</div>
-            <div class="key" data-char="à">à</div>
-            <div class="key" data-char="â">â</div>
-            <div class="key" data-char="î">î</div>
-            <div class="key" data-char="ï">ï</div>
-            <div class="key" data-char="ô">ô</div>
-            <div class="key" data-char="ù">ù</div>
-            <div class="key" data-char="û">û</div>
-            <div class="key" data-char="ç">ç</div>
-            <div class="key" data-char="ë">ë</div>
-            <div class="key" data-char="œ">œ</div>
-            <div class="key" data-char="«">«</div>
-            <div class="key" data-char="»">»</div>
-            <div class="key" data-char="É">É</div>
-            <div class="key" data-char="À">À</div>
-            <div class="key" data-char="Ç">Ç</div>
-        </div>
-        <div style="text-align: center; margin-top: 10px; font-size: 0.8rem; color: #666;">
-            Cliquez pour insérer
-        </div>
+<div class="wrap">
+  <h1>Vichy : cinq lectures — qui dit quoi ?</h1>
+  <p class="sub">Theme 4 · Le régime de Vichy · Paper 1 reading · Paper 3 · Paper 2 essay language</p>
+
+  <div class="intro">
+    <p>Between 1940 and today, five people have given five very different answers to one question: <b>was Vichy France?</b> Pétain defends his choice, the historian Paxton takes it apart, two presidents disagree, and a polemicist tries to bring back the old defence.</p>
+    <p>Every card works the same way: a short context, the text, a summary to complete from the word bank, then <b>what does the text claim?</b> — for each statement choose <em>Il l'affirme</em>, <em>Il le nie</em> or <em>Il n'en parle pas</em>. The last question is the <b>Défi</b>. Press <b>Return</b> in a box to check it (a clue first, the answer after a second try); a drop-down is marked as soon as you choose; the <b>Vérifier</b> button at the foot of each card checks the whole card. Accents and small slips are not penalised here. Each card stands on its own; you compare the five readings at the end.</p>
+    <p>Pétain, Mitterrand and Chirac are quoted at length (public domain or official speeches). Paxton and Zemmour are still in copyright: you get one short quotation and a summary written for this activity, clearly marked as such. Dotted words show an English gloss when you hover over them.</p>
+  </div>
+
+  <nav class="toc">
+    <a href="#reperes">Repères</a><a href="#petain">1 Pétain 1940</a><a href="#paxton">2 Paxton 1972</a><a href="#mitterrand">3 Mitterrand 1992</a><a href="#chirac">4 Chirac 1995</a><a href="#zemmour">5 Zemmour 2014</a><a href="#langue">La langue de l'interprétation</a><a href="#relier">Relier les lectures</a>
+  </nav>
+
+  <!-- REPÈRES -->
+  <section id="reperes">
+    <h2>Repères — les dates et les mots</h2>
+    <p class="meta">Read this first: it gives you the dates and the words all five cards use.</p>
+    <table class="rep">
+      <tr><th>1940</th><td>22 juin : armistice. 10 juillet : Pétain reçoit les pleins pouvoirs. 3 octobre : premier statut des Juifs. 24 octobre : Pétain rencontre Hitler à Montoire.</td></tr>
+      <tr><th>1942</th><td>16 et 17 juillet : rafle du Vél' d'Hiv' à Paris. Près de 13 000 Juifs, dont environ 4 000 enfants, sont arrêtés par la police française.</td></tr>
+      <tr><th>1945</th><td>Pétain est jugé pour « attentat contre la sûreté intérieure de l'État » et « intelligence avec l'ennemi ». Condamné à mort, il voit sa peine commuée : il meurt en captivité sur l'île d'Yeu en 1951.</td></tr>
+      <tr><th>1972</th><td>L'historien américain Robert Paxton publie <em>Vichy France</em> (en français : <em>La France de Vichy</em>).</td></tr>
+      <tr><th>1992 · 1995</th><td>Mitterrand refuse, puis Chirac accepte, de reconnaître la responsabilité de l'État français dans la rafle.</td></tr>
+      <tr><th>2014</th><td>Éric Zemmour publie <em>Le Suicide français</em> et attaque la thèse de Paxton.</td></tr>
+    </table>
+    <p class="keys"><b>Mots clés :</b> une lecture (an interpretation) · une thèse (an argument someone defends) · affirmer · nier (to deny) · reconnaître (to acknowledge) · justifier · la responsabilité · le bouclier (shield: Vichy as France's protector) · le double jeu (playing both sides)</p>
+    <div class="bank"><b>Banque de mots :</b> Montoire · statut · police · 1995 · Londres · armée</div>
+    <ol class="q">
+      <li>Pétain rencontre Hitler à <input class="g" data-answer="Montoire | Montoire-sur-le-Loir" data-why="24 October 1940, at the railway station of Montoire-sur-le-Loir."> le 24 octobre 1940.</li>
+      <li>Le premier <input class="g s" data-answer="statut" data-why="The statut des Juifs of 3 October 1940 shuts Jews out of public service, the army, teaching and the press."> des Juifs date du 3 octobre 1940.</li>
+      <li>Au Vél' d'Hiv', les Juifs sont arrêtés par la <input class="g s" data-answer="police | police française" data-why="French police and gendarmes carried out the round-up."> française.</li>
+      <li>Un président reconnaît la responsabilité de l'État français en <input class="g s" data-answer="1995" data-why="Jacques Chirac, 16 July 1995 — Mitterrand had refused in 1992.">.</li>
+    </ol>
+    <p class="src">Sources : <a href="https://www.vie-publique.fr/dossier/285440-memoire-de-la-shoah-80-ans-apres-la-rafle-du-vel-dhiv" target="_blank" rel="noopener">Vie publique, la rafle du Vél' d'Hiv'</a> · <a href="https://www.justice.gouv.fr/actualites/actualite/80-ans-du-proces-du-marechal-petain" target="_blank" rel="noopener">Ministère de la Justice, le procès Pétain</a></p>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- 1 PÉTAIN -->
+  <section id="petain">
+    <h2>1. Philippe Pétain, message radiodiffusé</h2>
+    <p class="meta">Radio, 30 octobre 1940 · six jours après Montoire · le régime parle de lui-même</p>
+    <p class="before"><b>Before you read:</b> the photo of Pétain shaking Hitler's hand worried many French people. On the radio, Pétain must explain it. Watch three things: who chose collaboration, why, and what France is supposed to gain.</p>
+    <p class="keys"><b>Mots clés :</b> une rencontre · la collaboration · l'honneur · un « diktat » (an order imposed by the winner) · la ligne de démarcation (the line between the occupied zone and the « zone libre ») · le chef</p>
+    <blockquote>
+      <p>Français,</p>
+      <p>J'ai rencontré, jeudi dernier, le chancelier du Reich. Cette rencontre a <span class="gl" title="raised">suscité</span> des espérances et provoqué des inquiétudes. Je vous dois, à ce sujet, quelques explications. […]</p>
+      <p>C'est librement que je me suis rendu à l'invitation du Führer. Je n'ai subi, de sa part, aucun « diktat », aucune pression. Une collaboration a été envisagée entre nos deux pays. J'en ai accepté le principe. Les <span class="gl" title="practical details">modalités</span> en seront discutées <span class="gl" title="later">ultérieurement</span>. […]</p>
+      <p>C'est dans l'honneur et pour maintenir l'unité française, une unité de dix siècles, dans le cadre d'une activité constructive du nouvel ordre européen, que j'entre aujourd'hui dans la voie de la collaboration. Ainsi, dans un avenir prochain, pourrait être <span class="gl" title="lightened">allégé</span> le poids des souffrances de notre pays, amélioré le sort de nos prisonniers, <span class="gl" title="reduced">atténuée</span> la charge des <span class="gl" title="the costs of the German occupation, paid by France">frais d'occupation</span>. Ainsi pourrait être <span class="gl" title="relaxed">assouplie</span> la ligne de démarcation et facilités l'administration et le <span class="gl" title="food supply">ravitaillement</span> du territoire. […]</p>
+      <p>Cette politique est la mienne. Les ministres ne sont responsables que devant moi. Je vous ai tenu jusqu'ici le langage d'un père ; je vous tiens aujourd'hui le langage du chef. Suivez-moi !</p>
+    </blockquote>
+    <p class="src">Texte (domaine public) : <a href="https://www.herodote.net/24_octobre_1940-evenement-19401024.php" target="_blank" rel="noopener">Hérodote, 24 octobre 1940 : Montoire</a> · <a href="https://www.schoolmouv.fr/cours/la-france-de-vichy-1940-1944/exercices" target="_blank" rel="noopener">SchoolMouv, extrait du message</a></p>
+    <div class="bank"><b>Banque de mots :</b> librement · Hitler · honneur · prisonniers · chef · pression · ministres · démarcation · Londres · armée</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Pétain explique sa rencontre avec <input class="g s" data-answer="Hitler | le Führer | le chancelier du Reich" data-why="« le chancelier du Reich », « le Führer »: Hitler.">. Il affirme qu'il y est allé <input class="g" data-answer="librement" data-why="« C'est librement que je me suis rendu à l'invitation du Führer. »"> et qu'il n'a subi aucune <input class="g s" data-answer="pression" data-why="« aucun diktat, aucune pression ».">. Il entre dans la collaboration « dans l'<input class="g s" data-answer="honneur" data-why="Collaboration presented as a matter of honour, not of defeat."> ». En échange, il espère améliorer le sort des <input class="g" data-answer="prisonniers" data-why="The French prisoners of war held in Germany: his strongest argument."> et assouplir la ligne de <input class="g" data-answer="démarcation" data-why="The line cutting France in two since the armistice.">. Il prend tout sur lui : les <input class="g" data-answer="ministres" data-why="« Les ministres ne sont responsables que devant moi » — not before Parliament: an authoritarian regime."> ne sont responsables que devant lui, et il parle désormais en <input class="g s" data-answer="chef" data-why="From « père » to « chef »: the tone of a leader who gives orders.">.</p></li>
+      <li>Que dit Pétain ? Pour chaque phrase, choisissez.
+        <table class="qp">
+          <tr><td>a. L'Allemagne a imposé la collaboration à la France.</td><td><select class="g" data-answer="Il le nie" data-why="« Je n'ai subi aucun diktat » — he insists the choice was free."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>b. La collaboration apportera des avantages concrets aux Français.</td><td><select class="g" data-answer="Il l'affirme" data-why="Prisoners, occupation costs, the demarcation line, food supply: a list of promises."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>c. La collaboration est le choix personnel de Pétain.</td><td><select class="g" data-answer="Il l'affirme" data-why="« Cette politique est la mienne. »"><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>d. Vichy vient d'exclure les Juifs de la fonction publique.</td><td><select class="g" data-answer="Il n'en parle pas" data-why="The statut des Juifs had been published twelve days earlier (18 October) — and the speech says nothing about it."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — Pétain insiste : il n'a subi « aucun diktat ». Pourquoi est-ce important pour lui de le dire ? Et pourquoi cette phrase va-t-elle plus tard se retourner contre lui ?
+        <div class="starters"><b>Pour vous aider :</b> Pour Pétain, il s'agit de montrer que… · Il veut faire croire que la collaboration… · Mais si ce choix était libre, alors…</div>
+        <textarea data-model="Pour Pétain, il s'agit de montrer que la France vaincue reste digne et souveraine : il veut faire croire que la collaboration est un choix d'honneur, et non une soumission. Mais si ce choix était libre, alors c'est Vichy, et pas seulement l'occupant, qui en porte la responsabilité. C'est précisément l'argument que reprendront les historiens comme Paxton."
+          data-ideas="dignity / sovereignty::honneur|digne|souverain|fierté|soumission;free choice = responsibility::responsab|coupable|choix libre|volontaire|librement;later reading::Paxton|historien|1945|procès|après la guerre"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- 2 PAXTON -->
+  <section id="paxton">
+    <h2>2. Robert Paxton, <em>La France de Vichy</em></h2>
+    <p class="meta">Historien américain · livre de 1972 (traduction française en 1973) · la lecture des historiens</p>
+    <p class="before"><b>Before you read:</b> after 1945 many French people believed that Pétain had played a double game — collaborating on the surface to shield France. An American historian, working on the documents, reached the opposite conclusion. Look for who started the collaboration, and who decided the antisemitic laws.</p>
+    <p class="keys"><b>Mots clés :</b> le bouclier · le double jeu · devancer (to anticipate, to act before being asked) · un projet politique · la Révolution nationale (Vichy's own programme: Travail, Famille, Patrie)</p>
+    <div class="resume"><span class="lab">Summary written for this activity (Paxton's book is in copyright)</span>
+      Avant Paxton, beaucoup de Français pensaient que Pétain avait joué un double jeu : il collaborait en apparence, mais en secret il protégeait la France. C'est la thèse du « bouclier ». Paxton montre le contraire. C'est Vichy qui propose la collaboration, souvent plus que l'Allemagne ne le demande. Vichy a aussi son propre projet : la « Révolution nationale », contre la République. Et le premier statut des Juifs, en octobre 1940, n'est pas exigé par l'occupant : Vichy le décide seul.</div>
+    <p class="src">Sources : <a href="https://www.slate.fr/story/93245/zemmour-vichy-deportation-juifs-paxton-rue89" target="_blank" rel="noopener">Slate / Rue89, Paxton et la thèse du bouclier</a> · <a href="https://www.herodote.net/L_eleve_Zemmour_peut_mieux_faire_-article-1478.php" target="_blank" rel="noopener">Hérodote, la thèse de Paxton</a> · <a href="https://www.defense.gouv.fr/chemins-memoire/histoire-memoires/journees-nationales-commemoratives/journee-nationale-memoire-victimes-crimes" target="_blank" rel="noopener">Ministère des Armées : le statut de 1940, « sans que l'occupant l'eût exigé »</a></p>
+    <div class="bank"><b>Banque de mots :</b> bouclier · propose · exigé · seul · demande · double jeu · volontaire · Londres · imposée</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Avant Paxton, on parlait d'un Pétain qui jouait un <input class="g" data-answer="double jeu" data-why="Collaborating on the surface, resisting in secret: the post-war defence of Pétain.">. C'est la thèse du <input class="g" data-answer="bouclier" data-why="Vichy as the shield that protected France from worse.">. Pour Paxton, c'est Vichy qui <input class="g s" data-answer="propose" data-why="The initiative comes from Vichy, not from Berlin."> la collaboration, souvent plus que l'Allemagne ne le <input class="g s" data-answer="demande" data-why="Vichy goes further than what is asked of it.">. Le statut des Juifs n'a pas été <input class="g s" data-answer="exigé" data-why="No German order required it: the decision is French."> par l'occupant : Vichy l'a décidé <input class="g s" data-answer="seul" data-why="Alone — that is the heart of Paxton's argument.">. La collaboration de Vichy est donc <input class="g" data-answer="volontaire" data-why="Chosen, not suffered: the opposite of the shield."> et non <input class="g s" data-answer="imposée" data-why="Paxton rejects the idea of a collaboration forced on France.">.</p></li>
+      <li>Que dit Paxton ? Pour chaque phrase, choisissez.
+        <table class="qp">
+          <tr><td>a. Vichy protégeait secrètement la France contre l'Allemagne.</td><td><select class="g" data-answer="Il le nie" data-why="He takes apart the double-game and shield thesis."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>b. Vichy avait son propre projet politique.</td><td><select class="g" data-answer="Il l'affirme" data-why="The Révolution nationale: Vichy's own programme against the Republic."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>c. Le statut des Juifs a été imposé par les Allemands.</td><td><select class="g" data-answer="Il le nie" data-why="Vichy decided it alone, in October 1940."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — Quelle est la différence entre « collaborer pour protéger » et « collaborer par conviction » ? Lequel des deux Paxton voit-il à Vichy, et pourquoi ?
+        <div class="starters"><b>Pour vous aider :</b> Collaborer pour protéger, il s'agit de… · Collaborer par conviction, c'est… · Pour Paxton, Vichy… car…</div>
+        <textarea data-model="Collaborer pour protéger, il s'agit de céder le moins possible à l'occupant afin d'éviter le pire. Collaborer par conviction, c'est partager une partie de ses idées et agir sans y être obligé. Pour Paxton, Vichy collabore par conviction, car il propose lui-même la collaboration et décide seul le statut des Juifs, au service de sa Révolution nationale."
+          data-ideas="protect = limit the damage::éviter le pire|protéger|céder|limiter;conviction = shared ideas::idées|conviction|partager|volontaire;evidence::propose|statut|seul|Révolution nationale|devance"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- 3 MITTERRAND -->
+  <section id="mitterrand">
+    <h2>3. François Mitterrand, entretien à Radio J</h2>
+    <p class="meta">13 novembre 1992 · le président refuse de parler au nom de la République</p>
+    <p class="before"><b>Before you read:</b> since de Gaulle, the official line had been that Vichy was a parenthesis: its acts were « nuls et non avenus », null and void. In 1992, fifty years after the Vél' d'Hiv', a committee asks President Mitterrand to recognise the responsibility of the French state. Look at what he refuses, and the word he uses for Vichy.</p>
+    <p class="keys"><b>Mots clés :</b> la République · la nation · engager (to commit, to bind) · une reconnaissance (formal acknowledgement) · juridique (legal)</p>
+    <blockquote>
+      <p>Mais la nation française n'a pas été engagée dans cette affaire, ni la république, c'était un régime nouveau, différent, <span class="gl" title="false friend: here « temporary, a one-off », not « occasional »">occasionnel</span>. […]</p>
+      <p>Je ne ferai pas une reconnaissance juridique d'une responsabilité de la République française.</p>
+    </blockquote>
+    <p class="src">Texte officiel : <a href="https://www.elysee.fr/francois-mitterrand/1992/11/13/extraits-de-linterview-de-m-francois-mitterrand-president-de-la-republique-accordee-a-radio-j-le-13-novembre-et-diffuse-le-22-sur-la-commemoration-de-la-grande-rafle-du-vel-dhiv-en-1942-et-la-polemique-autour-du-depot-dune-gerbe-sur-la-tombe-du-ma" target="_blank" rel="noopener">Élysée, entretien du 13 novembre 1992</a> · Contexte : <a href="https://www.larousse.fr/archives/journaux_annee/1993/75/chroniques_politiques" target="_blank" rel="noopener">Larousse, Journal de l'année 1993</a></p>
+    <div class="bank"><b>Banque de mots :</b> nation · république · occasionnel · juridique · de Gaulle · Londres · armée</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Pour Mitterrand, ni la <input class="g s" data-answer="nation" data-why="« la nation française n'a pas été engagée »."> ni la <input class="g s" data-answer="république | République" data-why="The Republic was suspended in 1940: Vichy called itself « l'État français »."> n'ont été engagées par Vichy. Vichy était un régime « nouveau, différent, <input class="g" data-answer="occasionnel" data-why="A one-off, temporary regime — a parenthesis in French history."> ». Il refuse donc une reconnaissance <input class="g s" data-answer="juridique" data-why="A legal acknowledgement would make the Republic answerable for Vichy's acts.">. Il reprend la ligne de <input class="g" data-answer="de Gaulle | Gaulle | général de Gaulle" data-why="For de Gaulle, Vichy's acts were « nuls et non avenus » — null and void.">.</p></li>
+      <li>Que dit Mitterrand ? Pour chaque phrase, choisissez.
+        <table class="qp">
+          <tr><td>a. Vichy était la continuité de la République.</td><td><select class="g" data-answer="Il le nie" data-why="« un régime nouveau, différent »: a break with the Republic."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>b. La République doit reconnaître une responsabilité juridique.</td><td><select class="g" data-answer="Il le nie" data-why="« Je ne ferai pas une reconnaissance juridique »."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>c. Vichy était un régime à part, provisoire.</td><td><select class="g" data-answer="Il l'affirme" data-why="« nouveau, différent, occasionnel »."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — Pourquoi est-il important, pour Mitterrand, de séparer la République et Vichy ? Que risquerait-on, selon lui, à les confondre ?
+        <div class="starters"><b>Pour vous aider :</b> Pour Mitterrand, il s'agit de protéger… · Si la République était responsable, alors… · Mais on peut lui répondre que…</div>
+        <textarea data-model="Pour Mitterrand, il s'agit de protéger la République : elle a été abolie en 1940, elle ne peut donc pas être coupable des crimes d'un régime qui l'a remplacée. Si la République était responsable, alors les valeurs républicaines elles-mêmes seraient salies. Mais on peut lui répondre que ce sont des fonctionnaires, des policiers et des gendarmes de l'État qui ont arrêté les Juifs."
+          data-ideas="protect the Republic::protéger|République|valeurs|abolie|remplacée;consequence::coupable|responsable|salies|confondre;counter-argument::policiers|gendarmes|fonctionnaires|État|administration"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- 4 CHIRAC -->
+  <section id="chirac">
+    <h2>4. Jacques Chirac, discours du Vél' d'Hiv'</h2>
+    <p class="meta">Paris, 16 juillet 1995 · deux mois après son élection · la France reconnaît</p>
+    <p class="before"><b>Before you read:</b> three years after Mitterrand's refusal, the new president speaks at the site of the round-up. He says what no president had said before — but notice how, at the end, he still saves « une certaine idée de la France ».</p>
+    <p class="keys"><b>Mots clés :</b> reconnaître · une faute (a wrong) · une dette (a debt) · les Lumières (the Enlightenment) · les Français libres (de Gaulle's Free French forces)</p>
+    <blockquote>
+      <p>[…] ces heures noires <span class="gl" title="stain">souillent</span> à jamais notre histoire, et sont une injure à notre passé et à nos traditions. Oui, la folie criminelle de l'occupant a été <span class="gl" title="assisted, backed up">secondée</span> par des Français, par l'État français.</p>
+      <p>Il y a cinquante-trois ans, le 16 juillet 1942, 450 policiers et gendarmes français, sous l'autorité de leurs chefs, répondaient aux <span class="gl" title="demands">exigences</span> des nazis. […]</p>
+      <p>La France, patrie des Lumières et des Droits de l'Homme, terre d'accueil et d'asile, la France, ce jour-là, accomplissait <span class="gl" title="what can never be undone">l'irréparable</span>. Manquant à sa parole, elle livrait ses protégés à leurs <span class="gl" title="executioners">bourreaux</span>. […] Nous conservons à leur égard une dette <span class="gl" title="that can never lapse or be wiped out">imprescriptible</span>.</p>
+      <p>[…] Certes, il y a les erreurs commises, il y a les fautes, il y a une faute collective. Mais il y a aussi la France, une certaine idée de la France, droite, généreuse, fidèle à ses traditions, à son génie. Cette France n'a jamais été à Vichy. Elle n'est plus, et depuis longtemps, à Paris. Elle est dans les <span class="gl" title="the Libyan desert, where de Gaulle's Free French fought">sables libyens</span> et partout où se battent des Français libres.</p>
+    </blockquote>
+    <p class="src">Texte officiel : <a href="https://www.vie-publique.fr/discours/196345-allocution-de-m-jacques-chirac-president-de-la-republique-sur-la-resp" target="_blank" rel="noopener">Vie publique, allocution du 16 juillet 1995</a></p>
+    <div class="bank"><b>Banque de mots :</b> secondée · 450 · bourreaux · collective · Vichy · libres · juridique · 13 000</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Chirac dit que la folie de l'occupant a été <input class="g s" data-answer="secondée" data-why="Backed up by Frenchmen, by the French state: the key admission."> par l'État français. Le 16 juillet 1942, <input class="g s" data-answer="450" data-why="450 police officers and gendarmes, under the authority of their superiors."> policiers et gendarmes répondaient aux exigences des nazis. Ce jour-là, la France a livré ses protégés à leurs <input class="g" data-answer="bourreaux" data-why="Those France had promised to protect — refugees among them — were handed over.">. Il parle d'une faute <input class="g" data-answer="collective" data-why="Not just a few individuals: a fault of the nation.">. Mais pour lui, la vraie France n'a jamais été à <input class="g s" data-answer="Vichy" data-why="« Cette France n'a jamais été à Vichy. »"> : elle était avec les Français <input class="g s" data-answer="libres" data-why="De Gaulle's Free French, fighting on.">.</p></li>
+      <li>Que dit Chirac ? Pour chaque phrase, choisissez.
+        <table class="qp">
+          <tr><td>a. L'État français a aidé l'occupant.</td><td><select class="g" data-answer="Il l'affirme" data-why="« secondée … par l'État français »."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>b. Toute la France était derrière Vichy.</td><td><select class="g" data-answer="Il le nie" data-why="« une certaine idée de la France … n'a jamais été à Vichy »."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>c. La France a une dette envers les victimes.</td><td><select class="g" data-answer="Il l'affirme" data-why="« une dette imprescriptible » — it can never be wiped out."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il n'en parle pas</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — Chirac reconnaît une faute, mais il sauve aussi « une certaine idée de la France ». Est-ce une contradiction ?
+        <div class="starters"><b>Pour vous aider :</b> D'un côté, Chirac reconnaît que… · De l'autre, il fait de la France libre… · À mon avis, il s'agit moins d'une contradiction que…</div>
+        <textarea data-model="D'un côté, Chirac reconnaît que l'État français a secondé l'occupant et que la France a commis une faute collective. De l'autre, il fait de la France libre et des Justes la vraie France, celle qui n'a jamais été à Vichy. À mon avis, il s'agit moins d'une contradiction que d'un équilibre : il accepte la responsabilité de l'État sans dire que tous les Français étaient coupables."
+          data-ideas="admission::secondée|faute|État français|responsab|reconnaît;the other France::France libre|Français libres|Résistance|de Gaulle|Justes|certaine idée;your judgement::contradiction|équilibre|à mon avis|il s'agit"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- 5 ZEMMOUR -->
+  <section id="zemmour">
+    <h2>5. Éric Zemmour, <em>Le Suicide français</em> — et la réponse de Paxton</h2>
+    <p class="meta">Livre d'octobre 2014 · réponse de Paxton dans <em>Le Monde</em>, 18 octobre 2014 · le retour du bouclier</p>
+    <p class="before"><b>Before you read:</b> Zemmour, a journalist and polemicist, wrote a best-seller with a chapter attacking Paxton. Historians reject his thesis; you study it here as evidence of how Vichy is still argued over. Read the claim, then the figures, and decide what in it is true and what it leaves out.</p>
+    <p class="keys"><b>Mots clés :</b> sacrifier · livrer (to hand over) · un Juif étranger / un Juif français · trier (to sort, to select) · réhabiliter (to restore someone's reputation)</p>
+    <div class="resume"><span class="lab">Summary written for this activity (the book is in copyright)</span>
+      Selon Zemmour, Pétain et Laval auraient fait un choix : livrer aux Allemands les Juifs étrangers pour sauver les Juifs français. Depuis 2014, il répète que Vichy a « protégé les Juifs français et donné les Juifs étrangers ». C'est une nouvelle version de la thèse du bouclier. Il ne nie pas les lois de 1940 contre les Juifs français, mais il les présente comme une concession patriotique.</div>
+    <table class="rep">
+      <tr><th colspan="2">Les faits</th></tr>
+      <tr><td>Juifs déportés de France, 1942–1944</td><td>environ 76 000 ; environ 3 800 ont survécu</td></tr>
+      <tr><td>Juifs français parmi les victimes</td><td>environ 24 500</td></tr>
+      <tr><td>Octobre 1940</td><td>Le statut des Juifs, décidé par Vichy, exclut aussi les Juifs français de la fonction publique, de l'armée, de l'enseignement.</td></tr>
+      <tr><td>Septembre 1942</td><td>Vichy hésite à livrer les Juifs de nationalité française.</td></tr>
+    </table>
+    <p class="txt"><b>La réponse de Paxton</b>, titre de sa tribune dans <em>Le Monde</em> : « Vichy, une collaboration active et lamentable ».</p>
+    <p class="src">Sources : <a href="https://www.herodote.net/L_eleve_Zemmour_peut_mieux_faire_-article-1478.php" target="_blank" rel="noopener">Hérodote, la thèse de Zemmour et la réponse des historiens</a> · <a href="https://www.herodote.net/Robert_Paxton_Vichy_et_les_juifs_francais-actualite-521.php" target="_blank" rel="noopener">Hérodote, Paxton répond (2021)</a> · <a href="https://halshs.archives-ouvertes.fr/halshs-01738247v1/file/juifs-natifs-du-constantinois-01.pdf" target="_blank" rel="noopener">HAL, chiffres de Serge Klarsfeld</a> · <a href="https://en.wikipedia.org/wiki/The_French_Suicide" target="_blank" rel="noopener">Le Monde, 18 octobre 2014 (référence via Wikipedia)</a></p>
+    <div class="bank"><b>Banque de mots :</b> protégé · étrangers · français · frappe · active · bouclier · allemands · passive</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Zemmour affirme que Vichy a <input class="g" data-answer="protégé | sauvé" data-why="His claim: Vichy protected French Jews."> les Juifs français et sacrifié les Juifs <input class="g" data-answer="étrangers" data-why="Foreign and stateless Jews, many of them refugees.">. C'est le retour de la thèse du <input class="g" data-answer="bouclier" data-why="The post-war defence of Pétain, which Paxton had taken apart.">. Mais parmi les victimes, environ 24 500 Juifs étaient <input class="g s" data-answer="français" data-why="About a third of the victims held French nationality.">, et dès 1940 le statut des Juifs <input class="g s" data-answer="frappe" data-why="The 1940 statute hit French Jews too: Vichy's own law."> aussi les Juifs français. Paxton répond : Vichy, une collaboration « <input class="g s" data-answer="active" data-why="Active, not passive: Vichy acted before being asked."> et lamentable ».</p></li>
+      <li>Que dit Zemmour ? Pour chaque phrase, choisissez.
+        <table class="qp">
+          <tr><td>a. Vichy a protégé les Juifs français.</td><td><select class="g" data-answer="Il l'affirme" data-why="That is the core of his thesis."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il le reconnaît mais le justifie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>b. Vichy a pris des lois contre les Juifs français dès 1940.</td><td><select class="g" data-answer="Il le reconnaît mais le justifie" data-why="He does not deny the 1940 laws, but presents them as a patriotic concession."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il le reconnaît mais le justifie</option><option>Il n'en parle pas</option></select></td></tr>
+          <tr><td>c. La thèse de Paxton est juste.</td><td><select class="g" data-answer="Il le nie" data-why="His chapter attacks Paxton directly."><option value="">— choisir —</option><option>Il l'affirme</option><option>Il le nie</option><option>Il le reconnaît mais le justifie</option><option>Il n'en parle pas</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — Qu'est-ce qui est vrai dans la thèse de Zemmour, et qu'est-ce qu'elle oublie ? Appuyez-vous sur les chiffres.
+        <div class="starters"><b>Pour vous aider :</b> Il est vrai que… (septembre 1942) · Mais cette thèse oublie que… (24 500 · statut de 1940) · Protéger les uns en livrant les autres, il s'agit de…</div>
+        <textarea data-model="Il est vrai qu'en 1942 Vichy a hésité à livrer les Juifs de nationalité française, et que la plupart des déportés étaient étrangers. Mais cette thèse oublie qu'environ 24 500 Juifs français ont été victimes, et que dès 1940 le statut des Juifs, décidé par Vichy seul, les excluait déjà de la nation. Protéger les uns en livrant les autres, il ne s'agit pas de protéger mais de trier. C'est la vieille thèse du bouclier."
+          data-ideas="what is true::il est vrai|hésité|1942|étrangers|majorité;what it leaves out::24 500|statut|1940|victimes|exclu;judgement::trier|bouclier|réhabiliter|Paxton|livrer"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- LANGUE -->
+  <section id="langue">
+    <h2>La langue de l'interprétation</h2>
+    <p class="meta">Unit 11 grammar: faire + infinitif and il s'agit de / il convient de (H17/H21) · lequel, auquel, à quoi (B4/C6) — the structures of Paper 3 follow-up questions and of Paper 2 analysis.</p>
+    <p class="before"><b>Notice first:</b> you have already used these structures in the cards. Look at them again before the exercises.</p>
+    <blockquote>
+      <p>Pétain veut <b>faire croire</b> que la collaboration est un choix d'honneur.</p>
+      <p>Pour Mitterrand, <b>il s'agit de</b> protéger la République.</p>
+      <p><b>Lequel</b> des deux Paxton voit-il à Vichy ?</p>
+    </blockquote>
+    <ol class="q">
+      <li>Dans « Pétain veut faire croire… », qui doit croire ? <select class="g" data-answer="les Français" data-why="faire + infinitive = to make someone do something: Pétain makes the French believe."><option value="">— choisir —</option><option>Pétain</option><option>les Français</option><option>Hitler</option></select></li>
+      <li>Après « il s'agit », on trouve : <select class="g" data-answer="de + infinitif ou nom" data-why="il s'agit de protéger / il s'agit d'une lecture. The subject is always the impersonal « il »."><option value="">— choisir —</option><option>de + infinitif ou nom</option><option>que + subjonctif</option><option>à + infinitif</option></select></li>
+      <li>« Lequel » remplace : <select class="g" data-answer="quel + nom (quel des deux…)" data-why="lequel = which one; it agrees: lequel, laquelle, lesquels, lesquelles."><option value="">— choisir —</option><option>quel + nom (quel des deux…)</option><option>qui</option><option>que</option></select></li>
+    </ol>
+    <h3>A. faire + infinitif</h3>
+    <div class="bank"><b>Banque de mots :</b> faire croire · faire taire · a fait arrêter · faire porter · faire oublier</div>
+    <ol class="q">
+      <li>Dans son discours, Pétain veut <input class="g" data-answer="faire croire" data-why="To make the French believe the choice was free."> que la collaboration est libre.</li>
+      <li>Vichy dissout les syndicats pour <input class="g" data-answer="faire taire" data-why="faire taire = to silence."> toute opposition.</li>
+      <li>En juillet 1942, l'État français <input class="g" data-answer="a fait arrêter" data-why="It had the Jews arrested — by its own police."> 13 000 Juifs par sa propre police.</li>
+      <li>Mitterrand refuse de <input class="g" data-answer="faire porter" data-why="faire porter la responsabilité à qqn = to lay the responsibility on someone."> à la République la responsabilité de Vichy.</li>
+      <li>Zemmour voudrait <input class="g" data-answer="faire oublier" data-why="To make people forget the 24 500 French victims."> le rôle de Vichy dans la déportation.</li>
+    </ol>
+    <h3>B. il s'agit de · il convient de</h3>
+    <div class="bank"><b>Banque de mots :</b> il s'agit de · il convient de · il s'agit d'</div>
+    <ol class="q">
+      <li>Dans ce discours, <input class="g l" data-answer="il s'agit de" data-why="il s'agit de + infinitive: what the speech is about, what it is trying to do."> justifier la poignée de main de Montoire.</li>
+      <li>Avant de juger Vichy, <input class="g l" data-answer="il convient de" data-why="il convient de = it is appropriate to, one should: the register of the essay."> distinguer le bouclier et la conviction.</li>
+      <li>Pour Paxton, <input class="g l" data-answer="il s'agit d'" data-why="il s'agit d' + noun beginning with a vowel."> une collaboration voulue, pas subie.</li>
+    </ol>
+    <h3>C. Les questions de l'examinateur</h3>
+    <ol class="q">
+      <li><select class="g" data-answer="Lequel" data-why="« des deux présidents » is masculine: lequel."><option value="">—</option><option>Lequel</option><option>Laquelle</option><option>Auquel</option><option>À quoi</option><option>De quoi</option></select> des deux présidents reconnaît la responsabilité de l'État ?</li>
+      <li><select class="g" data-answer="À quoi" data-why="faire allusion à + a thing, unnamed: à quoi."><option value="">—</option><option>Lequel</option><option>Laquelle</option><option>Auquel</option><option>À quoi</option><option>De quoi</option></select> Pétain fait-il allusion quand il parle de « diktat » ?</li>
+      <li><select class="g" data-answer="Auquel" data-why="répondre à + un argument (masc.): à + lequel = auquel."><option value="">—</option><option>Lequel</option><option>Laquelle</option><option>Auquel</option><option>À quoi</option><option>De quoi</option></select> de ces arguments Paxton répond-il ?</li>
+      <li><select class="g" data-answer="De quoi" data-why="parler de + a thing: de quoi."><option value="">—</option><option>Lequel</option><option>Laquelle</option><option>Auquel</option><option>À quoi</option><option>De quoi</option></select> Chirac parle-t-il quand il évoque « une dette imprescriptible » ?</li>
+      <li><select class="g" data-answer="Laquelle" data-why="« de ces lectures » is feminine: laquelle."><option value="">—</option><option>Lequel</option><option>Laquelle</option><option>Auquel</option><option>À quoi</option><option>De quoi</option></select> de ces lectures vous convainc le plus ?</li>
+      <li class="defi-li"><b>Défi</b> — Jouez l'examinateur : écrivez deux questions sur ces textes avec <em>lequel / auquel / à quoi</em>, puis répondez à l'une d'elles avec <em>il s'agit de</em> ou <em>faire + infinitif</em>.
+        <div class="starters"><b>Pour vous aider :</b> Auquel de ces présidents… ? · À quoi Chirac fait-il référence quand… ? · Il s'agit de… · Il veut faire comprendre que…</div>
+        <textarea data-model="Auquel de ces présidents Chirac répond-il en 1995 ? À quoi fait-il référence quand il parle des « sables libyens » ? — Il répond à Mitterrand : il s'agit de reconnaître enfin ce que Mitterrand refusait, la responsabilité de l'État français, tout en voulant faire comprendre que la France libre, elle, n'a jamais été à Vichy."
+          data-ideas="lequel / auquel::lequel|laquelle|lesquels|auquel|à laquelle|duquel;à quoi / de quoi::à quoi|de quoi;answer structure::il s'agit|faire comprendre|faire croire|faire porter|faire oublier|il convient"
+          placeholder="Vos deux questions, puis votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- RELIER -->
+  <section id="relier">
+    <h2>Relier les lectures</h2>
+    <p class="meta">Now that you have read all five: who could have said this?</p>
+    <table class="qp">
+      <tr><td>1. « La collaboration est mon choix, fait dans l'honneur. »</td><td><select class="g" data-answer="Pétain" data-why="« Cette politique est la mienne. »"><option value="">— qui ? —</option><option>Pétain</option><option>Paxton</option><option>Mitterrand</option><option>Chirac</option><option>Zemmour</option></select></td></tr>
+      <tr><td>2. « Vichy n'était pas la République. »</td><td><select class="g" data-answer="Mitterrand" data-why="« un régime nouveau, différent, occasionnel »."><option value="">— qui ? —</option><option>Pétain</option><option>Paxton</option><option>Mitterrand</option><option>Chirac</option><option>Zemmour</option></select></td></tr>
+      <tr><td>3. « Vichy est allé plus loin que ce que les Allemands demandaient. »</td><td><select class="g" data-answer="Paxton" data-why="The historian's thesis: Vichy anticipated German demands."><option value="">— qui ? —</option><option>Pétain</option><option>Paxton</option><option>Mitterrand</option><option>Chirac</option><option>Zemmour</option></select></td></tr>
+      <tr><td>4. « L'État français a secondé l'occupant. »</td><td><select class="g" data-answer="Chirac" data-why="16 July 1995."><option value="">— qui ? —</option><option>Pétain</option><option>Paxton</option><option>Mitterrand</option><option>Chirac</option><option>Zemmour</option></select></td></tr>
+      <tr><td>5. « Vichy a sacrifié les uns pour sauver les autres. »</td><td><select class="g" data-answer="Zemmour" data-why="Foreign Jews handed over to save French Jews: his thesis."><option value="">— qui ? —</option><option>Pétain</option><option>Paxton</option><option>Mitterrand</option><option>Chirac</option><option>Zemmour</option></select></td></tr>
+      <tr><td>6. Lequel de ces cinq défend, cinquante ans après Pétain, une version de son argument ?</td><td><select class="g" data-answer="Zemmour" data-why="Pétain's « bouclier », brought back in 2014."><option value="">— qui ? —</option><option>Pétain</option><option>Paxton</option><option>Mitterrand</option><option>Chirac</option><option>Zemmour</option></select></td></tr>
+    </table>
+    <div class="defi" style="margin-top:14px">
+      <h2>Défi final</h2>
+      <p>Écrivez un paragraphe (120 à 150 mots) pour répondre à la question de l'examinateur : <b>« Vichy, est-ce la France ? »</b> Utilisez au moins trois des cinq lectures, un connecteur de concession (<em>certes… mais</em>, <em>bien que</em>), <em>il s'agit de</em> ou <em>faire + infinitif</em>, et une question avec <em>lequel</em> ou <em>auquel</em>.</p>
+      <div class="starters"><b>Pour vous aider :</b> Pour Pétain, … · Certes, Mitterrand affirme que… mais… · Depuis Paxton, on sait que… · En 1995, Chirac… · Laquelle de ces lectures… ? · À mon avis, il s'agit de…</div>
+      <textarea style="min-height:180px" data-model="Pour Pétain, Vichy était la France : il présente la collaboration comme un choix libre, fait dans l'honneur. Certes, Mitterrand affirme en 1992 que Vichy n'était pas la République, mais un régime « occasionnel ». Mais depuis Paxton, on sait que Vichy a proposé la collaboration et décidé seul le statut des Juifs : ce n'était pas une parenthèse imposée par l'occupant. C'est pourquoi Chirac reconnaît en 1995 que l'État français a secondé l'occupant, tout en distinguant la France libre. Laquelle de ces lectures est la plus juste ? À mon avis, il s'agit de distinguer l'État et la nation : l'État français a commis des crimes, mais toute la France n'était pas à Vichy. La thèse de Zemmour, elle, cherche à faire oublier cette responsabilité."
+        data-ideas="concession::certes|bien que|quoique|même si;at least three readings::Pétain|Paxton|Mitterrand|Chirac|Zemmour;Unit 11 structures::il s'agit|il convient|faire croire|faire oublier|faire porter|faire comprendre;interrogative::lequel|laquelle|auquel|à laquelle|lesquels;evidence::statut|1940|Vél|1942|secondée|Montoire"
+        placeholder="Votre paragraphe…"></textarea>
     </div>
-
-    <header>
-        <h1>Le Régime de Vichy : Analyse Historique</h1>
-        <div class="subtitle">Activité de français niveau B2 (A-Level Edexcel)</div>
-        <div style="margin-top: 15px; background-color: rgba(255,255,255,0.1); padding: 10px; border-radius: 6px; display: inline-block;">
-            Thème : La France pendant la Seconde Guerre mondiale
-        </div>
-    </header>
-
-    <div class="instructions">
-        <p><strong>Instructions :</strong> Complétez toutes les parties de cette activité. Les réponses doivent être rédigées en français. Utilisez le clavier d'accents pour les caractères spéciaux. Vous pouvez glisser-déposer les mots de la banque vers les cases correspondantes.</p>
-    </div>
-
-    <!-- Part 1: Comprehension Text and Questions -->
-    <h2 class="section-title">Partie 1 : Compréhension écrite</h2>
-    
-    <div class="activity-section">
-        <p><strong>Consigne :</strong> Lisez attentivement le texte suivant, puis répondez aux questions en français.</p>
-        
-        <div class="comprehension-text">
-            <p>L'historiographie du régime de Vichy a considérablement évolué depuis les travaux fondateurs de Robert O. Paxton. Dans son ouvrage « Vichy France: Old Guard and New Order » (1972), Paxton a révolutionné la compréhension de cette période en démontrant que le régime de Vichy n'était pas simplement un gouvernement imposé par l'occupant allemand, mais qu'il poursuivait son propre projet politique réactionnaire.</p>
-            
-            <p>Contrairement au mythe du « bouclier » avancé par les défenseurs de Pétain, selon lequel le maréchal aurait protégé la France en collaborant superficiellement tout en sabotant secrètement les exigences allemandes, Paxton révèle une collaboration active et volontaire. Le régime a anticipé les demandes nazies, notamment dans le domaine de la législation antisémite, en promulguant le statut des Juifs dès octobre 1940, sans pression allemande.</p>
-            
-            <p>La « Révolution nationale » menée par Vichy visait à régénérer la France selon des valeurs traditionalistes, opposées à l'héritage républicain du « Liberté, Égalité, Fraternité ». Cette idéologie s'incarnait dans la nouvelle devise « Travail, Famille, Patrie » et dans une série de mesures autoritaires : dissolution des syndicats, suppression du droit de grève, et contrôle strict des médias.</p>
-            
-            <p>Paxton souligne également que l'administration française a activement participé à la persécution des Juifs, allant souvent au-delà des exigences allemandes. Les archives démontrent que la rafle du Vél' d'Hiv' de juillet 1942 fut principalement organisée et exécutée par la police française, avec un zèle qui surprit même les autorités d'occupation.</p>
-            
-            <p>Cette réinterprétation historique a profondément modifié la mémoire collective française, mettant fin à la thèse commode d'une France majoritairement résistante et d'un Vichy contraint à la collaboration. L'analyse de Paxton révèle la complexité morale d'une période où de nombreux Français ont soutenu ou toléré le régime, remettant en cause l'idée d'une nation unanimement opposée à l'occupant.</p>
-        </div>
-        
-        <div class="question">
-            <div class="question-text">1. Quelle est la thèse principale de Robert Paxton concernant le régime de Vichy, et en quoi diffère-t-elle de l'image traditionnelle du « bouclier » ? (Répondez en 3-4 phrases)</div>
-            <textarea id="q1" placeholder="Votre réponse en français..."></textarea>
-            <div class="helper">Conseil : Mentionnez les concepts de collaboration active et de projet politique autonome.</div>
-        </div>
-        
-        <div class="question">
-            <div class="question-text">2. Selon le texte, comment la « Révolution nationale » de Vichy s'opposait-elle aux valeurs républicaines ? Donnez deux exemples précis. (Répondez en 2-3 phrases)</div>
-            <textarea id="q2" placeholder="Votre réponse en français..."></textarea>
-        </div>
-        
-        <div class="question">
-            <div class="question-text">3. Quelle preuve le texte avance-t-il pour démontrer l'initiative autonome de Vichy dans la persécution des Juifs ? (Répondez en 2-3 phrases)</div>
-            <textarea id="q3" placeholder="Votre réponse en français..."></textarea>
-        </div>
-        
-        <div class="question">
-            <div class="question-text">4. Comment l'analyse de Paxton a-t-elle transformé la mémoire collective française de la Seconde Guerre mondiale ? (Répondez en 2-3 phrases)</div>
-            <textarea id="q4" placeholder="Votre réponse en français..."></textarea>
-        </div>
-    </div>
-
-    <!-- Part 2: Cloze Exercise -->
-    <h2 class="section-title">Partie 2 : Texte à trous</h2>
-    
-    <div class="activity-section">
-        <p><strong>Consigne :</strong> Complétez le texte avec les mots appropriés. Vous pouvez glisser-déposer les mots de la banque ou les taper directement.</p>
-        
-        <div class="cloze-passage">
-            <p>
-                Instauré en juillet 1940 après la défaite française, le régime de Vichy se caractérisait par sa nature 
-                <span class="gap"><input type="text" id="gap1"></span>. 
-                Dirigé par le maréchal Philippe Pétain, héros de la Première Guerre mondiale, le gouvernement abandonna la devise républicaine « Liberté, Égalité, Fraternité » au profit de « Travail, Famille, Patrie ». Cette nouvelle orientation idéologique, qualifiée de 
-                <span class="gap"><input type="text" id="gap2"></span>, 
-                visait à régénérer la société française par un retour aux valeurs traditionnelles et une rupture avec l'héritage de la Révolution française.
-            </p>
-            <p>
-                Contrairement à la légende d'un Vichy contraint à la 
-                <span class="gap"><input type="text" id="gap3"></span>, 
-                les recherches historiques ont démontré que le régime anticipait souvent les exigences allemandes. Dès octobre 1940, Vichy promulgua le 
-                <span class="gap"><input type="text" id="gap4"></span> 
-                sans pression extérieure, instituant une discrimination légale contre les Juifs. L'administration française participa activement aux persécutions, notamment lors de la rafle du Vélodrome d'Hiver en juillet 1942, principalement organisée par la 
-                <span class="gap"><input type="text" id="gap5"></span>.
-            </p>
-            <p>
-                Après la Libération, Pétain fut jugé pour 
-                <span class="gap"><input type="text" id="gap6"></span> 
-                et condamné à mort, peine commuée en détention à perpétuité en raison de son âge et de ses services passés. Le débat historique sur la nature de son régime continue de diviser la société française, entre ceux qui voient en lui un bouclier nécessaire et ceux qui dénoncent une 
-                <span class="gap"><input type="text" id="gap7"></span> 
-                active avec l'occupant nazi.
-            </p>
-        </div>
-        
-        <div class="word-bank">
-            <div class="word-bank-title">Banque de mots (glissez-déposez ou tapez) :</div>
-            <div class="word-list" id="wordBank">
-                <div class="word-item" draggable="true" data-word="autoritaire">autoritaire</div>
-                <div class="word-item" draggable="true" data-word="collaboration">collaboration</div>
-                <div class="word-item" draggable="true" data-word="police française">police française</div>
-                <div class="word-item" draggable="true" data-word="trahison">trahison</div>
-                <div class="word-item" draggable="true" data-word="Révolution nationale">Révolution nationale</div>
-                <div class="word-item" draggable="true" data-word="statut des Juifs">statut des Juifs</div>
-                <div class="word-item" draggable="true" data-word="résistance">résistance</div>
-                <div class="word-item" draggable="true" data-word="démocratique">démocratique</div>
-                <div class="word-item" draggable="true" data-word="libérale">libérale</div>
-                <div class="word-item" draggable="true" data-word="armistice">armistice</div>
-            </div>
-            <div class="helper">Certains mots sont des leurres et ne correspondent pas aux lacunes.</div>
-        </div>
-    </div>
-
-    <!-- Part 3: Grammar Exercise -->
-    <h2 class="section-title">Partie 3 : Grammaire - Les infinitifs dépendants et passés</h2>
-    
-    <div class="activity-section">
-        <div class="grammar-instruction">
-            <p><strong>Rappel grammatical :</strong> L'infinitif passé (avoir/être + participe passé) exprime une action antérieure. L'infinitif dépendant s'utilise après certaines prépositions (après, sans, pour) ou verbes spécifiques.</p>
-            <p><strong>Exemples :</strong> Après avoir collaboré... (infinitif passé) / Continuer à résister... (infinitif dépendant)</p>
-        </div>
-        
-        <p><strong>Consigne :</strong> Complétez les phrases avec la forme correcte de l'infinitif. Attention à la construction et aux accords.</p>
-        
-        <div class="grammar-exercise">
-            <div class="grammar-sentence">
-                1. Pétain a prétendu 
-                <span class="grammar-gap"><input type="text" id="grammar1" placeholder="Infinitif passé"></span> 
-                la population française pendant l'Occupation.
-                <div class="grammar-hint">Verbe: protéger (action antérieure à "a prétendu")</div>
-            </div>
-            
-            <div class="grammar-sentence">
-                2. Les historiens continuent 
-                <span class="grammar-gap"><input type="text" id="grammar2" placeholder="Infinitif dépendant"></span> 
-                l'héritage controversé du régime de Vichy.
-                <div class="grammar-hint">Verbe: analyser (après "continuer")</div>
-            </div>
-            
-            <div class="grammar-sentence">
-                3. Après 
-                <span class="grammar-gap"><input type="text" id="grammar3" placeholder="Infinitif passé"></span> 
-                avec les autorités allemandes, certains responsables de Vichy furent jugés.
-                <div class="grammar-hint">Verbe: collaborer (action antérieure)</div>
-            </div>
-            
-            <div class="grammar-sentence">
-                4. La législation de Vichy semble 
-                <span class="grammar-gap"><input type="text" id="grammar4" placeholder="Infinitif passé"></span> 
-                les mesures antisémites sans y être contrainte.
-                <div class="grammar-hint">Verbe: anticiper (action antérieure)</div>
-            </div>
-            
-            <div class="grammar-sentence">
-                5. Sans 
-                <span class="grammar-gap"><input type="text" id="grammar5" placeholder="Infinitif passé"></span> 
-                accès aux archives, les premières études sur Vichy étaient incomplètes.
-                <div class="grammar-hint">Verbe: avoir (après "sans")</div>
-            </div>
-            
-            <div class="grammar-sentence">
-                6. Le gouvernement a essayé 
-                <span class="grammar-gap"><input type="text" id="grammar6" placeholder="Infinitif dépendant"></span> 
-                son action par la métaphore du bouclier.
-                <div class="grammar-hint">Verbe: justifier (après "essayer de")</div>
-            </div>
-            
-            <div class="grammar-sentence">
-                7. Après 
-                <span class="grammar-gap"><input type="text" id="grammar7" placeholder="Infinitif passé"></span> 
-                sur l'île d'Yeu, Pétain y est mort en 1951.
-                <div class="grammar-hint">Verbe: être exilé (passif, action antérieure)</div>
-            </div>
-            
-            <div class="grammar-sentence">
-                8. Certains politiques risquent 
-                <span class="grammar-gap"><input type="text" id="grammar8" placeholder="Infinitif dépendant"></span> 
-                la mémoire de Vichy à des fins électorales.
-                <div class="grammar-hint">Verbe: instrumentaliser (après "risquer de")</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Action Buttons -->
-    <div class="button-container">
-        <button id="submitBtn">Soumettre les réponses</button>
-        <button id="resetBtn">Réinitialiser</button>
-        <button id="downloadBtn" class="hidden">Télécharger mon évaluation</button>
-    </div>
-
-    <!-- Results Section -->
-    <div id="results" class="hidden">
-        <h2 class="section-title">Résultats et Feedback</h2>
-        
-        <div class="results-card">
-            <div id="scoreDisplay" class="score-display">
-                <!-- Score will be inserted here -->
-            </div>
-            
-            <div class="feedback-section">
-                <div class="feedback-title">Feedback détaillé</div>
-                <div id="detailedFeedback" class="feedback-content">
-                    <!-- Feedback will be inserted here -->
-                </div>
-            </div>
-            
-            <div class="feedback-section">
-                <div class="feedback-title">Suggestions pour progresser</div>
-                <div id="improvementSuggestions" class="feedback-content">
-                    <!-- Suggestions will be inserted here -->
-                </div>
-            </div>
-            
-            <div style="text-align: center; margin-top: 30px;">
-                <button id="retryBtn">Refaire l'activité</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Initialize drag and drop for word bank
-        const wordItems = document.querySelectorAll('.word-item');
-        let draggedWord = null;
-
-        wordItems.forEach(item => {
-            item.addEventListener('dragstart', function(e) {
-                draggedWord = this.getAttribute('data-word');
-                this.style.opacity = '0.4';
-            });
-            
-            item.addEventListener('dragend', function() {
-                this.style.opacity = '1';
-                draggedWord = null;
-            });
-        });
-
-        // Allow dropping on gap inputs
-        const gapInputs = document.querySelectorAll('.gap input');
-        gapInputs.forEach(input => {
-            input.addEventListener('dragover', function(e) {
-                e.preventDefault();
-                this.style.backgroundColor = '#e8f4fc';
-            });
-            
-            input.addEventListener('dragleave', function() {
-                this.style.backgroundColor = 'white';
-            });
-            
-            input.addEventListener('drop', function(e) {
-                e.preventDefault();
-                if (draggedWord) {
-                    this.value = draggedWord;
-                    this.style.backgroundColor = 'white';
-                }
-            });
-        });
-
-        // Accent Keyboard Functionality
-        document.querySelectorAll('.key').forEach(key => {
-            key.addEventListener('click', function() {
-                const char = this.getAttribute('data-char');
-                const activeElement = document.activeElement;
-                
-                if (activeElement && (activeElement.tagName === 'TEXTAREA' || activeElement.tagName === 'INPUT')) {
-                    const start = activeElement.selectionStart;
-                    const end = activeElement.selectionEnd;
-                    const text = activeElement.value;
-                    
-                    activeElement.value = text.substring(0, start) + char + text.substring(end);
-                    activeElement.selectionStart = activeElement.selectionEnd = start + char.length;
-                    activeElement.focus();
-                }
-            });
-        });
-
-        // Correct Answers
-        const clozeAnswers = {
-            gap1: "autoritaire",
-            gap2: "Révolution nationale",
-            gap3: "collaboration",
-            gap4: "statut des Juifs",
-            gap5: "police française",
-            gap6: "trahison",
-            gap7: "collaboration"
-        };
-
-        const grammarAnswers = {
-            grammar1: "avoir protégé",
-            grammar2: "d'analyser",
-            grammar3: "avoir collaboré",
-            grammar4: "avoir anticipé",
-            grammar5: "avoir eu",
-            grammar6: "de justifier",
-            grammar7: "avoir été exilé",
-            grammar8: "d'instrumentaliser"
-        };
-
-        // Comprehension keywords for evaluation
-        const comprehensionKeywords = [
-            ["collaboration active", "projet politique autonome", "mythe du bouclier", "Paxton", "volontaire", "anticipait"],
-            ["Travail Famille Patrie", "valeurs traditionalistes", "rupture avec la République", "syndicats dissous", "droit de grève", "médias contrôlés"],
-            ["statut des Juifs 1940", "sans pression allemande", "rafle du Vél d'Hiv", "police française", "zèle"],
-            ["mémoire collective", "France résistante", "mythe", "complexité morale", "soutien au régime"]
-        ];
-
-        // Button Event Listeners
-        document.getElementById('submitBtn').addEventListener('click', evaluateAnswers);
-        document.getElementById('resetBtn').addEventListener('click', resetAllAnswers);
-        document.getElementById('retryBtn').addEventListener('click', () => {
-            resetAllAnswers();
-            document.getElementById('results').classList.add('hidden');
-            document.getElementById('downloadBtn').classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        document.getElementById('downloadBtn').addEventListener('click', downloadEvaluation);
-
-        function evaluateAnswers() {
-            let score = 0;
-            let maxScore = 19; // 4 comp (4 points) + 7 cloze (7 points) + 8 grammar (8 points)
-            let feedbackHTML = "";
-            
-            // Evaluate comprehension questions
-            feedbackHTML += "<h3>Partie 1 : Compréhension</h3>";
-            for (let i = 1; i <= 4; i++) {
-                const answer = document.getElementById('q' + i).value.trim().toLowerCase();
-                let questionScore = 0;
-                let foundKeywords = [];
-                
-                comprehensionKeywords[i-1].forEach(keyword => {
-                    if (answer.includes(keyword.toLowerCase())) {
-                        questionScore += 0.25;
-                        foundKeywords.push(keyword);
-                    }
-                });
-                
-                questionScore = Math.min(1, questionScore);
-                score += questionScore;
-                
-                feedbackHTML += `<p><strong>Question ${i}:</strong> ${questionScore.toFixed(2)}/1 point`;
-                if (foundKeywords.length > 0) {
-                    feedbackHTML += `<br><small>Mots-clés identifiés: ${foundKeywords.join(', ')}</small>`;
-                }
-                if (questionScore < 0.5) {
-                    feedbackHTML += `<br><small style='color:#e74c3c'>Conseil: Relisez le paragraphe correspondant dans le texte.</small>`;
-                }
-                feedbackHTML += "</p>";
-            }
-            
-            // Evaluate cloze exercise
-            feedbackHTML += "<h3>Partie 2 : Texte à trous</h3><ul>";
-            for (let i = 1; i <= 7; i++) {
-                const gapId = 'gap' + i;
-                const userAnswer = document.getElementById(gapId).value.trim();
-                const correctAnswer = clozeAnswers[gapId];
-                
-                if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
-                    score += 1;
-                    feedbackHTML += `<li>Gap ${i}: <span style='color:green'>✓ Correct</span> (${correctAnswer})</li>`;
-                } else {
-                    feedbackHTML += `<li>Gap ${i}: <span style='color:red'>✗ Incorrect</span>. Réponse: "${correctAnswer}"</li>`;
-                }
-            }
-            feedbackHTML += "</ul>";
-            
-            // Evaluate grammar exercise
-            feedbackHTML += "<h3>Partie 3 : Grammaire</h3><ul>";
-            for (let i = 1; i <= 8; i++) {
-                const grammarId = 'grammar' + i;
-                const userAnswer = document.getElementById(grammarId).value.trim();
-                const correctAnswer = grammarAnswers[grammarId];
-                
-                // Normalize answers for comparison
-                const normalizedUser = userAnswer.toLowerCase().replace(/[´`'’]/g, "'");
-                const normalizedCorrect = correctAnswer.toLowerCase();
-                
-                let isCorrect = false;
-                
-                // Flexible checking for grammar variations
-                switch(i) {
-                    case 1: isCorrect = normalizedUser === "avoir protégé" || normalizedUser === "avoir proteger"; break;
-                    case 2: isCorrect = normalizedUser === "d'analyser" || normalizedUser === "de analyser"; break;
-                    case 3: isCorrect = normalizedUser === "avoir collaboré" || normalizedUser === "avoir collabore"; break;
-                    case 4: isCorrect = normalizedUser === "avoir anticipé" || normalizedUser === "avoir anticipe"; break;
-                    case 5: isCorrect = normalizedUser === "avoir eu"; break;
-                    case 6: isCorrect = normalizedUser === "de justifier" || normalizedUser === "d'justifier"; break;
-                    case 7: isCorrect = normalizedUser === "avoir été exilé" || normalizedUser === "avoir ete exile"; break;
-                    case 8: isCorrect = normalizedUser === "d'instrumentaliser" || normalizedUser === "de instrumentaliser"; break;
-                }
-                
-                if (isCorrect) {
-                    score += 1;
-                    feedbackHTML += `<li>Exercice ${i}: <span style='color:green'>✓ Correct</span></li>`;
-                } else {
-                    feedbackHTML += `<li>Exercice ${i}: <span style='color:red'>✗ Votre réponse: "${userAnswer}"<br>Forme attendue: "${correctAnswer}"</span></li>`;
-                }
-            }
-            feedbackHTML += "</ul>";
-            
-            // Calculate percentage and display results
-            const percentage = Math.round((score / maxScore) * 100);
-            const scoreDisplay = document.getElementById('scoreDisplay');
-            
-            let scoreClass = "low-score";
-            if (percentage >= 75) scoreClass = "high-score";
-            else if (percentage >= 60) scoreClass = "medium-score";
-            
-            scoreDisplay.innerHTML = `
-                <div>Score final: ${score.toFixed(1)}/${maxScore}</div>
-                <div class="${scoreClass}" style="font-size: 2.5rem; margin: 15px 0;">${percentage}%</div>
-                <div>Niveau: ${getFrenchLevel(percentage)}</div>
-            `;
-            
-            document.getElementById('detailedFeedback').innerHTML = feedbackHTML;
-            
-            // Generate improvement suggestions
-            const suggestions = document.getElementById('improvementSuggestions');
-            if (percentage < 60) {
-                suggestions.innerHTML = `
-                    <p><strong>Domaines à renforcer :</strong></p>
-                    <ul>
-                        <li><strong>Compréhension :</strong> Entraînez-vous à identifier les idées principales et les détails importants dans des textes historiques</li>
-                        <li><strong>Grammaire :</strong> Révisez la formation des infinitifs passés (avoir/être + participe passé) et leur emploi après les prépositions</li>
-                        <li><strong>Vocabulaire :</strong> Apprenez le lexique spécifique à la période de la Seconde Guerre mondiale en France</li>
-                    </ul>
-                `;
-            } else if (percentage < 85) {
-                suggestions.innerHTML = `
-                    <p><strong>Bon travail ! Pour progresser :</strong></p>
-                    <ul>
-                        <li>Approfondissez votre compréhension des nuances historiques</li>
-                        <li>Pratiquez l'emploi des prépositions avec l'infinitif (après, sans, pour, de)</li>
-                        <li>Entraînez-vous à rédiger des réponses plus précises et structurées</li>
-                        <li>Lisez des textes historiques en français pour enrichir votre vocabulaire</li>
-                    </ul>
-                `;
-            } else {
-                suggestions.innerHTML = `
-                    <p><strong>Excellent travail !</strong></p>
-                    <ul>
-                        <li>Vous maîtrisez bien les concepts historiques et les structures grammaticales</li>
-                        <li>Continuez à lire des analyses historiques en français pour approfondir votre compréhension</li>
-                        <li>Pratiquez la rédaction de synthèses et d'analyses critiques sur des sujets historiques</li>
-                        <li>Pour aller plus loin : lisez des extraits de "Vichy France" de Robert Paxton en version française</li>
-                    </ul>
-                `;
-            }
-            
-            // Show results
-            document.getElementById('results').classList.remove('hidden');
-            document.getElementById('downloadBtn').classList.remove('hidden');
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
-        }
-        
-        function getFrenchLevel(percentage) {
-            if (percentage >= 90) return "Excellent - Niveau C1";
-            if (percentage >= 80) return "Très bon - Niveau B2+";
-            if (percentage >= 70) return "Bon - Niveau B2";
-            if (percentage >= 60) return "Satisfaisant - Niveau B1+";
-            return "À renforcer - Niveau B1";
-        }
-        
-        function resetAllAnswers() {
-            // Clear all text areas
-            document.querySelectorAll('textarea').forEach(ta => ta.value = '');
-            
-            // Clear all inputs
-            document.querySelectorAll('input[type="text"]').forEach(input => input.value = '');
-            
-            // Reset focus
-            document.getElementById('q1').focus();
-        }
-        
-        function downloadEvaluation() {
-            const scoreText = document.getElementById('scoreDisplay').innerText;
-            const feedbackText = document.getElementById('detailedFeedback').innerText;
-            const suggestionsText = document.getElementById('improvementSuggestions').innerText;
-            
-            const evaluation = `
-ÉVALUATION - ACTIVITÉ SUR LE RÉGIME DE VICHY
-============================================
-Date: ${new Date().toLocaleDateString('fr-FR')}
-Niveau: Français B2 (A-Level Edexcel)
-
-${scoreText}
-
-DÉTAIL DES RÉSULTATS
-====================
-${feedbackText}
-
-RECOMMANDATIONS
-===============
-${suggestionsText}
-
----
-Activité basée sur l'historiographie de Robert O. Paxton
-Compétences évaluées : compréhension écrite, vocabulaire historique, grammaire (infinitifs)
-            `;
-            
-            const blob = new Blob([evaluation], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `Evaluation_Vichy_${new Date().toISOString().slice(0,10)}.txt`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-        }
-        
-        // Focus first question on load
-        document.getElementById('q1').focus();
-    </script>
-    <script src="bba-kit-fr.js" defer></script>
-<script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
-window.BBA_HOOKED=true;
-window.addEventListener("load",function(){
-  if(!window.BBAMeter)return;
-  var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
-      var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
-      else list.push([e]);
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+</div>
+<script>
+/* "Vérifier" on each card: every box, drop-down and Défi of that card, marked by the kit */
+(function(){
+  function run(sec, out){
+    if(!window.BBA || !BBA.checkField){ out.textContent = "One moment — the marking is still loading."; return; }
+    var ok = 0, todo = 0, blank = 0;
+    sec.querySelectorAll("input.g, select.g").forEach(function(el){
+      var want = el.getAttribute("data-answer"); if(want == null) return;
+      var empty = el.tagName === "SELECT" ? el.selectedIndex <= 0 : !String(el.value || "").trim();
+      if(empty){ blank++; return; }
+      BBA.checkField(el, want);
+      if(el.classList.contains("bba-ok")) ok++; else todo++;
     });
-    return list;
+    sec.querySelectorAll("textarea[data-model]").forEach(function(t){
+      if(String(t.value || "").trim()) t.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter", ctrlKey:true, bubbles:true, cancelable:true}));
+    });
+    var parts = [];
+    if(ok) parts.push("✓ " + ok + " correct");
+    if(todo) parts.push(todo + " to look at again");
+    if(blank) parts.push(blank + " still to do");
+    out.textContent = parts.length ? parts.join(" · ") : "Fill in a box, then check.";
   }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var SEL="#scoreDisplay", MAX=null, SCOPE=null, NOF=false, last=null;
-  function read(){ var e=document.querySelector(SEL); if(!e) return null; var tx=(e.textContent||"").replace(/\s+/g," ");
-    var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
-    if(m) return {s:parseFloat(m[1].replace(",",".")), m:parseFloat(m[2].replace(",","."))};
-    if(MAX){ var k=tx.match(/(\d+(?:[.,]\d+)?)/); if(k) return {s:parseFloat(k[1].replace(",",".")), m:MAX}; }
-    return null; }
-  function show(rec){ var L=NOF?[]:bbaFields(SCOPE), a=L.filter(bbaFilled).length; if(NOF&&!last){ if(MAX) BBAMeter.set(0,0,MAX,{record:false}); return; }
-    BBAMeter.points(a, L.length, last?last.s:null, last?last.m:null, {record:!!rec}); }
-  var target=document.querySelector(SEL);
-  if(target){ var mo=new MutationObserver(function(){ clearTimeout(mo.t); mo.t=setTimeout(function(){
-      var r=read(); var vis=target.offsetParent!==null||getComputedStyle(target).display!=="none";
-      if(r&&vis){ last=r; show(true); } },80); });
-    mo.observe(target,{childList:true,subtree:true,characterData:true,attributes:true});
-    var p=target.parentElement; if(p) mo.observe(p,{attributes:true,attributeFilter:["style","class"]}); }
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) setTimeout(function(){show(false);},0); }); });
-  show(false);
-});
+  document.querySelectorAll("section").forEach(function(sec){
+    var b = sec.querySelector("button.chk"), out = sec.querySelector(".chkout");
+    if(b) b.addEventListener("click", function(){ run(sec, out); });
+  });
+})();
 </script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {lenient:true});</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
 </body>
 </html>
