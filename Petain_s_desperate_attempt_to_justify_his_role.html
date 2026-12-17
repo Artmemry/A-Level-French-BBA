@@ -1,626 +1,274 @@
-Here is a self‑contained HTML activity built from the Pétain text, with:
-
-- A short adapted reading in French from the “Ultime message du maréchal Pétain”.
-- Comprehension (MCQ + short answer).
-- Vocabulary matching and a Cloze gap‑fill on the same passage.
-- Grammar training on infinitif passé and infinitif complément (dependent infinitives) drawn from the message.
-- A minimal accent keyboard (é, è, à, ç, ô, û, ï) that inserts into the last focused field.  
-- Blob downloads for a “succès” report (all correct) and “bilan de travail” (showing which parts are wrong).  
-
-Save as `petain-lecture-activity.html` and open in a browser.
-
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Lecture – Ultime message du maréchal Pétain (activité)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
-      min-height:100vh;
-      padding:20px;
-      color:#0f172a;
-    }
-    .container {
-      max-width:1100px;
-      margin:0 auto;
-      background:#f9fafb;
-      border-radius:16px;
-      padding:24px 20px 30px;
-      box-shadow:0 18px 50px rgba(15,23,42,0.65);
-      border:1px solid rgba(148,163,184,0.7);
-    }
-    h1 {
-      text-align:center;
-      font-size:1.5rem;
-      margin-bottom:0.35rem;
-      color:#020617;
-    }
-    .subtitle {
-      text-align:center;
-      font-size:0.9rem;
-      color:#6b7280;
-      margin-bottom:1rem;
-    }
-    .meta {
-      text-align:center;
-      font-size:0.8rem;
-      color:#9ca3af;
-      margin-bottom:1rem;
-    }
-    .reading-box {
-      background:#f3f4ff;
-      border-radius:12px;
-      padding:14px 16px;
-      margin-bottom:1rem;
-      border-left:4px solid #4f46e5;
-      font-size:0.9rem;
-      line-height:1.5;
-    }
-    .reading-box p { margin-bottom:0.5rem; }
-    .section-title {
-      margin-top:0.6rem;
-      margin-bottom:0.25rem;
-      font-weight:600;
-      font-size:0.98rem;
-      color:#111827;
-    }
-    .question-block {
-      background:#ffffff;
-      border-radius:10px;
-      padding:12px 14px;
-      margin:10px 0;
-      border-left:3px solid #4f46e5;
-      box-shadow:0 4px 10px rgba(15,23,42,0.05);
-      font-size:0.9rem;
-    }
-    .question-title {
-      font-weight:600;
-      margin-bottom:0.3rem;
-      color:#1f2933;
-    }
-    label {
-      font-size:0.85rem;
-      display:block;
-      margin:3px 0;
-      color:#374151;
-    }
-    textarea, input[type="text"], select {
-      width:100%;
-      padding:7px 8px;
-      font-size:0.9rem;
-      font-family:inherit;
-      border-radius:8px;
-      border:1px solid #cbd5e1;
-      margin-top:4px;
-      margin-bottom:4px;
-      resize:vertical;
-    }
-    textarea { min-height:65px; }
-    textarea:focus, input[type="text"]:focus, select:focus {
-      outline:none;
-      border-color:#4f46e5;
-      background:#eef2ff;
-    }
-    .small-input {
-      width:120px;
-      display:inline-block;
-      margin-right:4px;
-    }
-    .inline-gap {
-      min-width:80px;
-      display:inline-block;
-    }
-    .helper {
-      font-size:0.78rem;
-      color:#6b7280;
-      margin-top:2px;
-    }
-    .feedback {
-      margin-top:4px;
-      font-size:0.8rem;
-      color:#4b5563;
-    }
-    .correct {
-      background:#dcfce7;
-      border-radius:6px;
-      padding:3px 6px;
-      display:inline-block;
-      margin-top:4px;
-    }
-    .incorrect {
-      background:#fee2e2;
-      border-radius:6px;
-      padding:3px 6px;
-      display:inline-block;
-      margin-top:4px;
-    }
-
-    .buttons {
-      margin-top:1rem;
-      display:flex;
-      flex-wrap:wrap;
-      gap:0.5rem;
-    }
-    button {
-      border-radius:999px;
-      border:1px solid #4f46e5;
-      background:linear-gradient(to right,#4f46e5,#6366f1);
-      color:#f9fafb;
-      font-size:0.86rem;
-      padding:0.4rem 0.9rem;
-      cursor:pointer;
-      display:inline-flex;
-      align-items:center;
-      gap:0.3rem;
-    }
-    button.secondary {
-      background:#e5e7eb;
-      border-color:#cbd5e1;
-      color:#111827;
-    }
-    button:hover { filter:brightness(1.05); }
-
-    #globalScore {
-      margin-top:0.6rem;
-      font-size:0.86rem;
-      padding:0.5rem 0.7rem;
-      border-radius:0.55rem;
-      background:#ecfdf5;
-      border:1px solid #22c55e;
-      display:none;
-    }
-
-    .mono { font-family:ui-monospace,Menlo,Monaco,Consolas,"Courier New",monospace; }
-
-    /* Minimal accent keyboard */
-    .accent-keyboard {
-      position:fixed;
-      right:0.8rem;
-      bottom:0.8rem;
-      background:rgba(15,23,42,0.96);
-      border-radius:999px;
-      border:1px solid rgba(148,163,184,0.9);
-      padding:0.18rem 0.45rem;
-      display:flex;
-      align-items:center;
-      gap:0.25rem;
-      box-shadow:0 18px 40px rgba(0,0,0,0.7);
-      z-index:20;
-      backdrop-filter:blur(10px);
-    }
-    .accent-toggle {
-      border-radius:999px;
-      border:1px solid rgba(148,163,184,0.85);
-      padding:0.18rem 0.45rem;
-      font-size:0.72rem;
-      background:#020617;
-      color:#e5e7eb;
-      cursor:pointer;
-    }
-    .accent-keys {
-      display:none;
-      gap:0.15rem;
-    }
-    .accent-keyboard.open .accent-keys {
-      display:inline-flex;
-    }
-    .accent-key {
-      min-width:1.15rem;
-      text-align:center;
-      font-size:0.8rem;
-      padding:0.12rem 0.22rem;
-      border-radius:0.45rem;
-      border:1px solid rgba(148,163,184,0.8);
-      background:rgba(15,23,42,0.96);
-      color:#e5e7eb;
-      cursor:pointer;
-    }
-    .accent-key:hover { background:rgba(31,41,55,0.96); }
-
-    @media (max-width:768px) {
-      .container { padding:18px 14px 26px; }
-      h1 { font-size:1.3rem; }
-      .accent-keyboard {
-        left:0.7rem;
-        right:0.7rem;
-        justify-content:center;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'ultime message de Pétain — comment un homme se justifie</title>
+<style>
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C0142E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.7;padding:24px 16px 150px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  .intro p{margin:0 0 8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 2px}
+  .meta{font-size:.92rem;color:var(--soft);margin:0 0 10px}
+  .ctx{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.96rem;margin:0 0 12px}
+  .warn{border-left-color:var(--accent);background:#FBF1F2}
+  blockquote{margin:0 0 12px;padding:10px 16px;border-left:3px solid #B9B3A3;background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.65}
+  blockquote p{margin:0 0 9px} blockquote p:last-child{margin:0}
+  blockquote .who{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.88rem;color:var(--soft);font-weight:bold}
+  .resume{margin:0 0 12px;padding:10px 16px;border:1px dashed #B9B3A3;border-radius:6px;font-size:.98rem}
+  .resume .lab{display:block;font-size:.85rem;color:var(--soft);margin-bottom:4px}
+  .src{font-size:.82rem;color:var(--soft);margin:-4px 0 12px}
+  .src a{color:var(--bleu)}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:5px 12px;margin:0 0 10px;font-size:.94rem}
+  .bank b{color:var(--bleu)}
+  ol.q{margin:0;padding-left:1.4em} ol.q li{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:10em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6.5em} input.g.l{width:16em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:84px;background:#fff;color:inherit;margin-top:4px}
+  .defi-li{color:var(--accent)} .defi-li .subq{color:var(--ink);margin:4px 0} .defi-li b{color:var(--accent)} .defi-li textarea{color:var(--ink)}
+  .gl{border-bottom:1px dotted var(--bleu);cursor:help}
+  table.qp{width:100%;border-collapse:collapse;font-size:.97rem} table.qp td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+  table.qp td:last-child{width:11em;text-align:right}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  nav.toc{font-size:.93rem;margin:0 0 20px} nav.toc a{color:var(--bleu);text-decoration:none;margin-right:10px;white-space:nowrap}
+  .before{font-size:.95rem;margin:0 0 6px}
+  .keys{font-size:.93rem;margin:0 0 12px;color:var(--soft)} .keys b{color:var(--ink)}
+  .starters{font-size:.9rem;color:var(--soft);background:#F5F4EE;border-left:3px solid #C9C3B3;padding:4px 10px;margin:6px 0 0;border-radius:0 4px 4px 0}
+  .starters b{color:var(--ink)} .defi-li .starters{color:var(--soft)}
+  table.rep{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 12px} table.rep td,table.rep th{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left} table.rep th{color:var(--bleu)}
+  p.txt{margin:6px 0 0;line-height:2}
+  h3{font-size:1.02rem;color:var(--bleu);margin:16px 0 6px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 20px;font-size:.92rem} nav.toc a{color:var(--bleu)}
+  button.chk{margin-top:12px;font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer}
+  button.chk:hover{filter:brightness(1.1)}
+  .chkout{margin-left:12px;font-size:.95rem;color:var(--soft)}
+  select.g{font:inherit;font-size:.95em;border:1.5px solid var(--bleu);border-radius:4px;background:#F6F8FD;padding:2px 4px;color:var(--ink)}
+  .hint{font-size:.92rem;color:var(--soft);margin:8px 0}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Ultime message du maréchal Pétain – Activité</h1>
-    <p class="subtitle">Compréhension, vocabulaire et infinitif passé à partir d’un extrait du message de 1944. [file:6]</p>
-    <p class="meta">Texte adapté du dernier message adressé par Pétain aux Français, Vichy, 20 août 1944. [file:6]</p>
+<div class="wrap">
+  <h1>L'ultime message de Pétain — comment un homme se justifie</h1>
+  <p class="sub">Theme 4 · Unit 11 · Le régime de Vichy · Paper 1 reading and translation · Paper 2 essay language · Paper 3</p>
 
-    <div class="reading-box">
-      <p><strong>Texte</strong></p>
-      <p>
-        « Français, au moment où ce message vous parviendra, je ne serai plus libre.
-        Depuis plus de quatre ans, j’ai chaque jour cherché ce qui était le plus propre à
-        servir les intérêts permanents de la France. Je n’ai eu qu’un seul but : vous
-        protéger du pire. Et tout ce qui a été fait par moi, tout ce que j’ai accepté,
-        consenti, subi, que ce fût de gré ou de force, ne l’a été que pour votre
-        sauvegarde ; car si je ne pouvais plus être votre épée, j’ai voulu rester votre
-        bouclier. » [file:6]
-      </p>
-    </div>
-
-    <!-- Compréhension -->
-    <div class="section-title">I. Compréhension de l’extrait</div>
-
-    <div class="question-block">
-      <div class="question-title">1. Que prétend Pétain être pour les Français ? (choix multiple)</div>
-      <label><input type="radio" name="q1" value="a"> a) Leur juge et leur accusateur.</label>
-      <label><input type="radio" name="q1" value="b"> b) Leur « épée » puis leur « bouclier ».</label>
-      <label><input type="radio" name="q1" value="c"> c) Leur élève et leur professeur.</label>
-      <div id="fb-q1" class="feedback"></div>
-    </div>
-
-    <div class="question-block">
-      <div class="question-title">2. Résume en une phrase le but qu’il affirme avoir poursuivi pendant « plus de quatre ans ».</div>
-      <textarea id="q2" placeholder="Réponse courte en français."></textarea>
-      <div class="helper">Indice : il insiste sur « vous protéger du pire » et « votre sauvegarde ». [file:6]</div>
-      <div id="fb-q2" class="feedback"></div>
-    </div>
-
-    <!-- Vocabulaire : appariement -->
-    <div class="section-title">II. Vocabulaire – Associer les mots et les définitions</div>
-
-    <div class="question-block">
-      <div class="question-title">3. Relie chaque mot de la colonne A à la définition de la colonne B.</div>
-      <p><strong>Colonne A</strong> : 1. sauvegarde – 2. épée – 3. bouclier – 4. subir [file:6]</p>
-      <p><strong>Colonne B</strong></p>
-      <p>a. Objet utilisé pour se défendre, pour se protéger d’un coup. [file:6]</p>
-      <p>b. Protection, fait de mettre quelqu’un à l’abri d’un danger. [file:6]</p>
-      <p>c. Arme blanche longue et pointue, symbole du combat. [file:6]</p>
-      <p>d. Endurer quelque chose de pénible ou de désagréable. [file:6]</p>
-      <p>Écris la bonne lettre (a, b, c ou d) pour chaque numéro :</p>
-      <label>1. sauvegarde → <input type="text" id="q3-1" class="small-input" maxlength="1"></label>
-      <label>2. épée → <input type="text" id="q3-2" class="small-input" maxlength="1"></label>
-      <label>3. bouclier → <input type="text" id="q3-3" class="small-input" maxlength="1"></label>
-      <label>4. subir → <input type="text" id="q3-4" class="small-input" maxlength="1"></label>
-      <div id="fb-q3" class="feedback"></div>
-    </div>
-
-    <!-- Cloze -->
-    <div class="section-title">III. Cloze – Texte à trous</div>
-
-    <div class="question-block">
-      <div class="question-title">4. Complète le texte avec les mots : <em>bouclier – protéger – subi – sauvegarde</em>.</div>
-      <p>
-        « Je n’ai eu qu’un seul but : vous
-        <input type="text" id="q4-1" class="small-input"> du pire.
-        Et tout ce que j’ai accepté, consenti,
-        <input type="text" id="q4-2" class="small-input">, que ce fût de gré ou de force,
-        ne l’a été que pour votre
-        <input type="text" id="q4-3" class="small-input"> ; car si je ne pouvais plus être votre
-        épée, j’ai voulu rester votre
-        <input type="text" id="q4-4" class="small-input">. »
-      </p>
-      <div id="fb-q4" class="feedback"></div>
-    </div>
-
-    <!-- Grammaire : infinitif passé / infinitif dépendant -->
-    <div class="section-title">IV. Grammaire – Infinitif passé et infinitif dépendant</div>
-
-    <div class="question-block">
-      <div class="question-title">5. Transformations : infinitif passé.</div>
-      <p>Modèle : « J’ai accepté, consenti, subi » → <span class="mono">après <strong>avoir accepté, consenti et subi</strong>…</span> [file:6]</p>
-
-      <label for="q5-1">a) Transforme : « Tout ce qui a été fait par moi » en une structure avec infinitif passé.</label>
-      <textarea id="q5-1" placeholder="Ex. : après avoir..."></textarea>
-
-      <label for="q5-2">b) Transforme : « Je n’ai eu qu’un seul but : vous protéger du pire. » en une phrase avec infinitif passé exprimant l’antériorité.</label>
-      <textarea id="q5-2" placeholder="Ex. : Après avoir..."></textarea>
-
-      <div class="helper">
-        Rappels : infinitif passé = <em>avoir/être</em> à l’infinitif + participe passé, pour exprimer une action antérieure :<br>
-        « après avoir cherché », « pour avoir protégé », etc. [file:6]
-      </div>
-      <div id="fb-q5" class="feedback"></div>
-    </div>
-
-    <div class="question-block">
-      <div class="question-title">6. Infinitifs dépendants (compléments d’un verbe).</div>
-      <p>Complète avec <strong>protéger</strong> ou <strong>servir</strong> à l’infinitif (présent ou passé si tu veux marquer l’antériorité) :</p>
-      <label>
-        a) Pétain affirme avoir cherché chaque jour à
-        <input type="text" id="q6-1" class="small-input"> les intérêts permanents de la France.
-      </label>
-      <label>
-        b) Il dit que tout ce qu’il a accepté ne l’a été que pour
-        <input type="text" id="q6-2" class="small-input"> les Français du pire.
-      </label>
-      <div id="fb-q6" class="feedback"></div>
-    </div>
-
-    <!-- Buttons & global score -->
-    <div class="buttons">
-      <button type="button" onclick="corriger()">✅ Corriger</button>
-      <button type="button" class="secondary" onclick="telechargerResultats(true)">📥 Télécharger rapport de succès</button>
-      <button type="button" class="secondary" onclick="telechargerResultats(false)">📥 Télécharger bilan (avec erreurs)</button>
-      <button type="button" class="secondary" onclick="reinitialiser()">🔄 Réinitialiser</button>
-    </div>
-
-    <div id="globalScore" class="mono"></div>
+  <div class="intro">
+    <p>On 20 August 1944, the Germans took Pétain away from Vichy. Before he left, he wrote one last message to the French. It is his defence, and he builds it in three moves: <b>I am a victim → I was your shield → I am still your leader.</b></p>
+    <p>You read the message in three short parts, one move per card. Every card works the same way: read the extract (dotted words give the English when you hover), complete the summary from the word bank, answer the two drop-downs, then try the <b>Défi</b>. After the three parts, you check his claims against the facts, practise two structures from the text that you can reuse in your essays, and prepare the Paper 3 statement.</p>
+    <p>Press <b>Return</b> in a box to check it, or <b>Vérifier</b> at the foot of a card to check the whole card. Accents and small slips are not penalised here.</p>
   </div>
 
-  <!-- Minimal accent keyboard -->
-  <div class="accent-keyboard" id="accentKeyboard">
-    <button type="button" class="accent-toggle" onclick="toggleKeyboard()">é è</button>
-    <div class="accent-keys">
-      <button type="button" class="accent-key" onclick="insertAccent('é')">é</button>
-      <button type="button" class="accent-key" onclick="insertAccent('è')">è</button>
-      <button type="button" class="accent-key" onclick="insertAccent('à')">à</button>
-      <button type="button" class="accent-key" onclick="insertAccent('ç')">ç</button>
-      <button type="button" class="accent-key" onclick="insertAccent('ô')">ô</button>
-      <button type="button" class="accent-key" onclick="insertAccent('û')">û</button>
-      <button type="button" class="accent-key" onclick="insertAccent('ï')">ï</button>
+  <nav class="toc">
+    <a href="#p1">1 La victime</a><a href="#p2">2 Le bouclier</a><a href="#p3">3 Le chef</a><a href="#faits">Les faits</a><a href="#langue">Deux structures pour vos essais</a><a href="#p3oral">Paper 3</a>
+  </nav>
+
+  <!-- PART 1 -->
+  <section id="p1">
+    <h2>1. « Je ne serai plus libre » — la victime</h2>
+    <p class="meta">Message « aux Français », Vichy, 20 août 1944 · début et fin du message</p>
+    <p class="before"><b>Before you read:</b> Pétain is 88. The Germans are taking him away. Look at how he describes himself: free or not free? Acting or suffering?</p>
+    <blockquote>
+      <p>Français,</p>
+      <p>Au moment où ce message vous <span class="gl" title="reaches">parviendra</span>, je ne serai plus libre. Dans cette <span class="gl" title="desperate situation">extrémité</span> où je suis réduit, je n'ai rien à vous révéler qui ne soit la simple confirmation de tout ce qui jusqu'ici m'a dicté ma conduite. […]</p>
+      <p>C'est le moment où le destin m'<span class="gl" title="takes me far away">éloigne</span>. Je <span class="gl" title="endure, suffer">subis</span> la plus grande <span class="gl" title="constraint, coercion">contrainte</span> qu'il puisse être donné à un homme de souffrir. C'est avec joie que je l'accepte, si elle est la condition de notre <span class="gl" title="salvation">salut</span> […].</p>
+    </blockquote>
+    <div class="bank"><b>Banque de mots :</b> libre · destin · souffrir · joie · sacrifice · Allemands · chef</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Pétain écrit qu'il ne sera bientôt plus <input class="g s" data-answer="libre" data-why="« je ne serai plus libre » — the first words after « Français ».">. Il ne dit pas que ce sont les <input class="g" data-answer="Allemands" data-why="He never names them: « le destin » takes their place."> qui l'emmènent : il parle du <input class="g s" data-answer="destin" data-why="« le destin m'éloigne » — fate, not the occupier.">. Il se présente comme un homme qui doit <input class="g" data-answer="souffrir" data-why="« la plus grande contrainte qu'il puisse être donné à un homme de souffrir ».">, mais qui accepte cette épreuve avec <input class="g s" data-answer="joie" data-why="« C'est avec joie que je l'accepte »."> : c'est un <input class="g" data-answer="sacrifice" data-why="Suffering accepted for the country: the image of a sacrifice."> pour la France.</p></li>
+      <li>What does he want the French to believe?
+        <table class="qp">
+          <tr><td>a. Pourquoi ne nomme-t-il pas les Allemands ?</td><td><select class="g" data-answer="Pour faire oublier qu'il a collaboré avec eux" data-why="Naming them would remind readers that he chose to work with them."><option value="">— choisir —</option><option>Parce qu'il ne sait pas qui l'emmène</option><option>Pour faire oublier qu'il a collaboré avec eux</option><option>Parce que les Allemands sont déjà partis</option></select></td></tr>
+          <tr><td>b. Quelle image donne-t-il de lui-même ?</td><td><select class="g" data-answer="Une victime qui se sacrifie" data-why="Not free, suffering, accepting with joy: a martyr."><option value="">— choisir —</option><option>Un chef qui a gagné</option><option>Une victime qui se sacrifie</option><option>Un coupable qui s'excuse</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — En deux phrases : pourquoi est-il habile, pour Pétain, de commencer par « je ne serai plus libre » ?
+        <div class="starters"><b>Pour vous aider :</b> En commençant par…, Pétain veut… · Le lecteur a pitié de… · Ainsi, on oublie que…</div>
+        <textarea data-model="En commençant par « je ne serai plus libre », Pétain se présente comme une victime, et le lecteur a pitié d'un vieil homme emmené de force. Ainsi, on oublie que pendant quatre ans il a été le chef d'un régime qui a choisi de collaborer."
+          data-ideas="victim::victime|pitié|souffr|emmené|plus libre;what is forgotten::oublie|collabor|chef|quatre ans|régime"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- PART 2 -->
+  <section id="p2">
+    <h2>2. « Votre bouclier » — le protecteur</h2>
+    <p class="meta">Le cœur du message : la thèse du bouclier</p>
+    <p class="before"><b>Before you read:</b> this is the most famous sentence Pétain ever wrote. A sword attacks, a shield protects. Who, according to him, was the sword?</p>
+    <blockquote>
+      <p>Pendant plus de quatre ans, décidé à rester au milieu de vous, j'ai chaque jour cherché ce qui était le plus propre à servir les intérêts permanents de la France. Loyalement, mais sans compromis, je n'ai eu qu'un seul but : vous protéger du pire. Et tout ce qui a été fait par moi, tout ce que j'ai accepté, <span class="gl" title="agreed to">consenti</span>, subi, <span class="gl" title="whether willingly or by force">que ce fût de gré ou de force</span>, ne l'a été que pour votre <span class="gl" title="protection, safety">sauvegarde</span>. Car si je ne pouvais plus être votre <span class="gl" title="sword">épée</span>, j'ai voulu rester votre <span class="gl" title="shield">bouclier</span>. […]</p>
+      <p>J'ai <span class="gl" title="kept away">écarté</span> de vous des <span class="gl" title="dangers">périls</span> certains ; il y en a eu, hélas, auxquels je n'ai pu vous <span class="gl" title="protect you from">soustraire</span>.</p>
+    </blockquote>
+    <div class="bank"><b>Banque de mots :</b> protéger · bouclier · épée · forcé · quatre · dangers · tout</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Pendant <input class="g s" data-answer="quatre | 4" data-why="« Pendant plus de quatre ans » — 1940 to 1944."> ans, Pétain dit qu'il n'a eu qu'un but : <input class="g" data-answer="protéger" data-why="« vous protéger du pire »."> les Français. Il justifie <input class="g s" data-answer="tout" data-why="« tout ce qui a été fait… tout ce que j'ai accepté » — everything, without exception."> ce qu'il a fait, même ce qui était <input class="g" data-answer="forcé" data-why="« de gré ou de force »: willingly or forced — either way, he says, it was for you.">. L'armée française a perdu : il ne peut plus être l'<input class="g s" data-answer="épée" data-why="The sword: fighting the war — what de Gaulle and the Free French did.">, alors il devient le <input class="g" data-answer="bouclier" data-why="The shield: the protector who limits the damage.">. Il reconnaît seulement qu'il n'a pas pu écarter tous les <input class="g" data-answer="dangers | périls" data-why="« il y en a eu, hélas, auxquels je n'ai pu vous soustraire » — a very small admission.">.</p></li>
+      <li>Translation into English — complete the key words:
+        <p class="txt">« si je ne pouvais plus être votre épée, j'ai voulu rester votre bouclier »<br>→ if I could no longer be your <input class="g s" data-answer="sword" data-why="une épée = a sword.">, I wanted to remain your <input class="g s" data-answer="shield" data-why="un bouclier = a shield.">.</p>
+        <p class="txt">« que ce fût de gré ou de force » → whether <input class="g s" data-answer="willingly | voluntarily | by choice" data-why="de gré = willingly · de force = by force. « fût » is the imperfect subjunctive of être: very formal, you only need to recognise it."> or by force.</p></li>
+      <li>What does he want the French to believe?
+        <table class="qp">
+          <tr><td>a. Qui est l'« épée », pour Pétain ?</td><td><select class="g" data-answer="L'armée, puis de Gaulle et la Résistance" data-why="The sword fights; after the defeat, the fighting went on with de Gaulle and the Resistance."><option value="">— choisir —</option><option>Les Allemands</option><option>L'armée, puis de Gaulle et la Résistance</option><option>La police de Vichy</option></select></td></tr>
+          <tr><td>b. Avec « tout ce que j'ai accepté… ne l'a été que pour votre sauvegarde », que fait-il ?</td><td><select class="g" data-answer="Il justifie à l'avance toutes ses décisions" data-why="Everything is covered in advance: nothing can be held against him."><option value="">— choisir —</option><option>Il demande pardon pour ses erreurs</option><option>Il justifie à l'avance toutes ses décisions</option><option>Il accuse ses ministres</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — Pourquoi l'image du bouclier est-elle si efficace ? Et qu'est-ce qu'elle permet d'éviter ?
+        <div class="starters"><b>Pour vous aider :</b> Un bouclier ne fait que… · Avec cette image, Pétain évite de parler de… · Ce que Pétain veut faire oublier, c'est…</div>
+        <textarea data-model="Un bouclier ne fait que protéger : il n'attaque personne. Avec cette image, Pétain évite de parler des lois qu'il a décidées lui-même, comme le statut des Juifs. Ce que Pétain veut faire oublier, c'est que la collaboration était son choix."
+          data-ideas="shield only protects::protège|protéger|n'attaque|défend;what is avoided::statut|Juifs|lois|décid|rafle|choix|collabor"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- PART 3 -->
+  <section id="p3">
+    <h2>3. « Je reste votre chef » — le chef</h2>
+    <p class="meta">La fin du message : un ordre</p>
+    <p class="before"><b>Before you read:</b> Paris will be liberated five days later. Pétain no longer governs anything. Watch the verbs: does he explain, or does he give orders?</p>
+    <blockquote>
+      <p>Ce que mes adversaires veulent aujourd'hui, c'est m'<span class="gl" title="tear me away">arracher</span> à vous. Je n'ai pas à me justifier à leurs yeux. Je n'ai souci que des Français. […]</p>
+      <p>L'ordre doit régner et parce que je le représente <span class="gl" title="lawfully">légitimement</span>, je suis et je reste votre chef. Obéissez-moi et obéissez à ceux qui vous apporteront des paroles de paix sociale sans quoi nul ordre ne saurait s'établir.</p>
+    </blockquote>
+    <div class="bank"><b>Banque de mots :</b> adversaires · justifier · chef · obéir · ordre · pardon · libre</div>
+    <ol class="q">
+      <li>Complétez le résumé :
+        <p class="txt">Pétain ne nomme pas de Gaulle ni la Résistance : il parle de ses <input class="g" data-answer="adversaires" data-why="« mes adversaires » — his opponents, unnamed.">. Il refuse de se <input class="g" data-answer="justifier" data-why="« Je n'ai pas à me justifier à leurs yeux » — although the whole message is a justification!"> devant eux. Il affirme qu'il est encore le <input class="g s" data-answer="chef" data-why="« je suis et je reste votre chef »."> légitime, parce qu'il représente l'<input class="g s" data-answer="ordre" data-why="« L'ordre doit régner »: order, his key value since 1940.">. Il termine par un impératif : les Français doivent lui <input class="g s" data-answer="obéir" data-why="« Obéissez-moi » — an order, not an argument.">.</p></li>
+      <li>What does he want the French to believe?
+        <table class="qp">
+          <tr><td>a. « Je n'ai pas à me justifier » : qu'est-ce qui est paradoxal ?</td><td><select class="g" data-answer="Tout le message est une justification" data-why="He says he need not justify himself — in a message that does nothing else."><option value="">— choisir —</option><option>Il ne parle jamais de lui</option><option>Tout le message est une justification</option><option>Il demande pardon</option></select></td></tr>
+          <tr><td>b. Le mot « légitimement » sert à :</td><td><select class="g" data-answer="Contester l'autorité de de Gaulle" data-why="If he is the lawful leader, de Gaulle's government is not."><option value="">— choisir —</option><option>Remercier les Alliés</option><option>Contester l'autorité de de Gaulle</option><option>Annoncer sa démission</option></select></td></tr>
+        </table></li>
+      <li class="defi-li"><b>Défi</b> — Victime, protecteur, chef : laquelle de ces trois images vous semble la moins crédible en août 1944, et pourquoi ?
+        <div class="starters"><b>Pour vous aider :</b> L'image la moins crédible est celle du… · En effet, en août 1944,… · Pourtant, Pétain…</div>
+        <textarea data-model="L'image la moins crédible est celle du chef. En effet, en août 1944, Paris est sur le point d'être libéré et Pétain ne gouverne plus rien : il est emmené par les Allemands. Pourtant, il donne encore des ordres aux Français, comme si rien n'avait changé."
+          data-ideas="choice::victime|protecteur|bouclier|chef;August 1944::1944|Libération|libéré|emmené|Allemands|ne gouverne;justify::en effet|parce que|car|pourtant"
+          placeholder="Votre réponse…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- FAITS -->
+  <section id="faits">
+    <h2>Les faits — le bouclier tient-il ?</h2>
+    <p class="meta">Now test his claims against what happened. These are the facts you can use in Paper 2 and Paper 3.</p>
+    <table class="rep">
+      <tr><th>30 octobre 1940</th><td>À la radio, Pétain dit qu'il est allé « librement » voir Hitler à Montoire, sans aucun « diktat » : il choisit la collaboration.</td></tr>
+      <tr><th>3 octobre 1940</th><td>Vichy adopte le premier statut des Juifs, sans que l'occupant l'ait exigé.</td></tr>
+      <tr><th>16-17 juillet 1942</th><td>Rafle du Vél' d'Hiv' : près de 13 000 Juifs arrêtés à Paris par la police française.</td></tr>
+      <tr><th>1945</th><td>Pétain est jugé pour « intelligence avec l'ennemi » et condamné à mort ; de Gaulle commue la peine.</td></tr>
+    </table>
+    <p class="src">Sources : <a href="https://www.herodote.net/24_octobre_1940-evenement-19401024.php" target="_blank" rel="noopener">Hérodote, Montoire et le message du 30 octobre 1940</a> · <a href="https://www.vie-publique.fr/dossier/285440-memoire-de-la-shoah-80-ans-apres-la-rafle-du-vel-dhiv" target="_blank" rel="noopener">Vie publique, la rafle du Vél' d'Hiv'</a> · <a href="https://www.justice.gouv.fr/actualites/actualite/80-ans-du-proces-du-marechal-petain" target="_blank" rel="noopener">Ministère de la Justice, le procès Pétain</a></p>
+    <p>Pour chaque phrase de Pétain, choisissez le fait qui la contredit le mieux.</p>
+    <table class="qp">
+      <tr><td>1. « tout ce que j'ai accepté… que ce fût de gré ou de force » (= on m'a souvent forcé)</td><td><select class="g" data-answer="Montoire, 30 octobre 1940" data-why="He said himself in 1940 that he went to Montoire freely, with no diktat."><option value="">— choisir —</option><option>Montoire, 30 octobre 1940</option><option>Statut des Juifs, 3 octobre 1940</option><option>Vél' d'Hiv', juillet 1942</option><option>Procès, 1945</option></select></td></tr>
+      <tr><td>2. « j'ai voulu rester votre bouclier » (= je vous ai protégés des Allemands)</td><td><select class="g" data-answer="Vél' d'Hiv', juillet 1942" data-why="The shield's own police arrested the Jews of Paris for the Germans."><option value="">— choisir —</option><option>Montoire, 30 octobre 1940</option><option>Statut des Juifs, 3 octobre 1940</option><option>Vél' d'Hiv', juillet 1942</option><option>Procès, 1945</option></select></td></tr>
+      <tr><td>3. « je n'ai eu qu'un seul but : vous protéger du pire »</td><td><select class="g" data-answer="Statut des Juifs, 3 octobre 1940" data-why="Excluding French citizens by law, with no German order, is not protecting them."><option value="">— choisir —</option><option>Montoire, 30 octobre 1940</option><option>Statut des Juifs, 3 octobre 1940</option><option>Vél' d'Hiv', juillet 1942</option><option>Procès, 1945</option></select></td></tr>
+      <tr><td>4. « Je n'ai pas à me justifier »</td><td><select class="g" data-answer="Procès, 1945" data-why="One year later he had to answer before the Haute Cour de justice."><option value="">— choisir —</option><option>Montoire, 30 octobre 1940</option><option>Statut des Juifs, 3 octobre 1940</option><option>Vél' d'Hiv', juillet 1942</option><option>Procès, 1945</option></select></td></tr>
+    </table>
+    <div class="bank" style="margin-top:12px"><b>Banque de mots :</b> dès · à partir de · sous</div>
+    <ol class="q">
+      <li><input class="g s" data-answer="Dès" data-why="dès = as early as: it stresses that it was early, from the very start."> octobre 1940, Pétain choisit librement la collaboration.</li>
+      <li><input class="g" data-answer="Sous" data-why="sous = under (a regime, an authority)."> l'autorité de Vichy, la police française arrête les Juifs de Paris.</li>
+      <li><input class="g" data-answer="À partir de | A partir de" data-why="à partir de = from … onwards: a neutral starting point."> 1942, la collaboration policière s'intensifie.</li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- LANGUE -->
+  <section id="langue">
+    <h2>Deux structures pour vos essais</h2>
+    <p class="meta">Both come from Pétain's message. Both make an essay sentence sound like real analysis.</p>
+
+    <h3>A. « Ce que… , c'est… » — to put the key point first</h3>
+    <p class="before">Pétain writes: « <b>Ce que</b> mes adversaires veulent aujourd'hui, <b>c'est</b> m'arracher à vous. » He puts « what they want » first and the answer last, after <em>c'est</em>. You can use the same frame to analyse him.</p>
+    <p class="hint"><b>The test:</b> if a verb comes straight after the gap → <b>ce qui</b>; if a person or noun comes first (Pétain, il, mes adversaires) → <b>ce que</b>. Pétain uses both: « tout <b>ce qui</b> a été fait » · « tout <b>ce que</b> j'ai accepté ».</p>
+        <ol class="q">
+      <li><select class="g" data-answer="ce que (+ sujet)" data-why="Ce que + subject + verb: ce que Pétain veut faire oublier."><option value="">—</option><option>ce que (+ sujet)</option><option>ce qui (+ verbe)</option></select> Pétain veut faire oublier, c'est que la collaboration était son choix.</li>
+      <li><select class="g" data-answer="ce qui (+ verbe)" data-why="Ce qui + verb directly (ce qui frappe): ce qui is the subject."><option value="">—</option><option>ce que (+ sujet)</option><option>ce qui (+ verbe)</option></select> frappe dans ce message, c'est l'absence des Allemands.</li>
+      <li><select class="g" data-answer="ce que (+ sujet)" data-why="Ce que + subject (Pétain) + verb (refuse)."><option value="">—</option><option>ce que (+ sujet)</option><option>ce qui (+ verbe)</option></select> Pétain refuse de reconnaître, c'est sa responsabilité.</li>
+      <li><select class="g" data-answer="ce qui (+ verbe)" data-why="Ce qui + verb (rend): ce qui is the subject."><option value="">—</option><option>ce que (+ sujet)</option><option>ce qui (+ verbe)</option></select> rend l'image du bouclier efficace, c'est qu'un bouclier n'attaque personne.</li>
+    </ol>
+
+    <h3>B. « auquel, à laquelle, auxquels » — after verbs with à</h3>
+    <p class="before">Pétain writes: « des périls… <b>auxquels</b> je n'ai pu vous soustraire » (soustraire <b>à</b> + des périls → auxquels). The same pronoun opens the examiner's follow-up questions in Paper 3.</p>
+    <ol class="q">
+      <li>Les dangers <select class="g" data-answer="auxquels (masc. plur.)" data-why="échapper à + les dangers (masc. plural) → auxquels."><option value="">—</option><option>auquel (masc. sing.)</option><option>à laquelle (fém. sing.)</option><option>auxquels (masc. plur.)</option><option>auxquelles (fém. plur.)</option></select> les Juifs n'ont pas échappé venaient aussi de Vichy.</li>
+      <li>La thèse <select class="g" data-answer="à laquelle (fém. sing.)" data-why="s'opposer à + la thèse (fem. singular) → à laquelle."><option value="">—</option><option>auquel (masc. sing.)</option><option>à laquelle (fém. sing.)</option><option>auxquels (masc. plur.)</option><option>auxquelles (fém. plur.)</option></select> Paxton s'oppose est celle du bouclier.</li>
+      <li>Le message <select class="g" data-answer="auquel (masc. sing.)" data-why="faire référence à + le message (masc. singular) → auquel."><option value="">—</option><option>auquel (masc. sing.)</option><option>à laquelle (fém. sing.)</option><option>auxquels (masc. plur.)</option><option>auxquelles (fém. plur.)</option></select> je fais référence date du 20 août 1944.</li>
+      <li>Question de l'examinateur : « <select class="g" data-answer="Auquel (masc. sing.)" data-why="s'adresser à + lequel des trois publics → auquel."><option value="">—</option><option>Auquel (masc. sing.)</option><option>À laquelle (fém. sing.)</option><option>Auxquels (masc. plur.)</option></select> de ces publics Pétain s'adresse-t-il vraiment ? »</li>
+      <li class="defi-li"><b>Défi</b> — Écrivez deux phrases sur le message de Pétain : une avec « Ce que… , c'est… », une avec « auquel / à laquelle / auxquels ».
+        <div class="starters"><b>Pour vous aider :</b> Ce que Pétain ne dit jamais, c'est… · L'image à laquelle il tient le plus est…</div>
+        <textarea data-model="Ce que Pétain ne dit jamais, c'est qu'il a choisi librement la collaboration dès 1940. L'image à laquelle il tient le plus est celle du bouclier, parce qu'elle fait de lui un protecteur."
+          data-ideas="ce que… c'est::ce que|ce qui|c'est;auquel family::auquel|à laquelle|auxquels|auxquelles"
+          placeholder="Vos deux phrases…"></textarea></li>
+    </ol>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
+
+  <!-- PAPER 3 -->
+  <section id="p3oral">
+    <h2>Paper 3 — défendre ou contester</h2>
+    <p class="meta">Énoncé : « Pétain était seulement motivé par l'amour de son pays. »</p>
+    <p class="before"><b>Sort the arguments first,</b> then prepare one minute for each side. You can say both sides out loud and record yourself.</p>
+    <table class="qp">
+      <tr><td>a. Il était le « vainqueur de Verdun » et voulait éviter de nouvelles destructions.</td><td><select class="g" data-answer="Pour l'énoncé" data-why="Supports the statement: the patriotic soldier."><option value="">— choisir —</option><option>Pour l'énoncé</option><option>Contre l'énoncé</option></select></td></tr>
+      <tr><td>b. Dès 1940, il choisit « librement » la collaboration.</td><td><select class="g" data-answer="Contre l'énoncé" data-why="A free choice, not a sacrifice forced on him."><option value="">— choisir —</option><option>Pour l'énoncé</option><option>Contre l'énoncé</option></select></td></tr>
+      <tr><td>c. Il met en place sa propre « Révolution nationale », contre la République.</td><td><select class="g" data-answer="Contre l'énoncé" data-why="A political project of his own, not only love of the country."><option value="">— choisir —</option><option>Pour l'énoncé</option><option>Contre l'énoncé</option></select></td></tr>
+      <tr><td>d. Il pense aux prisonniers de guerre et veut améliorer leur sort.</td><td><select class="g" data-answer="Pour l'énoncé" data-why="In his 30 October 1940 speech he promises a better fate for the prisoners."><option value="">— choisir —</option><option>Pour l'énoncé</option><option>Contre l'énoncé</option></select></td></tr>
+      <tr><td>e. Son régime adopte le statut des Juifs sans que l'occupant l'exige.</td><td><select class="g" data-answer="Contre l'énoncé" data-why="Excluding French citizens is not love of the whole country."><option value="">— choisir —</option><option>Pour l'énoncé</option><option>Contre l'énoncé</option></select></td></tr>
+    </table>
+    <div class="defi" style="margin-top:14px">
+      <h2>Défi</h2>
+      <p>Préparez votre réponse : d'abord ce qui est vrai dans l'énoncé, puis pourquoi il est insuffisant. Utilisez <em>dès</em>, une phrase « Ce que… , c'est… » et une citation du message de 1944.</p>
+      <div class="starters"><b>Pour vous aider :</b> Il est vrai que le vainqueur de Verdun… · Cependant, dès 1940, Pétain… · Ce que l'énoncé oublie, c'est… · Dans son ultime message, il écrit « … », mais…</div>
+      <textarea style="min-height:160px" data-model="Il est vrai que le vainqueur de Verdun voulait éviter de nouvelles destructions et pensait aux prisonniers. Cependant, dès 1940, Pétain choisit librement la collaboration et lance sa Révolution nationale contre la République. Ce que l'énoncé oublie, c'est que son régime a adopté le statut des Juifs sans que l'occupant l'exige. Dans son ultime message, il écrit qu'il a voulu rester « votre bouclier », mais c'est sa propre police qui a arrêté les Juifs du Vél' d'Hiv'. L'amour du pays ne suffit donc pas à expliquer ses choix."
+        data-ideas="what is true::il est vrai|Verdun|prisonniers|destructions;but::cependant|mais|pourtant|dès;evidence::librement|statut|Juifs|Révolution nationale|Vél|police;quotation::bouclier|épée|plus libre|votre chef|Obéissez"
+        placeholder="Votre réponse…"></textarea>
     </div>
-  </div>
+    <button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span>
+  </section>
 
-  <script>
-    let currentTarget = null;
-
-    function wireFocusTracking() {
-      document.querySelectorAll("textarea, input[type='text']").forEach(el => {
-        el.addEventListener("focus", () => currentTarget = el);
-        el.addEventListener("click", () => currentTarget = el);
-        el.addEventListener("keyup", () => currentTarget = el);
-      });
-    }
-
-    function toggleKeyboard() {
-      document.getElementById("accentKeyboard").classList.toggle("open");
-    }
-
-    function insertAccent(char) {
-      const el = currentTarget;
-      if (!el) return;
-      const start = el.selectionStart || 0;
-      const end = el.selectionEnd || 0;
-      const value = el.value || "";
-      el.value = value.slice(0, start) + char + value.slice(end);
-      const caret = start + char.length;
-      el.focus();
-      el.setSelectionRange(caret, caret);
-    }
-
-    function normalise(s) {
-      return (s || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g,"")
-        .replace(/[^a-zàâçéèêëîïôûùüÿñœ\'\s\-]/g,"")
-        .trim();
-    }
-
-    function corriger() {
-      let total = 0;
-      let correct = 0;
-
-      // Q1
-      total++;
-      const q1 = document.querySelector("input[name='q1']:checked");
-      const fb1 = document.getElementById("fb-q1");
-      if (q1 && q1.value === "b") {
-        correct++;
-        fb1.innerHTML = '<span class="correct">✔ Correct : il se présente comme « votre épée » puis « votre bouclier ».</span>';
-      } else {
-        fb1.innerHTML = '<span class="incorrect">✘ Relis la dernière phrase : il oppose l’épée et le bouclier.</span>';
-      }
-
-      // Q2 – vérification souple : mots-clés protéger / sauvegarde
-      total++;
-      const q2 = normalise(document.getElementById("q2").value);
-      const fb2 = document.getElementById("fb-q2");
-      if (q2.includes("proteger") || q2.includes("sauvegarde") || q2.includes("mettre") && q2.includes("abri")) {
-        correct++;
-        fb2.innerHTML = '<span class="correct">✔ Idée principale repérée : il dit vouloir protéger les Français du pire.</span>';
-      } else {
-        fb2.innerHTML = '<span class="incorrect">✘ Mentionne clairement qu’il veut « vous protéger du pire » ou assurer votre sauvegarde.</span>';
-      }
-
-      // Q3 matching
-      total += 4;
-      const answersQ3 = { "q3-1":"b", "q3-2":"c", "q3-3":"a", "q3-4":"d" };
-      let goodQ3 = 0;
-      Object.keys(answersQ3).forEach(id => {
-        const val = normalise(document.getElementById(id).value);
-        if (val === answersQ3[id]) goodQ3++;
-      });
-      correct += goodQ3;
-      document.getElementById("fb-q3").innerHTML =
-        (goodQ3 === 4)
-          ? '<span class="correct">✔ Tout est correct.</span>'
-          : '<span class="incorrect">✘ ' + goodQ3 + '/4 corrects. Revois le sens de « sauvegarde » et « bouclier ».</span>';
-
-      // Q4 cloze
-      total += 4;
-      const answersQ4 = ["protéger","subi","sauvegarde","bouclier"];
-      const idsQ4 = ["q4-1","q4-2","q4-3","q4-4"];
-      let goodQ4 = 0;
-      idsQ4.forEach((id, idx) => {
-        const val = normalise(document.getElementById(id).value);
-        if (val === normalise(answersQ4[idx])) goodQ4++;
-      });
-      correct += goodQ4;
-      document.getElementById("fb-q4").innerHTML =
-        (goodQ4 === 4)
-          ? '<span class="correct">✔ Texte complété correctement.</span>'
-          : '<span class="incorrect">✘ ' + goodQ4 + '/4 bonnes réponses. Pense au champ lexical de la protection.</span>';
-
-      // Q5 – réponses ouvertes : on vérifie seulement la présence d’un infinitif passé
-      total += 2;
-      const q5_1 = normalise(document.getElementById("q5-1").value);
-      const q5_2 = normalise(document.getElementById("q5-2").value);
-      let goodQ5 = 0;
-
-      // simple heuristique : présence de « apres avoir » ou « pour avoir »
-      if (q5_1.includes("avoir") && q5_1.includes("fait")) goodQ5++;
-      if ((q5_2.includes("apres avoir") || q5_2.includes("pour avoir")) && q5_2.includes("protege")) goodQ5++;
-
-      correct += goodQ5;
-      if (goodQ5 === 2) {
-        document.getElementById("fb-q5").innerHTML =
-          '<span class="correct">✔ Bonne utilisation de l’infinitif passé.</span>';
-      } else {
-        document.getElementById("fb-q5").innerHTML =
-          '<span class="incorrect">✘ Vérifie que tu utilises bien « avoir » + participe passé (ex. : après avoir protégé...).</span>';
-      }
-
-      // Q6 – infinitifs dépendants
-      total += 2;
-      let goodQ6 = 0;
-      const q6_1 = normalise(document.getElementById("q6-1").value);
-      const q6_2 = normalise(document.getElementById("q6-2").value);
-      if (q6_1 === "servir" || q6_1 === "avoir servi") goodQ6++;
-      if (q6_2 === "proteger" || q6_2 === "avoir protege") goodQ6++;
-      correct += goodQ6;
-
-      document.getElementById("fb-q6").innerHTML =
-        (goodQ6 === 2)
-          ? '<span class="correct">✔ Bons infinitifs dépendants.</span>'
-          : '<span class="incorrect">✘ Pense : chercher à <strong>servir</strong> les intérêts, pour <strong>protéger</strong> les Français.</span>';
-
-      // Global score
-      const scoreBox = document.getElementById("globalScore");
-      scoreBox.style.display = "block";
-      const pourcentage = Math.round((correct / total) * 100);
-      scoreBox.textContent = "Score global : " + correct + " / " + total + " (" + pourcentage + " %).";
-    }
-
-    function construireRapport(succesSeulement) {
-      const lines = [];
-      lines.push("ACTIVITÉ – ULTIME MESSAGE DU MARÉCHAL PÉTAIN");
-      lines.push("===========================================");
-      lines.push("");
-      lines.push("I. Compréhension");
-      const q1 = document.querySelector("input[name='q1']:checked");
-      lines.push("- Q1 : réponse choisie = " + (q1 ? q1.value : "[aucun choix]") + " (correct = b)");
-      lines.push("- Q2 : " + (document.getElementById("q2").value || "[vide]"));
-
-      lines.push("");
-      lines.push("II. Vocabulaire (appariement)");
-      ["q3-1","q3-2","q3-3","q3-4"].forEach(id => {
-        lines.push(id + " = " + (document.getElementById(id).value || "[vide]"));
-      });
-
-      lines.push("");
-      lines.push("III. Cloze");
-      ["q4-1","q4-2","q4-3","q4-4"].forEach(id => {
-        lines.push(id + " = " + (document.getElementById(id).value || "[vide]"));
-      });
-
-      lines.push("");
-      lines.push("IV. Grammaire – Infinitifs");
-      lines.push("Q5-a : " + (document.getElementById("q5-1").value || "[vide]"));
-      lines.push("Q5-b : " + (document.getElementById("q5-2").value || "[vide]"));
-      lines.push("Q6-a : " + (document.getElementById("q6-1").value || "[vide]"));
-      lines.push("Q6-b : " + (document.getElementById("q6-2").value || "[vide]"));
-
-      if (!succesSeulement) {
-        lines.push("");
-        lines.push("COMMENTAIRES DE CORRECTION RAPIDE :");
-        lines.push("- Q1 correct = b (épée / bouclier).");
-        lines.push("- Q3 : 1→b, 2→c, 3→a, 4→d.");
-        lines.push("- Q4 : protéger / subi / sauvegarde / bouclier.");
-        lines.push("- Q6 : servir / protéger (ou infinitif passé si tu veux marquer l’antériorité).");
-      }
-
-      return lines.join("\n");
-    }
-
-    function telechargerResultats(succesSeulement) {
-      const texte = construireRapport(succesSeulement);
-      const blob = new Blob([texte], {type:"text/plain;charset=utf-8"});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = succesSeulement
-        ? "petain-activite-succes.txt"
-        : "petain-activite-bilan.txt";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function reinitialiser() {
-      document.querySelectorAll("textarea").forEach(t => t.value = "");
-      document.querySelectorAll("input[type='text']").forEach(t => t.value = "");
-      document.querySelectorAll("input[type='radio']").forEach(r => r.checked = false);
-      document.querySelectorAll(".feedback").forEach(fb => fb.textContent = "");
-      document.getElementById("globalScore").style.display = "none";
-    }
-
-    wireFocusTracking();
-  </script>
-  <script src="bba-kit-fr.js" defer></script>
-<script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
-window.BBA_HOOKED=true;
-window.addEventListener("load",function(){
-  if(!window.BBAMeter)return;
-  var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
-      var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
-      else list.push([e]);
+  <details class="src" style="margin-top:18px"><summary>About the text</summary>
+    <p>The message is quoted from the department's Unit 11 copy of Pétain's « Message aux Français » of 20 August 1944 (public domain). A poster of it is held by the musée de la Libération de Paris (Paris Musées).</p>
+  </details>
+</div>
+<script>
+/* "Vérifier" on each card: every box, drop-down and Défi of that card, marked by the kit */
+(function(){
+  function run(sec, out){
+    if(!window.BBA || !BBA.checkField){ out.textContent = "One moment — the marking is still loading."; return; }
+    var ok = 0, todo = 0, blank = 0;
+    sec.querySelectorAll("input.g, select.g").forEach(function(el){
+      var want = el.getAttribute("data-answer"); if(want == null) return;
+      var empty = el.tagName === "SELECT" ? el.selectedIndex <= 0 : !String(el.value || "").trim();
+      if(empty){ blank++; return; }
+      BBA.checkField(el, want);
+      if(el.classList.contains("bba-ok")) ok++; else todo++;
     });
-    return list;
+    sec.querySelectorAll("textarea[data-model]").forEach(function(t){
+      if(String(t.value || "").trim()) t.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter", ctrlKey:true, bubbles:true, cancelable:true}));
+    });
+    var parts = [];
+    if(ok) parts.push("✓ " + ok + " correct");
+    if(todo) parts.push(todo + " to look at again");
+    if(blank) parts.push(blank + " still to do");
+    out.textContent = parts.length ? parts.join(" · ") : "Fill in a box, then check.";
   }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var OKC=/(^|[\s_-])(correct|right|ok|bien|is-correct|success|good|acierto|juste|valid)([\s_-]|$)/i,
-      BADC=/(^|[\s_-])(incorrect|wrong|bad|error|mal|is-wrong|fallo|faux|invalid|almost|near|partial)([\s_-]|$)/i;
-  function green(el){ var cs=getComputedStyle(el), c=(cs.borderTopColor||"")+" "+(cs.backgroundColor||"");
-    var m=(cs.borderTopColor||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if(!m) return false;
-    var r=+m[1],g=+m[2],b=+m[3]; return g>120&&g>r+40&&g>b+10; }
-  function verdict(g){ var e=g[0], t=(e.type||"").toLowerCase(), nodes=[];
-    if(t==="radio"||t==="checkbox"){ var ch=g.filter(function(x){return x.checked;})[0]; if(!ch) return 0; nodes=[ch, ch.parentElement, ch.closest("label")]; }
-    else nodes=[e];
-    var ok=false,bad=false; nodes.forEach(function(n){ if(!n) return; var cl=n.className&&typeof n.className==="string"?n.className:""; if(BADC.test(cl)) bad=true; else if(OKC.test(cl)) ok=true; });
-    if(!ok&&!bad&&t!=="radio"&&t!=="checkbox"&&e.tagName!=="TEXTAREA"&&green(e)) ok=true;
-    return bad?-1:(ok?1:0); }
-  var marked=false, lastSig="", INIT=new Map(), CHECKED=false;
-  document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("button,input[type=button],input[type=submit],a.btn,.btn");
-    if(b&&!b.closest("#bba-kit")&&/v[ée]rifi|verifica|check|corrig|correg|comprob|valid|submit|soumet|[ée]valu|score|puntuaci|r[ée]sultat|resultado|terminer|finish/i.test(b.textContent||b.value||"")){ CHECKED=true; setTimeout(calc,400); } },true);
-  var RSEL=null||'[id*="score" i],[class*="score" i],[id*="result" i],[class*="result" i],[id*="puntu" i],[class*="puntu" i],[id*="acierto" i],[id*="total" i]';
-  function resultEls(){ return Array.prototype.filter.call(document.querySelectorAll(RSEL),function(e){ return !e.closest("#bba-kit,.bba-meter,.bba-strip,#bba-howto")&&!/(^|\s)bba-/.test(e.className||""); }); }
-  resultEls().forEach(function(e){ INIT.set(e,(e.textContent||"").replace(/\s+/g," ")); });
-  function pageMark(){ var best=null; resultEls().forEach(function(e){ if(best) return; var tx=(e.textContent||"").replace(/\s+/g," ");
-      if(tx.length>160||(tx===INIT.get(e)&&!CHECKED)) return; if(e.offsetParent===null&&getComputedStyle(e).position!=="fixed") return;
-      var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/); if(!m) return; var x=parseFloat(m[1].replace(",",".")), y=parseFloat(m[2].replace(",","."));
-      if(y>0&&x<=y) best={s:x,m:y}; }); return best; }
-  function calc(){ var L=bbaFields(null); if(!L.length) return;
-    var a=0,c=0,anyMark=false; L.forEach(function(g){ if(bbaFilled(g)) a++; var v=verdict(g); if(v){ anyMark=true; if(v>0) c++; } });
-    if(anyMark) marked=true;
-    var pm=pageMark(), sig=a+"/"+c+"/"+L.length+"/"+(pm?pm.s+"/"+pm.m:""); var rec=(sig!==lastSig); lastSig=sig;
-    if(pm){ BBAMeter.points(a, L.length, pm.s, pm.m, {record:rec&&a>0}); return; }
-    BBAMeter.set(a, marked?c:null, L.length, {record:rec&&a>0}); }
-  var t=null, sched=function(){ clearTimeout(t); t=setTimeout(calc,120); };
-  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var n=ms[i].target; if(n.closest&&n.closest("#bba-kit,.bba-meter")) continue; sched(); return; } })
-    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"],childList:true,characterData:true});
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) sched(); }); });
-  calc();
-});
+  document.querySelectorAll("section").forEach(function(sec){
+    var b = sec.querySelector("button.chk"), out = sec.querySelector(".chkout");
+    if(b) b.addEventListener("click", function(){ run(sec, out); });
+  });
+})();
 </script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {lenient:true});</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
 </body>
 </html>
-```
