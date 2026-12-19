@@ -11,3 +11,9 @@ Progress — tick Fait ✓ on each activity you finish and tap how it felt (😕
 Your code — the hub generates a short code beginning DOSFR1. that encodes your name and your ticked activities, nothing else. Send it to your teacher through the Microsoft Forms button, or copy and paste it. It is a snapshot you choose to send, not live monitoring.
 Backups — Sauvegarder exports dossier-francais-progression.json; Restaurer reads it back. Use this if you change computer.
 Downloads — most activities produce a .txt (or PDF) of your answers once you have entered your name. Drop that file into Teams or SharePoint as your evidence of work.
+
+## Licence
+
+© 2026 artmemry. All rights reserved. Students and teachers may use the pages free of charge for study and classroom teaching; any other use, including copying, republishing or commercial use, needs written permission. See [LICENSE](LICENSE).
+
+Quoted works, exam questions, photographs and voices belong to their owners: see [NOTICE.md](NOTICE.md).
