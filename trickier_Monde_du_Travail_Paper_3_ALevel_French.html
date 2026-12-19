@@ -1,751 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>French A-Level: Le Monde du Travail Preparation</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e3e8f0 100%);
-            color: #333;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            color: #2c3e50;
-            text-align: center;
-            margin-bottom: 10px;
-            padding-bottom: 15px;
-            border-bottom: 3px solid #3498db;
-        }
-        h2 {
-            color: #2980b9;
-            margin-top: 30px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #eee;
-        }
-        h3 {
-            color: #3498db;
-            margin-top: 25px;
-        }
-        h4 {
-            color: #2c3e50;
-            margin-top: 20px;
-        }
-        .section {
-            margin-bottom: 30px;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 10px;
-            border-left: 5px solid #3498db;
-        }
-        .activity {
-            margin: 20px 0;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-            border: 1px solid #eaeaea;
-        }
-        .tab-container {
-            display: flex;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #ddd;
-            flex-wrap: wrap;
-        }
-        .tab {
-            padding: 12px 20px;
-            cursor: pointer;
-            background: #f1f1f1;
-            margin-right: 5px;
-            border-radius: 5px 5px 0 0;
-            transition: all 0.3s;
-            margin-bottom: 5px;
-        }
-        .tab.active {
-            background: #3498db;
-            color: white;
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .vocab-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-        }
-        .vocab-card {
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            background: white;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .vocab-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .french-term {
-            font-weight: bold;
-            color: #2980b9;
-            font-size: 1.1em;
-        }
-        .english-term {
-            color: #7f8c8d;
-            margin-top: 5px;
-        }
-        .example {
-            font-style: italic;
-            margin-top: 8px;
-            font-size: 0.9em;
-            color: #555;
-            border-left: 3px solid #3498db;
-            padding-left: 10px;
-        }
-        button {
-            background: #3498db;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            margin: 10px 5px;
-            transition: background 0.3s;
-        }
-        button:hover {
-            background: #2980b9;
-        }
-        .feedback {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 6px;
-            display: none;
-        }
-        .correct {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        .incorrect {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        .concept-explanation {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 5px;
-            padding: 15px;
-            margin: 15px 0;
-        }
-        .progress-bar {
-            height: 10px;
-            background: #ecf0f1;
-            border-radius: 5px;
-            margin: 20px 0;
-            overflow: hidden;
-        }
-        .progress {
-            height: 100%;
-            background: #3498db;
-            width: 0%;
-            transition: width 0.5s;
-        }
-        .score {
-            text-align: center;
-            font-size: 18px;
-            margin: 15px 0;
-            font-weight: bold;
-        }
-        .instructions {
-            background: #e8f4fc;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .key-concept {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 4px solid #3498db;
-        }
-        input[type="text"] {
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 100%;
-            margin-top: 5px;
-        }
-        .gap-fill-container {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-        .gap-fill-sentence {
-            margin: 15px 0;
-            font-size: 1.1em;
-            line-height: 1.8;
-        }
-        .gap {
-            display: inline-block;
-            min-width: 120px;
-            border-bottom: 2px dashed #3498db;
-            margin: 0 5px;
-            text-align: center;
-        }
-        .gap input {
-            width: 100%;
-            border: none;
-            background: transparent;
-            text-align: center;
-            font-size: 1em;
-            outline: none;
-        }
-        .word-bank {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 20px 0;
-            padding: 15px;
-            background: #e8f4fc;
-            border-radius: 8px;
-        }
-        .word-option {
-            padding: 8px 15px;
-            background: white;
-            border: 1px solid #3498db;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .word-option:hover {
-            background: #3498db;
-            color: white;
-        }
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        .comparison-table th, .comparison-table td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: left;
-        }
-        .comparison-table th {
-            background-color: #3498db;
-            color: white;
-        }
-        .comparison-table tr:nth-child(even) {
-            background-color: #f8f9fa;
-        }
-        .labour-relations-guide {
-            background: #e8f4fc;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 25px 0;
-        }
-        .labour-relations-guide h3 {
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-        }
-        .visual-explanation {
-            display: flex;
-            justify-content: space-around;
-            margin: 20px 0;
-            flex-wrap: wrap;
-        }
-        .visual-box {
-            width: 200px;
-            padding: 15px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            margin: 10px;
-            text-align: center;
-        }
-        .visual-box h4 {
-            margin-top: 0;
-            color: #2980b9;
-        }
-        .bargaining-level {
-            font-weight: bold;
-            color: #2c3e50;
-            margin: 10px 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le monde du travail — Paper 3</title>
+<style>
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C0142E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.7;padding:24px 16px 150px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  .intro p{margin:0 0 8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 2px}
+  .meta{font-size:.92rem;color:var(--soft);margin:0 0 10px}
+  .ctx{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.96rem;margin:0 0 12px}
+  .warn{border-left-color:var(--accent);background:#FBF1F2}
+  blockquote{margin:0 0 12px;padding:10px 16px;border-left:3px solid #B9B3A3;background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.65}
+  blockquote p{margin:0 0 9px} blockquote p:last-child{margin:0}
+  blockquote .who{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.88rem;color:var(--soft);font-weight:bold}
+  .resume{margin:0 0 12px;padding:10px 16px;border:1px dashed #B9B3A3;border-radius:6px;font-size:.98rem}
+  .resume .lab{display:block;font-size:.85rem;color:var(--soft);margin-bottom:4px}
+  .src{font-size:.82rem;color:var(--soft);margin:-4px 0 12px}
+  .src a{color:var(--bleu)}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:5px 12px;margin:0 0 10px;font-size:.94rem}
+  .bank b{color:var(--bleu)}
+  ol.q{margin:0;padding-left:1.4em} ol.q li{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:10em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6.5em} input.g.l{width:16em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:84px;background:#fff;color:inherit;margin-top:4px}
+  .defi-li{color:var(--accent)} .defi-li .subq{color:var(--ink);margin:4px 0} .defi-li b{color:var(--accent)} .defi-li textarea{color:var(--ink)}
+  .gl{border-bottom:1px dotted var(--bleu);cursor:help}
+  table.qp{width:100%;border-collapse:collapse;font-size:.97rem} table.qp td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+  table.qp td:last-child{width:11em;text-align:right}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  nav.toc{font-size:.93rem;margin:0 0 20px} nav.toc a{color:var(--bleu);text-decoration:none;margin-right:10px;white-space:nowrap}
+  .before{font-size:.95rem;margin:0 0 6px}
+  .keys{font-size:.93rem;margin:0 0 12px;color:var(--soft)} .keys b{color:var(--ink)}
+  .starters{font-size:.9rem;color:var(--soft);background:#F5F4EE;border-left:3px solid #C9C3B3;padding:4px 10px;margin:6px 0 0;border-radius:0 4px 4px 0}
+  .starters b{color:var(--ink)} .defi-li .starters{color:var(--soft)}
+  table.rep{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 12px} table.rep td,table.rep th{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left} table.rep th{color:var(--bleu)}
+  p.txt{margin:6px 0 0;line-height:2}
+  h3{font-size:1.02rem;color:var(--bleu);margin:16px 0 6px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 20px;font-size:.92rem} nav.toc a{color:var(--bleu)}
+  button.chk{margin-top:12px;font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer}
+  button.chk:hover{filter:brightness(1.1)}
+  .chkout{margin-left:12px;font-size:.95rem;color:var(--soft)}
+  select.g{font:inherit;font-size:.95em;border:1.5px solid var(--bleu);border-radius:4px;background:#F6F8FD;padding:2px 4px;color:var(--ink)}
+  .hint{font-size:.92rem;color:var(--soft);margin:8px 0}
+
+  .duo{display:grid;grid-template-columns:7.5em 1fr 1fr;gap:4px 14px;margin:0 0 10px;align-items:start}
+  .duo .lab{font-size:.82rem;font-weight:bold;color:var(--soft);padding-top:8px}
+  .duo .fr{padding:8px 12px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1rem;line-height:1.6}
+  .duo .enq{padding:8px 12px;color:var(--soft);font-size:.95rem;line-height:1.55;font-style:italic}
+  .duo .ref{display:block;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.8rem;color:var(--soft);margin-top:3px}
+  .txt p{margin:0 0 .6em}
+  div.txt{padding:10px 14px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;line-height:1.65;margin-bottom:10px}
+  .srcline{font-size:.8rem;color:var(--soft);margin:-4px 0 10px}
+  .en{font-size:.86rem;color:var(--soft);font-style:italic}
+  .lyr{white-space:pre-line}
+  .trrow{margin:0 0 10px}.trsrc{margin:0 0 4px;font-family:Georgia,serif}.trrow textarea{min-height:52px}
+  @media (max-width:720px){.duo{grid-template-columns:1fr}.duo .lab{padding-top:0}}
+  button.chk{font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;margin-top:8px}
+  .chkout{margin-left:10px;font-size:.93rem;color:var(--soft)}
+  table.qp td:last-child{width:auto;min-width:14em}
+  table.qp select{max-width:100%}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>French A-Level: Le Monde du Travail</h1>
-        <p class="instructions">Prepare for your lesson on the French labour market with these interactive activities. Learn key vocabulary, concepts, and practice for your speaking exam.</p>
-        
-        <div class="progress-bar">
-            <div class="progress" id="progress"></div>
-        </div>
-        <div class="score" id="scoreDisplay">Progress: 0%</div>
-        
-        <div class="tab-container">
-            <div class="tab active" data-tab="basics">Labour Relations Basics</div>
-            <div class="tab" data-tab="vocab">Key Vocabulary</div>
-            <div class="tab" data-tab="gapfill">Gap Fill Practice</div>
-            <div class="tab" data-tab="concepts">Key Concepts</div>
-            <div class="tab" data-tab="practice">Exam Practice</div>
-        </div>
-        
-        <div class="tab-content active" id="basics-tab">
-            <h2>Beginner's Guide to Labour Relations</h2>
-            
-            <div class="labour-relations-guide">
-                <h3>What are Trade Unions?</h3>
-                <p><strong>Trade unions</strong> are organisations that represent workers in discussions with employers about wages, working conditions, and other employment matters. In simple terms, they're like a team that negotiates on behalf of all the workers.</p>
-                
-                <h3>Wage Bargaining Explained</h3>
-                <p><strong>Wage bargaining</strong> is the process where unions and employers negotiate about pay. It's like collective haggling - instead of each worker negotiating their own salary, the union negotiates for everyone.</p>
-                
-                <h3>Levels of Negotiation</h3>
-                <div class="visual-explanation">
-                    <div class="visual-box">
-                        <h4>Sectoral Level</h4>
-                        <div class="bargaining-level">Industry-Wide</div>
-                        <p>Unions negotiate with employer organisations for entire industries (e.g., all metalworkers in France)</p>
-                    </div>
-                    <div class="visual-box">
-                        <h4>Enterprise Level</h4>
-                        <div class="bargaining-level">Company-Specific</div>
-                        <p>Negotiations happen within individual companies between management and worker representatives</p>
-                    </div>
-                    <div class="visual-box">
-                        <h4>Workplace Level</h4>
-                        <div class="bargaining-level">Local Agreements</div>
-                        <p>Specific agreements for particular workplaces or departments within a company</p>
-                    </div>
-                </div>
-                
-                <h3>France vs UK: Key Differences</h3>
-                <table class="comparison-table">
-                    <tr>
-                        <th>Aspect</th>
-                        <th>France</th>
-                        <th>United Kingdom</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Union Membership</strong></td>
-                        <td>Low (about 8-11%) but high influence through protests</td>
-                        <td>Higher (about 23%) but declining influence</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Strike Culture</strong></td>
-                        <td>Frequent, large-scale strikes; seen as legitimate political tool</td>
-                        <td>Less frequent, more regulated with ballot requirements</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Negotiation Level</strong></td>
-                        <td>Traditionally sectoral, moving toward enterprise level</td>
-                        <td>Mostly enterprise or workplace level</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Government Role</strong></td>
-                        <td>High involvement in labour relations</td>
-                        <td>Less direct involvement</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Public Support</strong></td>
-                        <td>Generally supportive of strike actions</td>
-                        <td>More mixed public opinion on strikes</td>
-                    </tr>
-                </table>
-                
-                <h3>What is Decentralisation of Negotiations?</h3>
-                <p><strong>Decentralisation</strong> means moving wage bargaining from the national or sectoral level down to individual companies. Instead of having one agreement for all metalworkers in France, each metalworking company would negotiate its own agreement.</p>
-                
-                <div class="concept-explanation">
-                    <p><strong>Macron's Reform:</strong> The French government made it easier for companies with fewer than 50 employees to make agreements at the company level that could override sector-wide agreements, even without union representatives being present.</p>
-                </div>
-                
-                <h3>Types of Agreements in France</h3>
-                <ul>
-                    <li><strong>Accords de branche:</strong> Sector-wide agreements covering entire industries</li>
-                    <li><strong>Accords d'entreprise:</strong> Company-level agreements</li>
-                    <li><strong>Accords de groupe:</strong> Agreements covering corporate groups</li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="tab-content" id="vocab-tab">
-            <h2>Essential Vocabulary</h2>
-            <p>Study these key terms related to the French labour market:</p>
-            
-            <div class="vocab-grid">
-                <div class="vocab-card">
-                    <div class="french-term">le marché du travail</div>
-                    <div class="english-term">the labour market</div>
-                    <div class="example">Le marché du travail français est assez rigide.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">un syndicat</div>
-                    <div class="english-term">a trade union</div>
-                    <div class="example">Les syndicats défendent les droits des travailleurs.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">la grève</div>
-                    <div class="english-term">strike</div>
-                    <div class="example">Il y a souvent des grèves en France pour protester contre les réformes.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">un CDI / un CDD</div>
-                    <div class="english-term">permanent contract / fixed-term contract</div>
-                    <div class="example">Les jeunes préfèrent avoir un CDI plutôt qu'un CDD.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">le chômage</div>
-                    <div class="english-term">unemployment</div>
-                    <div class="example">Le taux de chômage en France est plus élevé qu'en Allemagne.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">les cotisations</div>
-                    <div class="english-term">social security contributions</div>
-                    <div class="example">Les cotisations sociales financent le système de retraite.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">la précarité</div>
-                    <div class="english-term">job insecurity</div>
-                    <div class="example">La précarité de l'emploi inquiète beaucoup de jeunes.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">un licenciement</div>
-                    <div class="english-term">dismissal, redundancy</div>
-                    <div class="example">Les procédures de licenciement en France sont complexes.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">la retraite</div>
-                    <div class="english-term">retirement, pension</div>
-                    <div class="example">La réforme des retraites a provoqué de nombreuses manifestations.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">le télétravail</div>
-                    <div class="english-term">teleworking, remote work</div>
-                    <div class="example">Le télétravail est devenu plus courant après la pandémie.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">la négociation salariale</div>
-                    <div class="english-term">wage bargaining</div>
-                    <div class="example">La décentralisation des négociations salariales affaiblit les syndicats.</div>
-                </div>
-                <div class="vocab-card">
-                    <div class="french-term">un accord collectif</div>
-                    <div class="english-term">collective agreement</div>
-                    <div class="example">L'accord collectif détermine les conditions de travail dans l'entreprise.</div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="tab-content" id="gapfill-tab">
-            <h2>Gap Fill Practice</h2>
-            <p>Complete the sentences using the word bank below. Drag and drop or type your answers.</p>
-            
-            <div class="word-bank" id="wordBank">
-                <!-- Word options will be inserted here by JavaScript -->
-            </div>
-            
-            <div class="gap-fill-container">
-                <div class="gap-fill-sentence">
-                    Les <span class="gap"><input type="text" id="gap1" data-answer="syndicats"></span> en France organisent souvent des <span class="gap"><input type="text" id="gap2" data-answer="grèves"></span> pour protester contre les réformes du gouvernement.
-                </div>
-                
-                <div class="gap-fill-sentence">
-                    La réforme des <span class="gap"><input type="text" id="gap3" data-answer="retraites"></span> a augmenté l'âge légal de départ de 62 à 64 ans, ce qui a provoqué beaucoup de <span class="gap"><input type="text" id="gap4" data-answer="mécontentement"></span>.
-                </div>
-                
-                <div class="gap-fill-sentence">
-                    Le <span class="gap"><input type="text" id="gap5" data-answer="chômage"></span> des jeunes en France est plus <span class="gap"><input type="text" id="gap6" data-answer="élevé"></span> que dans beaucoup d'autres pays européens.
-                </div>
-                
-                <div class="gap-fill-sentence">
-                    Les réformes du Code du Travail ont <span class="gap"><input type="text" id="gap7" data-answer="décentralisé"></span> les négociations salariales, permettant aux <span class="gap"><input type="text" id="gap8" data-answer="entreprises"></span> de négocier directement avec leurs salariés.
-                </div>
-                
-                <div class="gap-fill-sentence">
-                    Beaucoup de jeunes travailleurs ont des <span class="gap"><input type="text" id="gap9" data-answer="CDD"></span> (contrats à durée déterminée) au lieu de <span class="gap"><input type="text" id="gap10" data-answer="CDI"></span>, ce qui augmente la précarité.
-                </div>
-                
-                <div class="gap-fill-sentence">
-                    Le <span class="gap"><input type="text" id="gap11" data-answer="télétravail"></span> est devenu plus courant après la <span class="gap"><input type="text" id="gap12" data-answer">pandémie</span> de COVID-19.
-                </div>
-            </div>
-            
-            <button id="check-gapfill">Check Answers</button>
-            <div class="feedback" id="gapfill-feedback"></div>
-        </div>
-        
-        <div class="tab-content" id="concepts-tab">
-            <h2>Key Concepts in the French Labour Market</h2>
-            
-            <div class="key-concept">
-                <h3>La semaine de 35 heures</h3>
-                <p>The 35-hour work week was introduced in France in 2000 to combat unemployment by encouraging job sharing. While popular with employees, critics argue it has reduced France's competitiveness.</p>
-                <div class="concept-explanation">
-                    <strong>Debate Points:</strong> 
-                    <ul>
-                        <li>For: Better work-life balance, created jobs</li>
-                        <li>Against: Reduced competitiveness, limited wage growth</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="key-concept">
-                <h3>Les réformes du Code du Travail</h3>
-                <p>Macron's government reformed labour laws to make hiring and firing easier and to decentralise wage bargaining, reducing the power of national unions.</p>
-                <div class="concept-explanation">
-                    <strong>What "decentralising wage bargaining" actually means:</strong> 
-                    <p>Before the reforms, if you worked in the metal industry, your wages and conditions were mostly set by a national agreement for all metalworkers. After the reforms, your company can make its own agreement that might be different from the national one, and they can do this even without union representatives in small companies.</p>
-                </div>
-            </div>
-            
-            <div class="key-concept">
-                <h3>La réforme des retraites</h3>
-                <p>The 2023 pension reform raised the retirement age from 62 to 64 to address the system's financial deficit, sparking massive protests.</p>
-                <div class="concept-explanation">
-                    <strong>Arguments:</strong> 
-                    <ul>
-                        <li>For: Necessary for financial sustainability, people live longer</li>
-                        <li>Against: Unfair to manual workers, breaks social contract</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="key-concept">
-                <h3>Le télétravail</h3>
-                <p>Remote work became widespread during COVID-19 and has remained popular, though France has specific regulations governing its implementation.</p>
-                <div class="concept-explanation">
-                    <strong>French Specifics:</strong> 
-                    <ul>
-                        <li>Regulated by "accord collectif" or company charter</li>
-                        <li>Employees retain all rights (training, medical visits, etc.)</li>
-                        <li>Employers may need to contribute to home office costs</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        
-        <div class="tab-content" id="practice-tab">
-            <h2>Exam Practice</h2>
-            <p>Prepare for potential speaking exam questions on these topics:</p>
-            
-            <div class="activity">
-                <h3>Stimulus Card Practice</h3>
-                <div class="concept-explanation">
-                    <strong>Stimulus: </strong>"Les réformes du Code du Travail visaient essentiellement le pouvoir des syndicats."
-                </div>
-                
-                <p><strong>Prepare notes for these potential examiner questions:</strong></p>
-                <ol>
-                    <li>Les syndicats avaient-ils raison de se sentir visés par ces réformes ?</li>
-                    <li>Quelles sont les modifications imposées par le gouvernement français dans la réforme du Code du Travail ?</li>
-                </ol>
-                
-                <div class="key-concept">
-                    <h4>Preparation Framework (IDEAL)</h4>
-                    <p><strong>I</strong> - Introduction: Rephrase the statement</p>
-                    <p><strong>D</strong> - Développement: 2-3 main arguments</p>
-                    <p><strong>E</strong> - Exemple: A concrete fact or example</p>
-                    <p><strong>A</strong> - Antithèse: The counter-argument</p>
-                    <p><strong>L</strong> - Lien: Link to broader issues/your opinion</p>
-                </div>
-                
-                <textarea id="exam-notes" placeholder="Type your preparation notes here..." rows="8" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin: 10px 0;"></textarea>
-                
-                <button id="save-notes">Save Notes</button>
-                <button id="show-example">Show Example Answer</button>
-                
-                <div class="feedback" id="example-answer" style="display: none;">
-                    <h4>Example Answer Structure:</h4>
-                    <p><strong>Introduction:</strong> "La déclaration suggère que les réformes du travail sous Macron ciblaient délibérément l'influence des syndicats."</p>
-                    <p><strong>Développement:</strong> "Premièrement, les réformes ont décentralisé les négociations salariales... Deuxièmement, elles ont modifié les procédures de licenciement..."</p>
-                    <p><strong>Exemple:</strong> "Par exemple, dans les entreprises de moins de 50 salariés, des accords peuvent maintenant être conclus sans présence syndicale."</p>
-                    <p><strong>Antithèse:</strong> "Cependant, le gouvernement affirmait que ces changements étaient nécessaires pour réduire le chômage et flexibiliser le marché du travail."</p>
-                    <p><strong>Lien:</strong> "Personnellement, je pense que ces réformes reflètent un conflit plus large entre protection des travailleurs et compétitivité économique."</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Tab functionality
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Remove active class from all tabs and contents
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                
-                // Add active class to clicked tab and corresponding content
-                tab.classList.add('active');
-                const tabId = tab.getAttribute('data-tab') + '-tab';
-                document.getElementById(tabId).classList.add('active');
-                
-                // Update progress based on active tab
-                updateProgress();
-            });
-        });
-        
-        // Gap fill functionality
-        const wordBankOptions = [
-            "syndicats", "grèves", "retraites", "mécontentement", 
-            "chômage", "élevé", "décentralisé", "entreprises", 
-            "CDD", "CDI", "télétravail", "pandémie"
-        ];
-        
-        // Shuffle the word bank
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
-        
-        const shuffledWords = shuffleArray([...wordBankOptions]);
-        
-        // Populate word bank
-        const wordBank = document.getElementById('wordBank');
-        shuffledWords.forEach(word => {
-            const wordElement = document.createElement('div');
-            wordElement.className = 'word-option';
-            wordElement.textContent = word;
-            wordElement.draggable = true;
-            
-            wordElement.addEventListener('dragstart', function(e) {
-                e.dataTransfer.setData('text/plain', word);
-            });
-            
-            wordBank.appendChild(wordElement);
-        });
-        
-        // Make gaps droppable
-        document.querySelectorAll('.gap input').forEach(gap => {
-            gap.addEventListener('dragover', function(e) {
-                e.preventDefault();
-            });
-            
-            gap.addEventListener('drop', function(e) {
-                e.preventDefault();
-                const data = e.dataTransfer.getData('text/plain');
-                this.value = data;
-                updateProgress();
-            });
-        });
-        
-        // Allow clicking word options to fill nearest empty gap
-        document.querySelectorAll('.word-option').forEach(option => {
-            option.addEventListener('click', function() {
-                const word = this.textContent;
-                const emptyGaps = Array.from(document.querySelectorAll('.gap input')).filter(gap => !gap.value);
-                if (emptyGaps.length > 0) {
-                    emptyGaps[0].value = word;
-                    updateProgress();
-                }
-            });
-        });
-        
-        // Check gap fill answers
-        document.getElementById('check-gapfill').addEventListener('click', () => {
-            let correctCount = 0;
-            const totalGaps = document.querySelectorAll('.gap input').length;
-            
-            document.querySelectorAll('.gap input').forEach(gap => {
-                const userAnswer = gap.value.toLowerCase().trim();
-                const correctAnswer = gap.getAttribute('data-answer').toLowerCase();
-                
-                if (userAnswer === correctAnswer) {
-                    gap.style.backgroundColor = '#d4edda';
-                    correctCount++;
-                } else {
-                    gap.style.backgroundColor = '#f8d7da';
-                }
-            });
-            
-            const feedback = document.getElementById('gapfill-feedback');
-            const percentage = Math.round((correctCount / totalGaps) * 100);
-            
-            if (correctCount === totalGaps) {
-                feedback.textContent = `✓ Excellent! All ${totalGaps} answers correct (${percentage}%)`;
-                feedback.className = "feedback correct";
-            } else {
-                feedback.textContent = `✓ ${correctCount} out of ${totalGaps} correct (${percentage}%). Keep practicing!`;
-                feedback.className = "feedback incorrect";
-            }
-            feedback.style.display = "block";
-            updateProgress();
-        });
-        
-        // Exam practice
-        document.getElementById('show-example').addEventListener('click', () => {
-            document.getElementById('example-answer').style.display = 'block';
-        });
-        
-        document.getElementById('save-notes').addEventListener('click', () => {
-            alert('Notes saved! (In a real application, this would save to your device)');
-            updateProgress();
-        });
-        
-        // Progress tracking
-        function updateProgress() {
-            let progress = 0;
-            
-            // Check if user has interacted with each tab
-            if (document.getElementById('basics-tab').classList.contains('active')) {
-                progress = 20;
-            } else if (document.getElementById('vocab-tab').classList.contains('active')) {
-                progress = 40;
-            } else if (document.getElementById('gapfill-tab').classList.contains('active')) {
-                progress = 60;
-                // Check if user has attempted gap fill
-                const filledGaps = Array.from(document.querySelectorAll('.gap input')).filter(gap => gap.value).length;
-                if (filledGaps > 0) {
-                    progress = 70;
-                }
-                if (document.getElementById('gapfill-feedback').style.display === 'block') {
-                    progress = 80;
-                }
-            } else if (document.getElementById('concepts-tab').classList.contains('active')) {
-                progress = 90;
-            } else if (document.getElementById('practice-tab').classList.contains('active')) {
-                progress = 95;
-                if (document.getElementById('exam-notes').value.length > 10) {
-                    progress = 100;
-                }
-            }
-            
-            document.getElementById('progress').style.width = progress + '%';
-            document.getElementById('scoreDisplay').textContent = `Progress: ${progress}%`;
-        }
-        
-        // Initialize progress
-        updateProgress();
-    </script>
-    <script src="bba-kit-fr.js" defer></script>
+<div class="wrap">
+  <h1>Le monde du travail — syndicats et réformes</h1>
+  <p class="sub">Unions, the 2017 labour reform and pensions · Thème 1 · Paper 3</p>
+  <div class="intro"><p>Three short cards on French unions, the 2017 labour-law reform and the pension reform, then an exam card. On each card: read, fill the gaps, answer the questions, then press <b>Vérifier</b>. The last card ends with a Défi for your oral answer, with a model.</p></div>
+  <nav class="toc"><a href="#c1">1 Les syndicats</a><a href="#c2">2 Ordonnances</a><a href="#c3">3 Retraites</a><a href="#c4">4 Examen</a></nav>
+<section id="c1">
+<h2>1. Peu de syndiqués, beaucoup d'influence</h2>
+<p class="meta">The French paradox: few members, wide coverage</p>
+<div class="txt"><p>En France, environ un salarié sur dix seulement est membre d'un <span class="gl" title="trade union">syndicat</span> : 10,3 % en 2019, contre près de 20 % en 1975. Au Royaume-Uni, la proportion est plus de deux fois plus élevée : 22,4 % des salariés en 2025.</p><p>Pourtant, les syndicats français pèsent lourd. Ils négocient les <span class="gl" title="collective agreements">conventions collectives</span> de branche, et neuf salariés sur dix sont couverts par une convention collective, même s'ils ne sont pas syndiqués. C'est le paradoxe français : peu d'adhérents, mais une très large <span class="gl" title="coverage">couverture</span>. Les syndicats montrent aussi leur force dans la rue, par les <span class="gl" title="strikes">grèves</span> et les <span class="gl" title="demonstrations">manifestations</span>.</p></div>
+<p class="srcline">Sources : Dares (chiffre 2019, cité par l'Observatoire des inégalités) ; Insee, « La transformation du paysage syndical depuis 1945 » ; UK Department for Business and Trade, Trade union membership 1995–2025.</p>
+<ol class="q"><li>Complétez · <i>Fill the gaps</i><div class="bank"><b>Banque de mots :</b> dix · Royaume-Uni · conventions · couverts · rue</div><p class="txt">Environ un salarié sur <input class="g s" data-answer="dix" data-why="10,3 % in 2019." aria-label="gap"> est syndiqué en France. Au <input class="g" data-answer="Royaume-Uni" data-why="22,4 % in 2025 — more than twice the French rate." aria-label="gap">, la proportion est plus élevée. Mais les syndicats négocient les <input class="g" data-answer="conventions" data-why="Conventions collectives de branche." aria-label="gap"> collectives, et neuf salariés sur dix sont <input class="g s" data-answer="couverts" data-why="Covered even without being members." aria-label="gap"> par une convention. Ils montrent leur force dans la <input class="g s" data-answer="rue" data-why="Strikes and demonstrations." aria-label="gap">.</p></li><li>Choisissez · <i>Choose</i><table class="qp"><tr><td>Quel est le « paradoxe français » ?<br><span class="en">What is the “French paradox”?</span></td><td><select class="g" data-answer="Peu de syndiqués, mais presque tous les salariés couverts par une convention" data-why="Low membership, very high collective-agreement coverage."><option value="">— choisir —</option><option>Peu de syndiqués, mais presque tous les salariés couverts par une convention</option><option>Beaucoup de syndiqués, mais aucune grève</option><option>Les syndicats sont interdits dans les petites entreprises</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span></section>
+<section id="c2">
+<h2>2. Les ordonnances Macron (2017)</h2>
+<p class="meta">Moving negotiation down to the company</p>
+<div class="txt"><p>En septembre 2017, le gouvernement d'Édouard Philippe a réformé le <span class="gl" title="labour code">Code du travail</span> par <span class="gl" title="decrees with the force of law">ordonnances</span>. Une idée centrale : faire descendre la négociation de la <span class="gl" title="industry sector">branche</span> vers l'entreprise. Le gouvernement partait d'un constat : seules 4 % des entreprises de 11 à 50 salariés ont un <span class="gl" title="union representative">délégué syndical</span>.</p><p>Depuis, dans les entreprises de moins de 50 salariés, l'employeur peut négocier un accord directement avec un <span class="gl" title="elected staff representative">élu du personnel</span>, sans syndicat. Dans les plus petites, sans aucun élu, il peut proposer un accord aux salariés, qui doit être approuvé par les deux tiers d'entre eux. Pour les syndicats, c'est un moyen de les <span class="gl" title="bypass">contourner</span>. Pour le gouvernement, c'était le seul moyen de donner une voix aux salariés des petites entreprises.</p></div>
+<p class="srcline">Sources : Légifrance, ordonnance n° 2017-1385 du 22 septembre 2017 et rapport au Président de la République ; Sénat, séance du 23 janvier 2018.</p>
+<ol class="q"><li>Complétez · <i>Fill the gaps</i><div class="bank"><b>Banque de mots :</b> entreprise · 4 % · élu · deux tiers · contourner</div><p class="txt">Les ordonnances font descendre la négociation vers l'<input class="g" data-answer="entreprise" data-why="From the branche to the company: decentralisation." aria-label="gap">. Seules <input class="g s" data-answer="4 %" data-why="Of companies with 11–50 employees." aria-label="gap"> des petites entreprises ont un délégué syndical. L'employeur peut négocier avec un <input class="g s" data-answer="élu" data-why="An elected staff representative, not a union." aria-label="gap"> du personnel. Sans élu, l'accord doit être approuvé par les <input class="g" data-answer="deux tiers" data-why="Two-thirds majority of employees." aria-label="gap"> des salariés. Pour les syndicats, la réforme veut les <input class="g" data-answer="contourner" data-why="To bypass them." aria-label="gap">.</p></li><li>Choisissez · <i>Choose</i><table class="qp"><tr><td>Que veut dire « décentraliser la négociation » ?<br><span class="en">What does “decentralising negotiation” mean?</span></td><td><select class="g" data-answer="Négocier dans chaque entreprise plutôt que pour toute la branche" data-why="Company agreements gain ground on sector agreements."><option value="">— choisir —</option><option>Négocier dans chaque entreprise plutôt que pour toute la branche</option><option>Négocier à Paris plutôt qu&#x27;en région</option><option>Supprimer les conventions collectives</option></select></td></tr><tr><td>Quel argument le gouvernement donnait-il ?<br><span class="en">What argument did the government give?</span></td><td><select class="g" data-answer="Les petites entreprises n&#x27;ont presque jamais de délégué syndical" data-why="Only 4% of firms with 11–50 staff have one."><option value="">— choisir —</option><option>Les petites entreprises n&#x27;ont presque jamais de délégué syndical</option><option>Les syndicats coûtent trop cher</option><option>Les salariés ne veulent plus d&#x27;accords</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span></section>
+<section id="c3">
+<h2>3. Les retraites : réforme, puis suspension</h2>
+<p class="meta">Pensions: an up-to-date example for the exam</p>
+<div class="txt"><p>La réforme des retraites de 2023 relève progressivement l'<span class="gl" title="legal retirement age">âge légal</span> de départ de 62 à 64 ans. Elle a provoqué des mois de grèves et de manifestations, avec tous les syndicats unis contre elle.</p><p>Mais l'histoire n'est pas finie. Pour éviter la <span class="gl" title="vote of no confidence">censure</span> de son gouvernement, Sébastien Lecornu a accepté de suspendre la réforme. La loi de financement de la Sécurité sociale pour 2026, <span class="gl" title="signed into law">promulguée</span> le 31 décembre 2025, gèle l'âge légal à 62 ans et 9 mois jusqu'en janvier 2028. La réforme n'est pas annulée : elle est mise en pause.</p></div>
+<p class="srcline">Sources : vie-publique.fr, LFSS 2026 ; OFCE, janvier 2026.</p>
+<ol class="q"><li>Complétez · <i>Fill the gaps</i><div class="bank"><b>Banque de mots :</b> 64 · suspendre · 9 mois · 2028 · annulée</div><p class="txt">La réforme de 2023 fait passer l'âge légal de 62 à <input class="g s" data-answer="64" data-why="Loi du 14 avril 2023." aria-label="gap"> ans. En 2025, le gouvernement a accepté de la <input class="g" data-answer="suspendre" data-why="To avoid being censured by the Assemblée." aria-label="gap">. L'âge légal est gelé à 62 ans et <input class="g s" data-answer="9 mois" data-why="62 years and 9 months." aria-label="gap"> jusqu'en <input class="g s" data-answer="2028" data-why="January 2028." aria-label="gap">. La réforme n'est pas <input class="g s" data-answer="annulée" data-why="Paused, not cancelled." aria-label="gap"> : elle est mise en pause.</p></li><li>Choisissez · <i>Choose</i><table class="qp"><tr><td>Pourquoi le gouvernement a-t-il suspendu la réforme ?<br><span class="en">Why did the government suspend the reform?</span></td><td><select class="g" data-answer="Pour éviter la censure à l&#x27;Assemblée" data-why="Without a majority, the government needed the Socialists not to vote the censure."><option value="">— choisir —</option><option>Pour éviter la censure à l&#x27;Assemblée</option><option>Parce que les retraites coûtaient moins cher</option><option>Parce que les syndicats l&#x27;avaient demandé par référendum</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span></section>
+<section id="c4">
+<h2>4. Sujet d'examen · Paper 3</h2>
+<p class="meta">Use cards 1–3 to answer the examiner</p>
+<p class="ctx"><b>Stimulus :</b> « Les réformes du Code du Travail visaient essentiellement le pouvoir des syndicats. »<br><b>Questions possibles :</b> Les syndicats avaient-ils raison de se sentir visés par ces réformes ? · Quelles sont les modifications imposées par le gouvernement français dans la réforme du Code du Travail ?</p>
+<ol class="q"><li>Choisissez · <i>Choose</i><table class="qp"><tr><td>Quel fait précis appuie l'idée que les syndicats étaient visés ?<br><span class="en">Which precise fact supports the statement?</span></td><td><select class="g" data-answer="Dans les entreprises de moins de 50 salariés, on peut signer un accord sans syndicat" data-why="That is a change in the Code du travail itself."><option value="">— choisir —</option><option>Dans les entreprises de moins de 50 salariés, on peut signer un accord sans syndicat</option><option>Le taux de syndicalisation au Royaume-Uni est de 22 %</option><option>L&#x27;âge légal est gelé jusqu&#x27;en 2028</option></select></td></tr><tr><td>Quel argument nuance l'affirmation ?<br><span class="en">Which argument qualifies the statement?</span></td><td><select class="g" data-answer="Seules 4 % des petites entreprises avaient un délégué syndical : sans réforme, pas de négociation du tout" data-why="The government&#x27;s own justification — your antithesis."><option value="">— choisir —</option><option>Seules 4 % des petites entreprises avaient un délégué syndical : sans réforme, pas de négociation du tout</option><option>Les syndicats n&#x27;organisent jamais de grèves</option><option>La réforme a augmenté le nombre de syndiqués</option></select></td></tr></table></li></ol>
+<div class="defi"><h2>Défi</h2><p>Préparez votre réponse orale à la première question (5–6 phrases) : reformulez, donnez deux arguments avec un fait précis, une antithèse et votre avis.</p><div class="starters"><b>Pour vous aider :</b> L'affirmation suggère que… · Premièrement, … · Par exemple, … · Cependant, … · Personnellement, je pense que…</div><textarea style="min-height:170px" data-model="L&#x27;affirmation suggère que les réformes du travail sous Macron ciblaient délibérément l&#x27;influence des syndicats. Premièrement, les ordonnances de 2017 ont fait descendre la négociation de la branche vers l&#x27;entreprise, là où les syndicats sont le plus faibles. Par exemple, dans les entreprises de moins de 50 salariés, un accord peut maintenant être conclu avec un élu du personnel, sans délégué syndical. Cependant, le gouvernement affirmait que seules 4 % de ces entreprises avaient un délégué syndical : sans la réforme, il n&#x27;y avait presque pas de négociation. Personnellement, je pense que les syndicats avaient raison de se sentir visés, mais qu&#x27;ils restent puissants, comme l&#x27;a montré la lutte contre la réforme des retraites, aujourd&#x27;hui suspendue." data-ideas="rephrase::suggère|affirmation|signifie;a precise fact::4 %|50 salariés|élu|2017|ordonnance;an antithesis::cependant|toutefois|néanmoins|en revanche;your opinion::je pense|à mon avis|selon moi|personnellement" placeholder="Votre réponse…"></textarea></div>
+<button class="chk" type="button">Vérifier · Check this card</button><span class="chkout"></span></section>
+  <details class="src" style="margin-top:18px"><summary>About the texts</summary><p>Texts written for this page. Figures: Dares (2019 membership rate); Insee; UK Department for Business and Trade (2025); Légifrance (ordonnance n° 2017-1385 and the report to the President); vie-publique.fr (LFSS 2026); OFCE. The stimulus and the two questions are those of the department's original page.</p></details>
+</div>
+<script>
+/* "Vérifier" on each card: every box, drop-down and Défi of that card, marked by the kit */
+(function(){
+  function run(sec, out){
+    if(!window.BBA || !BBA.checkField){ out.textContent = "One moment — the marking is still loading."; return; }
+    var ok = 0, todo = 0, blank = 0;
+    sec.querySelectorAll("input.g, select.g").forEach(function(el){
+      var want = el.getAttribute("data-answer"); if(want == null) return;
+      var empty = el.tagName === "SELECT" ? el.selectedIndex <= 0 : !String(el.value || "").trim();
+      if(empty){ blank++; return; }
+      BBA.checkField(el, want);
+      if(el.classList.contains("bba-ok")) ok++; else todo++;
+    });
+    sec.querySelectorAll("textarea[data-model]").forEach(function(t){
+      if(String(t.value || "").trim()) t.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter", ctrlKey:true, bubbles:true, cancelable:true}));
+    });
+    var parts = [];
+    if(ok) parts.push("✓ " + ok + " correct");
+    if(todo) parts.push(todo + " to look at again");
+    if(blank) parts.push(blank + " still to do");
+    out.textContent = parts.length ? parts.join(" · ") : "Fill in a box, then check.";
+  }
+  document.querySelectorAll("section").forEach(function(sec){
+    var b = sec.querySelector("button.chk"), out = sec.querySelector(".chkout");
+    if(b) b.addEventListener("click", function(){ run(sec, out); });
+  });
+})();
+</script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {lenient:true});</script>
+<script src="bba-kit-fr.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
 </body>
 </html>
