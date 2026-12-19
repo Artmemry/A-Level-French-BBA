@@ -1,5 +1,5 @@
 Interactive intial study and revision activities for Edexcel A-Level French (9FR0), built as self-contained web pages.
-Built for Bolingbroke Academy Sixth Form, French and Spanish. Set works: La Haine (Kassovitz) and L’Étranger (Camus), Edexcel 9FR0.
+Built by artmemry for the curriculum of Bolingbroke Academy Sixth Form, French and Spanish. Set works: La Haine (Kassovitz) and L’Étranger (Camus), Edexcel 9FR0.
 
 Live site → https://artmemry.github.io/A-Level-French-BBA/
 
