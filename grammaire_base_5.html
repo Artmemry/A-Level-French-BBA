@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammaire de base 5 · Écrire juste, le subjonctif</title>
+<style>
+:root{
+  --tinta:#16242F;--tinta-70:rgba(22,36,47,.70);--tinta-45:rgba(22,36,47,.45);
+  --plano:#E7EBED;--plano-alto:#F5F7F8;
+  --verde:#2F5D50;--verde-claro:#DCE8E2;
+  --azulejo:#3D6E8C;--azulejo-claro:#E3ECF2;
+  --ambar:#B8862F;--ambar-claro:#FAF1DE;
+  --rojo:#A4382C;
+  --linea:rgba(22,36,47,.16);
+  --display:'Archivo Narrow', Calibri,system-ui,sans-serif;
+  --cuerpo:'Source Serif 4', Cambria,Georgia,serif;
+  --dato:ui-monospace, 'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--plano);
+  background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:var(--tinta);font-family:var(--cuerpo);font-size:18px;line-height:1.62;padding-bottom:7rem;
+}
+.envoltorio{max-width:900px;margin:0 auto;padding:0 1.1rem}
+
+header.cabecera{background:var(--tinta);color:var(--plano-alto);border-bottom:5px solid var(--verde)}
+.cabecera .envoltorio{padding-top:2.2rem;padding-bottom:1.5rem}
+.eyebrow{font-family:var(--dato);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#9FB4A9;margin:0 0 .8rem}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6.2vw,3.2rem);line-height:1.02;margin:0 0 .7rem;text-transform:uppercase}
+h1 em{font-style:normal;color:#8FBFAE}
+.sumario{margin:0;max-width:56ch;color:#CBD6DA;font-size:1rem}
+
+/* barra de bloques */
+.mapa{margin-top:1.6rem;border-top:1px solid rgba(255,255,255,.18);padding-top:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips a{
+  font-family:var(--dato);font-size:.72rem;text-decoration:none;color:#CBD6DA;
+  border:1px solid rgba(255,255,255,.25);border-radius:2px;padding:.25rem .55rem;min-width:2.1rem;text-align:center
+}
+.chips a:hover{border-color:#8FBFAE;color:#fff}
+.chips a.parcial{background:var(--ambar);border-color:var(--ambar);color:#1a1204}
+.chips a.completa{background:#8FBFAE;border-color:#8FBFAE;color:#12241d;font-weight:600}
+.leyenda{font-family:var(--dato);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#9FB4A9;margin:.75rem 0 0}
+
+/* identidad */
+.identidad{background:var(--tinta);border-bottom:1px solid rgba(255,255,255,.15)}
+.identidad .envoltorio{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
+.identidad label{font-family:var(--dato);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#9FB4A9}
+.identidad input{
+  font-family:var(--cuerpo);font-size:.95rem;background:rgba(255,255,255,.09);color:#fff;
+  border:1px solid rgba(255,255,255,.3);border-radius:2px;padding:.35rem .6rem;width:min(100%,17rem)
+}
+.identidad input::placeholder{color:rgba(255,255,255,.42)}
+.identidad .aviso{font-family:var(--dato);font-size:.68rem;color:#9FB4A9;margin-left:auto}
+
+/* secciones */
+section{margin-top:2.8rem;scroll-margin-top:.8rem}
+.rotulo{display:flex;align-items:baseline;gap:.7rem;border-bottom:2px solid var(--tinta);padding-bottom:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.rotulo .clave{font-family:var(--dato);font-size:.74rem;letter-spacing:.12em;color:var(--verde);text-transform:uppercase;white-space:nowrap}
+.rotulo .marcador{margin-left:auto;font-family:var(--dato);font-size:.8rem;color:var(--verde);font-weight:500}
+h2{font-family:var(--display);font-weight:600;font-size:1.45rem;text-transform:uppercase;margin:0;line-height:1.1}
+.consigna{font-size:.95rem;color:var(--tinta-70);margin:0 0 1.1rem;font-style:italic}
+
+/* regla */
+.regla{background:var(--azulejo-claro);border:1px solid var(--linea);border-left:4px solid var(--azulejo);border-radius:3px;padding:1rem 1.1rem;margin:0 0 1.2rem}
+.regla h3{font-family:var(--dato);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--azulejo);margin:0 0 .5rem;font-weight:500}
+.regla p{margin:0 0 .6rem;font-size:.98rem}
+.regla p:last-child{margin-bottom:0}
+.regla b{font-weight:600}
+.regla code{font-family:var(--dato);font-size:.88rem;background:#fff;padding:.05rem .3rem;border-radius:2px}
+table.conj{border-collapse:collapse;font-family:var(--dato);font-size:.82rem;margin:.2rem 0 .7rem;background:#fff;width:100%}
+table.conj th,table.conj td{border:1px solid var(--linea);padding:.28rem .5rem;text-align:left}
+table.conj th{background:var(--plano);font-weight:500;color:var(--tinta-70)}
+table.conj td:first-child{color:var(--tinta-45)}
+.truco{font-family:var(--dato);font-size:.8rem;background:var(--ambar-claro);border-left:3px solid var(--ambar);padding:.5rem .65rem;border-radius:2px;margin:.6rem 0 0}
+
+.tarjeta{background:var(--plano-alto);border:1px solid var(--linea);border-radius:3px;padding:1.2rem 1.15rem}
+.tarjeta.excepciones{border-left:4px solid var(--ambar)}
+.tarjeta.ampliacion{border-left:4px solid var(--verde)}
+
+ol.items{list-style:none;counter-reset:it;margin:0;padding:0}
+ol.items>li{
+  counter-increment:it;display:grid;grid-template-columns:1.9rem 1fr;gap:.2rem .6rem;
+  padding:.75rem 0;border-top:1px solid var(--linea);align-items:start
+}
+ol.items>li:first-child{border-top:0;padding-top:0}
+ol.items>li::before{content:counter(it) ".";font-family:var(--dato);font-size:.85rem;color:var(--tinta-45);padding-top:.2rem}
+.enunciado{margin:0}
+.etiqueta{font-family:var(--dato);font-size:.72rem;color:var(--azulejo);margin-left:.35rem}
+.respuesta{grid-column:2;margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.pista{grid-column:2;font-family:var(--dato);font-size:.78rem;margin:.4rem 0 0;line-height:1.55}
+.pista.mal{color:var(--rojo)}
+.pista.bien{color:var(--verde)}
+.pista.tilde{color:var(--ambar)}
+.modelo{grid-column:2;margin:.5rem 0 0;font-size:.95rem;background:var(--verde-claro);border-left:3px solid var(--verde);padding:.55rem .7rem;border-radius:2px}
+.modelo strong{font-family:var(--dato);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;display:block;color:var(--verde);margin-bottom:.2rem}
+
+input[type=text],textarea,select{
+  font-family:var(--cuerpo);font-size:1rem;color:var(--tinta);background:#fff;
+  border:1px solid var(--tinta-45);border-radius:2px;padding:.4rem .55rem
+}
+input.corto{width:9rem;text-align:center;font-family:var(--dato);font-size:.95rem}
+input.largo{width:min(100%,26rem)}
+textarea{width:100%;min-height:4.2rem;line-height:1.55;resize:vertical}
+select{width:min(100%,20rem);cursor:pointer}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--azulejo);outline-offset:1px}
+li.acierto input,li.acierto select,li.acierto textarea{border-color:var(--verde);background:#F1F7F4}
+li.fallo input,li.fallo select,li.fallo textarea{border-color:var(--rojo);background:#FCF3F2}
+
+.opciones{display:flex;flex-wrap:wrap;gap:.4rem}
+.opcion{position:relative}
+.opcion input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.opcion span{
+  display:block;font-family:var(--dato);font-size:.8rem;padding:.32rem .7rem;
+  border:1px solid var(--tinta-45);border-radius:2px;background:#fff
+}
+.opcion input:checked+span{background:var(--tinta);color:var(--plano-alto);border-color:var(--tinta)}
+.opcion input:focus-visible+span{outline:3px solid var(--azulejo);outline-offset:1px}
+
+.banco{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.1rem;padding:.75rem .8rem;background:#fff;border:1px dashed var(--tinta-45);border-radius:3px}
+.banco b{font-family:var(--dato);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-45);width:100%;font-weight:500}
+.banco span{font-family:var(--dato);font-size:.85rem;background:var(--plano);padding:.15rem .5rem;border-radius:2px}
+
+.barra{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.2rem}
+button{
+  font-family:var(--dato);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.55rem .95rem;border-radius:2px;cursor:pointer;border:1px solid var(--tinta);
+  background:var(--tinta);color:var(--plano-alto);transition:transform .12s ease
+}
+button:hover{transform:translateY(-1px)}
+button.secundario{background:transparent;color:var(--tinta)}
+button.peligro{background:transparent;color:var(--rojo);border-color:var(--rojo)}
+button[hidden]{display:none}
+
+/* informe */
+.resumen{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin:0 0 1.2rem}
+.cifra{background:#fff;border:1px solid var(--linea);border-radius:3px;padding:.7rem .5rem;text-align:center}
+.cifra b{display:block;font-family:var(--display);font-size:1.75rem;line-height:1;font-weight:700}
+.cifra span{font-family:var(--dato);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta-45)}
+table.desglose{width:100%;border-collapse:collapse;font-size:.9rem}
+table.desglose th{text-align:left;font-family:var(--dato);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-45);border-bottom:2px solid var(--tinta);padding:.4rem .5rem;font-weight:500}
+table.desglose td{border-bottom:1px solid var(--linea);padding:.4rem .5rem}
+table.desglose td.n{font-family:var(--dato);text-align:right;white-space:nowrap}
+table.desglose tr.pendiente td{color:var(--tinta-45)}
+table.desglose td .mini{display:inline-block;height:6px;width:64px;background:var(--linea);border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:.4rem}
+table.desglose td .mini i{display:block;height:100%;background:var(--verde)}
+.nota-guardado{font-family:var(--dato);font-size:.72rem;color:var(--tinta-45);margin:.8rem 0 0}
+
+.teclado{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--tinta);
+  border-top:1px solid rgba(255,255,255,.2);padding:.5rem .6rem;
+  display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;
+  transform:translateY(120%);transition:transform .25s ease
+}
+.teclado.visible{transform:translateY(0)}
+.teclado button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff;font-size:1rem;padding:.4rem .75rem;text-transform:none;letter-spacing:0}
+
+footer{margin-top:3.2rem;border-top:1px solid var(--linea);padding-top:1.1rem;font-family:var(--dato);font-size:.72rem;color:var(--tinta-45);line-height:1.6}
+
+@media (max-width:560px){
+  body{font-size:17px}
+  ol.items>li{grid-template-columns:1.5rem 1fr}
+  .identidad .aviso{margin-left:0;width:100%}
+  input.corto{width:7.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media print{body{background:#fff;padding:0}.teclado,.barra,.mapa,.identidad,.chips{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltorio">
+    <p class="eyebrow">A-Level French · Edexcel 9FR0 · Core grammar</p>
+    <h1>Grammaire de base 5<br><em>Écrire juste, le subjonctif</em></h1>
+    <p class="sumario">Writing sentences out accurately in full, then the present subjunctive. The rule first, then you practise. It marks itself.</p>
+    <div class="mapa">
+      <div class="chips" id="chips"></div>
+      <p class="leyenda" id="leyenda">2 blocks · nothing marked yet</p>
+    </div>
+  </div>
+</header>
+
+<div class="identidad">
+  <div class="envoltorio">
+    <label for="nombre">Your name</label>
+    <input id="nombre" type="text" placeholder="First name Surname" required autocomplete="off" spellcheck="false">
+    <span class="aviso" id="avisoGuardado">your answers are saved on this device</span>
+  </div>
+</div>
+
+<main class="envoltorio">
+  <div id="bloques"></div>
+
+  <section id="MIX">
+    <div class="rotulo"><span class="clave">Mixed review</span><h2>Everything mixed up</h2>
+      <span class="marcador" id="marcMix" aria-live="polite"></span></div>
+    <div class="regla">
+      <h3>Why mix them up</h3>
+      <p>Working through one block at a time feels good and tells you very little: you get them right because you already know which rule is coming. Once the questions are shuffled you have to <b>decide which rule applies</b> before you can answer — and that decision is the thing the exam actually tests.</p>
+      <p class="truco">↳ Do the blocks once, then work only from here. Generate a fresh set every time.</p>
+    </div>
+    <p class="consigna">Fifteen questions at random from every block. These are not recorded — this is practice, not a test.</p>
+    <div class="tarjeta">
+      <div id="zonaMix"></div>
+      <div class="barra">
+        <button id="btnGenerar">Give me 15 questions</button>
+        <button class="secundario" id="btnCompMix" hidden>Check my answers</button>
+        <button class="secundario" id="btnVerMix" hidden>Show the answers</button>
+      </div>
+      <p class="nota-guardado" id="notaMix"></p>
+    </div>
+  </section>
+
+  <section id="informe">
+    <div class="rotulo"><span class="clave">Your report</span><h2>How you did</h2></div>
+    <p class="consigna">Download your report and send it to your teacher. It carries your name, your score for each block and everything you typed.</p>
+    <div class="tarjeta">
+      <div class="resumen">
+        <div class="cifra"><b id="cBloques">0</b><span>blocks marked</span></div>
+        <div class="cifra"><b id="cPunt">—</b><span>marks</span></div>
+        <div class="cifra"><b id="cPct">0 %</b><span>correct</span></div>
+        <div class="cifra"><b id="cFlojo">—</b><span>weakest block</span></div>
+      </div>
+      <table class="desglose">
+        <thead><tr><th>Block</th><th style="text-align:right">Score</th></tr></thead>
+        <tbody id="tbDesglose"></tbody>
+      </table>
+      <div class="barra">
+        <button id="btnInforme">Download my report</button>
+        <button class="secundario" onclick="window.print()">Print / PDF</button>
+        <button class="peligro" id="btnBorrar">Erase my answers</button>
+      </div>
+      <p class="nota-guardado" id="notaGuardado"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Grammar trainer · Edexcel A-Level French (9FR0) · BBA Sixth Form. Blocks A to J are rule-based grammar: everything in them can be worked out. Block K gathers the exceptions and says so. Block L goes beyond what is expected on entry. Your answers stay in this browser and are not sent anywhere.</p>
+</footer>
+
+
+<script>
+/* ============================================================
+   CONTENIDO
+   Bloques A–J: solo gramática con regla. Ningún verbo irregular
+   ni género irregular aparece como respuesta antes del bloque K.
+   ============================================================ */
+const BLOQUES = [
+{
+ id:"A", clave:"Block A", titulo:"The present tense: regular verbs",
+ regla:{
+   texto:"<p>Take the ending off the infinitive (<code>-er</code>, <code>-ir</code>, <code>-re</code>) and add the one that belongs to the person. Verbs in <code>-ir</code> slot <code>-iss-</code> in before the ending in the plural.</p>",
+   tabla:[["", "parler (-er)", "finir (-ir)", "attendre (-re)"],
+          ["je", "parl<b>e</b>", "fin<b>is</b>", "attend<b>s</b>"],
+          ["tu", "parl<b>es</b>", "fin<b>is</b>", "attend<b>s</b>"],
+          ["il / elle", "parl<b>e</b>", "fin<b>it</b>", "attend <i>(nothing)</i>"],
+          ["nous", "parl<b>ons</b>", "fin<b>issons</b>", "attend<b>ons</b>"],
+          ["vous", "parl<b>ez</b>", "fin<b>issez</b>", "attend<b>ez</b>"],
+          ["ils / elles", "parl<b>ent</b>", "fin<b>issent</b>", "attend<b>ent</b>"]],
+   truco:"Your ear will not help you here. <i>-e</i>, <i>-es</i> and <i>-ent</i> are all silent, so \u00ab je parle \u00bb, \u00ab tu parles \u00bb and \u00ab ils parlent \u00bb sound identical \u2014 only the spelling separates them. Listen to the person, not the verb."
+ },
+ consigna:"Write the verb for the person given. Spelling counts.",
+ tipo:"hueco",
+ items:[
+  {texto:"Je ________ fran\u00e7ais tous les jours.", inf:"parler, je", ok:["parle"], nota:"-er, first person: parl + e."},
+  {texto:"Ils ________ beaucoup de fruits.", inf:"manger, ils", ok:["mangent"], nota:"-er, third person plural: -ent, and you do not hear it."},
+  {texto:"Nous ________ \u00e0 Manchester.", inf:"habiter, nous", ok:["habitons"], nota:"-er, first person plural: -ons."},
+  {texto:"Tu ________ le week-end ?", inf:"travailler, tu", ok:["travailles"], nota:"-er, second person: -es, silent as well."},
+  {texto:"Nous ________ toujours avant midi.", inf:"finir, nous", ok:["finissons"], nota:"-ir verbs take -iss- in the plural: finissons."},
+  {texto:"Elle ________ \u00e0 la question.", inf:"r\u00e9pondre, elle", ok:["répond"], nota:"-re, third person singular: no ending at all, just the stem."},
+  {texto:"Les \u00e9l\u00e8ves ________ leur option.", inf:"choisir, ils", ok:["choisissent"], nota:"-ir in the plural: chois + issent."},
+  {texto:"Nous ________ le bus depuis dix minutes.", inf:"attendre, nous", ok:["attendons"], nota:"-re, first person plural: -ons."}
+ ]
+},
+{
+ id:"B", clave:"Block B", titulo:"Nouns and adjectives: making them agree",
+ regla:{
+   texto:"<p>The adjective copies the <b>gender</b> and the <b>number</b> of its noun: add <code>-e</code> for feminine, <code>-s</code> for plural. Some endings have their own pattern, but it is still a pattern \u2014 nothing here has to be memorised one word at a time.</p>",
+   tabla:[["ending", "masculine", "feminine"],
+          ["ordinary", "grand", "grand<b>e</b>"],
+          ["already ends in -e", "difficile", "difficile <i>(no change)</i>"],
+          ["-f", "sporti<b>f</b>", "sporti<b>ve</b>"],
+          ["-eux", "heur<b>eux</b>", "heur<b>euse</b>"],
+          ["-er", "premi<b>er</b>", "premi<b>\u00e8re</b>"]],
+   truco:"An adjective that already ends in -e does not move in the feminine: \u00ab un exercice difficile \u00bb, \u00ab une question difficile \u00bb. It still takes the -s in the plural."
+ },
+ consigna:"Write the adjective in the form the noun asks for.",
+ tipo:"hueco",
+ items:[
+  {texto:"J'ai deux fr\u00e8res ________.", inf:"grand", ok:["grands"], nota:"Masculine plural: add s."},
+  {texto:"Les maisons du village sont ________.", inf:"petit", ok:["petites"], nota:"Feminine plural: add e, then add s."},
+  {texto:"C'est une histoire tr\u00e8s ________.", inf:"int\u00e9ressant", ok:["intéressante"], nota:"Feminine singular: add e."},
+  {texto:"Ma s\u0153ur est tr\u00e8s ________.", inf:"sportif", ok:["sportive"], nota:"Adjectives in -f become -ve in the feminine."},
+  {texto:"Ce sont des filles ________.", inf:"heureux", ok:["heureuses"], nota:"Adjectives in -eux become -euse, then -euses in the plural."},
+  {texto:"C'est la ________ fois que je viens.", inf:"premier", ok:["première"], nota:"Adjectives in -er become -\u00e8re in the feminine."},
+  {texto:"Ce sont des exercices ________.", inf:"difficile", ok:["difficiles"], nota:"Already ends in -e, so only the plural changes."},
+  {texto:"Nous avons pris une d\u00e9cision ________.", inf:"important", ok:["importante"], nota:"Feminine singular: add e."}
+ ]
+},
+{
+ id:"C", clave:"Block C", titulo:"Negatives, questions and word order",
+ regla:{
+   texto:"<p><b>A negative wraps around the conjugated verb:</b> <code>ne</code> in front, <code>pas</code> behind. In the perfect tense it wraps around the <b>auxiliary</b>, not the participle: <i>je <b>n'</b>ai <b>pas</b> mang\u00e9</i>.</p><p><b>Questions:</b> when you invert, a <code>-t-</code> is slipped in wherever two vowels would collide \u2014 <i>habite-<b>t</b>-elle</i>.</p>",
+   tabla:[["meaning", "form"],
+          ["not at all", "ne \u2026 pas"],
+          ["nothing", "ne \u2026 rien"],
+          ["nobody", "ne \u2026 personne"],
+          ["never", "ne \u2026 jamais"],
+          ["not any more", "ne \u2026 plus"]],
+   truco:"When the negative word is the subject it moves to the front and the \u00ab ne \u00bb stays behind: \u00ab Personne n'est venu \u00bb, \u00ab Rien ne marche \u00bb."
+ },
+ consigna:"Choose the correct form.",
+ tipo:"opcion",
+ items:[
+  {texto:"\u00ab I don't speak Italian. \u00bb", opciones:["Je ne parle pas italien.", "Je parle ne pas italien.", "Je ne pas parle italien."], ok:"Je ne parle pas italien.", nota:"\u00ab ne \u00bb in front of the conjugated verb, \u00ab pas \u00bb behind it."},
+  {texto:"Elle n'a ________ compris. (nothing)", opciones:["rien", "personne", "aucun"], ok:"rien", nota:"In the perfect tense, \u00ab rien \u00bb sits between the auxiliary and the participle."},
+  {texto:"________ n'est venu \u00e0 la r\u00e9union.", opciones:["Personne", "Rien", "Jamais"], ok:"Personne", nota:"Negative subject: it goes first and \u00ab ne \u00bb stays with the verb."},
+  {texto:"Quelle question est correctement construite ?", opciones:["Où habite-t-elle ?", "Où habite-elle ?", "Où habite elle ?"], ok:"Où habite-t-elle ?", nota:"Two vowels would collide, so a -t- is slipped in to separate them."},
+  {texto:"Je ne vois ________. (nobody)", opciones:["personne", "rien", "plus"], ok:"personne", nota:"\u00ab personne \u00bb is for people, \u00ab rien \u00bb is for things."},
+  {texto:"Laquelle est correcte au pass\u00e9 compos\u00e9 ?", opciones:["Je n'ai pas mangé.", "Je n'ai mangé pas.", "Je ne mangé pas ai."], ok:"Je n'ai pas mangé.", nota:"The negative wraps around the auxiliary, never around the participle."},
+  {texto:"________ penses-tu de ce film ?", opciones:["Que", "Quoi", "Qui"], ok:"Que", nota:"\u00ab Que penses-tu de\u2026 ? \u00bb \u2014 \u00ab quoi \u00bb is not used in front of the verb."},
+  {texto:"Il ne fume ________. (no longer)", opciones:["plus", "pas", "jamais"], ok:"plus", nota:"\u00ab ne \u2026 plus \u00bb is the one that means something has stopped."}
+ ]
+},
+{
+ id:"D", clave:"Block D", titulo:"The perfect tense: the regular pattern",
+ regla:{
+   texto:"<p>Two pieces: the auxiliary <code>avoir</code> in the present, then the <b>past participle</b>. The regular participle can be worked out from the infinitive every time.</p>",
+   tabla:[["infinitive", "participle", "example"],
+          ["-er \u2192 -<b>\u00e9</b>", "parl\u00e9", "j'ai parl\u00e9"],
+          ["-ir \u2192 -<b>i</b>", "fini", "j'ai fini"],
+          ["-re \u2192 -<b>u</b>", "attendu", "j'ai attendu"]],
+   truco:"Write both words. The commonest mistake by far is conjugating the verb and dropping the auxiliary: \u00ab j'ai parl\u00e9 \u00bb, never \u00ab je parl\u00e9 \u00bb. One honest warning \u2014 \u00ab avoir \u00bb is itself irregular, and it is the only irregular thing in this block, because you cannot build a perfect tense without it. If its forms are not automatic yet, go and look at block K."
+ },
+ consigna:"Write the whole perfect tense, auxiliary included.",
+ tipo:"hueco",
+ largo:true,
+ items:[
+  {texto:"Hier, j'________ avec mes amis.", inf:"parler, je", ok:["ai parlé"], nota:"avoir + a participle in -\u00e9."},
+  {texto:"Nous ________ le mus\u00e9e du Louvre.", inf:"visiter, nous", ok:["avons visité"], nota:"nous avons + visit\u00e9."},
+  {texto:"Ils ________ leurs devoirs \u00e0 dix heures.", inf:"finir, ils", ok:["ont fini"], nota:"An -ir verb, so the participle ends in -i."},
+  {texto:"Tu ________ le travail hier soir ?", inf:"terminer, tu", ok:["as terminé"], nota:"tu as + termin\u00e9."},
+  {texto:"Elle ________ sa voiture le mois dernier.", inf:"vendre, elle", ok:["a vendu"], nota:"An -re verb, so the participle ends in -u."},
+  {texto:"Vous ________ la question ?", inf:"entendre, vous", ok:["avez entendu"], nota:"vous avez + entendu."},
+  {texto:"J'________ ce livre \u00e0 la biblioth\u00e8que.", inf:"choisir, je", ok:["ai choisi"], nota:"An -ir verb: participle in -i."},
+  {texto:"Nous ________ longtemps devant le cin\u00e9ma.", inf:"attendre, nous", ok:["avons attendu"], nota:"nous avons + attendu."}
+ ]
+},
+{
+ id:"E", clave:"Block E", titulo:"Perfect or imperfect?",
+ regla:{
+   texto:"<p>Both of them talk about the past, but they are not doing the same job.</p><p><b>Perfect</b> \u2014 a finished event you could count: <i>hier</i> (yesterday), <i>soudain</i> (suddenly), <i>l'\u00e9t\u00e9 dernier</i> (last summer).</p><p><b>Imperfect</b> \u2014 a habit, a description, or the background against which something else happens: <i>tous les jours</i> (every day), <i>pendant que</i> (while), <i>quand j'\u00e9tais petit</i> (when I was little).</p>",
+   tabla:[["", "imperfect"],
+          ["je / tu", "parl<b>ais</b>"],
+          ["il / elle", "parl<b>ait</b>"],
+          ["nous", "parl<b>ions</b>"],
+          ["vous", "parl<b>iez</b>"],
+          ["ils / elles", "parl<b>aient</b>"]],
+   truco:"The imperfect is built on the \u00ab nous \u00bb form of the present: nous parl<b>ons</b> \u2192 je parl<b>ais</b>. That works for almost every verb, irregular ones included."
+ },
+ consigna:"Choose the tense the sentence is asking for. The French time expression is the clue \u2014 read it first.",
+ tipo:"opcion",
+ items:[
+  {texto:"Hier soir, j'________ avec mes amis.", opciones:["ai dîné", "dînais"], ok:"ai dîné", nota:"\u00ab Hier soir \u00bb (last night) marks one finished event."},
+  {texto:"Quand j'\u00e9tais petit, je ________ souvent au parc.", opciones:["jouais", "ai joué"], ok:"jouais", nota:"A habit repeated in the past: imperfect."},
+  {texto:"Tous les \u00e9t\u00e9s, nous ________ en Espagne.", opciones:["voyagions", "avons voyagé"], ok:"voyagions", nota:"\u00ab Tous les \u00e9t\u00e9s \u00bb (every summer) signals the habit."},
+  {texto:"Elle ________ la t\u00e9l\u00e9vision quand le t\u00e9l\u00e9phone a sonn\u00e9.", opciones:["regardait", "a regardé"], ok:"regardait", nota:"This is the background, interrupted by something else: imperfect."},
+  {texto:"Soudain, il ________ \u00e0 pleuvoir.", opciones:["a commencé", "commençait"], ok:"a commencé", nota:"\u00ab Soudain \u00bb (suddenly) marks the break: perfect."},
+  {texto:"Pendant que je ________, ma s\u0153ur a pr\u00e9par\u00e9 le d\u00eener.", opciones:["travaillais", "ai travaillé"], ok:"travaillais", nota:"\u00ab Pendant que \u00bb (while) introduces the background."},
+  {texto:"L'\u00e9t\u00e9 dernier, j'________ trois romans.", opciones:["ai terminé", "terminais"], ok:"ai terminé", nota:"\u00ab L'\u00e9t\u00e9 dernier \u00bb (last summer) plus a exact number: a finished event."},
+  {texto:"Le samedi, elle ________ toujours tard.", opciones:["travaillait", "a travaillé"], ok:"travaillait", nota:"\u00ab Le samedi \u00bb here means every Saturday: a habit."}
+ ]
+},
+{
+ id:"F", clave:"Block F", titulo:"Articles and partitives",
+ regla:{
+   texto:"<p>For an amount that is not specified, French puts in a <b>partitive</b>: <code>du</code>, <code>de la</code>, <code>de l'</code>, <code>des</code>. English usually puts in nothing at all \u2014 which is exactly why it gets left out.</p><p>Three situations knock it back to a plain <code>de</code>:</p>",
+   tabla:[["when", "example"],
+          ["after a negative", "je n'ai pas <b>de</b> fr\u00e8res"],
+          ["after a quantity word", "beaucoup <b>d'</b>\u00e9tudiants"],
+          ["plural adjective in front of the noun", "<b>de</b> bons amis"]],
+   truco:"In front of a vowel, \u00ab de la \u00bb and \u00ab du \u00bb become \u00ab de l' \u00bb: de l'eau, de l'argent. And to talk about something in general you use the definite article: \u00ab j'aime le caf\u00e9 \u00bb (coffee in general) against \u00ab je bois du caf\u00e9 \u00bb (a certain amount of it)."
+ },
+ consigna:"Choose the correct article.",
+ tipo:"opcion",
+ items:[
+  {texto:"Je bois ________ eau min\u00e9rale.", opciones:["de l'", "de la", "du"], ok:"de l'", nota:"\u00ab eau \u00bb starts with a vowel, so: de l'."},
+  {texto:"Elle mange ________ viande.", opciones:["de la", "du", "des"], ok:"de la", nota:"Feminine singular noun: de la."},
+  {texto:"Je n'ai pas ________ fr\u00e8res.", opciones:["de", "des", "les"], ok:"de", nota:"After a negative, the partitive becomes plain \u00ab de \u00bb."},
+  {texto:"Il y a beaucoup ________ \u00e9tudiants ici.", opciones:["d'", "des", "de les"], ok:"d'", nota:"After a quantity word: \u00ab de \u00bb, shortened before the vowel."},
+  {texto:"Je voudrais ________ pain, s'il vous pla\u00eet.", opciones:["du", "de la", "des"], ok:"du", nota:"Masculine singular noun: du."},
+  {texto:"Les jeunes s'int\u00e9ressent \u00e0 ________ politique.", opciones:["la", "de la", "une"], ok:"la", nota:"A general statement, so the definite article, not a partitive."},
+  {texto:"Il n'y a plus ________ lait.", opciones:["de", "du", "le"], ok:"de", nota:"\u00ab ne \u2026 plus \u00bb is a negative, so: de."},
+  {texto:"J'ai ________ bons amis \u00e0 Paris.", opciones:["de", "des", "du"], ok:"de", nota:"Plural adjective in front of the noun: \u00ab des \u00bb becomes \u00ab de \u00bb."}
+ ]
+},
+{
+ id:"G", clave:"Block G", titulo:"The pronoun system",
+ regla:{
+   texto:"<p>A pronoun replaces something you have already named, and it goes <b>in front of the conjugated verb</b> \u2014 not after it, as in English.</p>",
+   tabla:[["", "direct object (no preposition)", "indirect object (\u00e0 someone)"],
+          ["me / te", "me, te", "me, te"],
+          ["il / elle", "le, la", "lui"],
+          ["nous / vous", "nous, vous", "nous, vous"],
+          ["ils / elles", "les", "leur"],
+          ["things", "y <i>(= \u00e0 \u2026)</i>", "en <i>(= de \u2026)</i>"]],
+   truco:"The test: if the verb is built with \u00ab \u00e0 \u00bb it is indirect (lui, leur, y). With \u00ab de \u00bb, it is en. With no preposition at all, it is direct (le, la, les)."
+ },
+ consigna:"Choose the correct pronoun.",
+ tipo:"opcion",
+ items:[
+  {texto:"Tu as vu Marie ? \u2014 Oui, je ________ ai vue.", opciones:["l'", "lui", "y"], ok:"l'", nota:"\u00ab voir quelqu'un \u00bb takes no preposition, so it is a direct object, shortened before the vowel."},
+  {texto:"J'\u00e9cris \u00e0 mes parents. \u2192 Je ________ \u00e9cris.", opciones:["leur", "les", "y"], ok:"leur", nota:"\u00ab \u00e9crire \u00e0 \u00bb takes an indirect object, plural: leur."},
+  {texto:"Il pense \u00e0 son avenir. \u2192 Il ________ pense.", opciones:["y", "le", "lui"], ok:"y", nota:"\u00ab \u00e0 \u00bb plus a thing: y."},
+  {texto:"Elle a besoin d'argent. \u2192 Elle ________ a besoin.", opciones:["en", "y", "le"], ok:"en", nota:"\u00ab de \u00bb plus a thing: en."},
+  {texto:"Le livre ________ je t'ai parl\u00e9 est excellent.", opciones:["dont", "que", "qui"], ok:"dont", nota:"\u00ab parler de \u00bb, so the relative pronoun is \u00ab dont \u00bb."},
+  {texto:"La ville ________ j'habite est petite.", opciones:["où", "que", "dont"], ok:"où", nota:"A place: \u00ab o\u00f9 \u00bb."},
+  {texto:"Comment dit-on \u00ab Give it to me! \u00bb ?", opciones:["Donne-le-moi !", "Donne-moi-le !", "Donne-me-le !"], ok:"Donne-le-moi !", nota:"In a positive command: direct object first, then indirect, using \u00ab moi \u00bb."},
+  {texto:"________ que je pr\u00e9f\u00e8re, c'est la musique.", opciones:["Ce", "Ça", "Cela"], ok:"Ce", nota:"\u00ab ce que \u00bb introduces the thing you are about to specify."}
+ ]
+},
+{
+ id:"H", clave:"Block H", titulo:"The future and the conditional",
+ regla:{
+   texto:"<p>The most regular tenses in French: the ending is added to the <b>whole infinitive</b>. For verbs in <code>-re</code>, drop the final <code>-e</code> first.</p>",
+   tabla:[["", "future", "conditional"],
+          ["je", "parler<b>ai</b>", "parler<b>ais</b>"],
+          ["tu", "parler<b>as</b>", "parler<b>ais</b>"],
+          ["il / elle", "parler<b>a</b>", "parler<b>ait</b>"],
+          ["nous", "parler<b>ons</b>", "parler<b>ions</b>"],
+          ["vous", "parler<b>ez</b>", "parler<b>iez</b>"],
+          ["ils / elles", "parler<b>ont</b>", "parler<b>aient</b>"]],
+   truco:"With \u00ab si \u00bb: si + present calls for the future (si tu viens, nous d\u00eenerons). si + imperfect calls for the conditional (si j'avais le temps, je travaillerais). Never a future straight after \u00ab si \u00bb."
+ },
+ consigna:"Write the verb in the tense named.",
+ tipo:"hueco",
+ items:[
+  {texto:"Demain, je ________ avec ma professeure.", inf:"parler, futur", ok:["parlerai"], nota:"The whole infinitive + ai."},
+  {texto:"L'ann\u00e9e prochaine, nous ________ \u00e0 Paris.", inf:"habiter, futur", ok:["habiterons"], nota:"habiter + ons."},
+  {texto:"Si j'avais le temps, je ________ davantage.", inf:"travailler, conditionnel", ok:["travaillerais"], nota:"si + imperfect calls for the conditional."},
+  {texto:"Si tu viens ce soir, nous ________ ensemble.", inf:"d\u00eener, futur", ok:["dînerons"], nota:"si + present calls for the future, not the conditional."},
+  {texto:"Elle m'a dit qu'elle ________ \u00e0 huit heures.", inf:"arriver, conditionnel", ok:["arriverait"], nota:"After a past-tense verb of speaking, a future becomes a conditional."},
+  {texto:"Quand tu ________ ce livre, tu comprendras mieux.", inf:"finir, futur", ok:["finiras"], nota:"After \u00ab quand \u00bb, French uses the future where English uses the present."},
+  {texto:"Vous ________ bient\u00f4t votre option.", inf:"choisir, futur", ok:["choisirez"], nota:"choisir + ez."},
+  {texto:"\u00c0 ta place, nous ________ la voiture.", inf:"vendre, conditionnel", ok:["vendrions"], nota:"An -re verb: drop the -e, then add ions."}
+ ]
+},
+{
+ id:"I", clave:"Block I", titulo:"Prepositions and contractions",
+ regla:{
+   texto:"<p><code>\u00e0</code> and <code>de</code> merge with the masculine and plural definite article. This is not optional: \u00ab \u00e0 le cin\u00e9ma \u00bb does not exist.</p>",
+   tabla:[["", "+ le", "+ la", "+ l'", "+ les"],
+          ["\u00e0", "<b>au</b>", "\u00e0 la", "\u00e0 l'", "<b>aux</b>"],
+          ["de", "<b>du</b>", "de la", "de l'", "<b>des</b>"]],
+   truco:"Countries: \u00ab en \u00bb before a feminine name or a vowel (en France, en Italie), \u00ab au \u00bb before a masculine one (au Portugal), \u00ab aux \u00bb before a plural (aux \u00c9tats-Unis)."
+ },
+ consigna:"Choose the correct form.",
+ tipo:"opcion",
+ items:[
+  {texto:"Je vais ________ cin\u00e9ma ce soir.", opciones:["au", "à le", "à la"], ok:"au", nota:"\u00e0 + le = au. \u00ab \u00e0 le \u00bb does not exist."},
+  {texto:"Nous parlons ________ professeurs.", opciones:["aux", "à les", "à des"], ok:"aux", nota:"\u00e0 + les = aux."},
+  {texto:"C'est le livre ________ \u00e9l\u00e8ve.", opciones:["de l'", "du", "de la"], ok:"de l'", nota:"Before a vowel: de l'."},
+  {texto:"Je reviens ________ Portugal.", opciones:["du", "de le", "de la"], ok:"du", nota:"de + le = du."},
+  {texto:"Ma correspondante habite ________ Espagne.", opciones:["en", "au", "à la"], ok:"en", nota:"A feminine country: en."},
+  {texto:"Il part ________ Portugal cet \u00e9t\u00e9.", opciones:["au", "en", "à"], ok:"au", nota:"A masculine country: au."},
+  {texto:"Elle va ________ \u00c9tats-Unis.", opciones:["aux", "en", "au"], ok:"aux", nota:"A plural country name: aux."},
+  {texto:"Je rentre ________ piscine.", opciones:["de la", "du", "des"], ok:"de la", nota:"A feminine noun, so no contraction: de la."}
+ ]
+},
+{
+ id:"J", clave:"Block J", titulo:"Writing it out in full",
+ regla:{
+   texto:"<p>No choosing here \u2014 you produce it yourself. These are the structures from the blocks above, written out whole.</p>",
+   truco:"Write the complete sentence, capital letter and full stop included. A missing accent does not wipe out the answer, but you will be told about it."
+ },
+ consigna:"Write your answer in French. More than one correct version is accepted.",
+ tipo:"hueco",
+ largo:true,
+ items:[
+  {texto:"Complete: \u00ab Quand j'\u00e9tais petite, ma m\u00e8re __________ (travailler) dans une \u00e9cole. \u00bb", ok:["travaillait"], nota:"A habit in the past: imperfect."},
+  {texto:"Complete: \u00ab L'ann\u00e9e derni\u00e8re, nous __________ (visiter) le mus\u00e9e du Louvre. \u00bb", ok:["avons visité"], nota:"A finished event: perfect tense with avoir."},
+  {texto:"Translate: \u00ab I speak French every day. \u00bb", ok:["je parle français tous les jours", "je parle le français tous les jours"], nota:"Regular -er verb in the present, first person."},
+  {texto:"Translate: \u00ab She promised me that she would study medicine. \u00bb", ok:["elle m'a promis qu'elle étudierait la médecine", "elle m'a promis qu'elle ferait médecine"], nota:"A past-tense verb of speaking, so the clause that follows takes the conditional."},
+  {texto:"Rewrite using pronouns: \u00ab J'ai donn\u00e9 le livre \u00e0 Paul. \u00bb", ok:["je le lui ai donné"], nota:"Direct object then indirect object, both in front of the auxiliary."},
+  {texto:"Make it negative, in the sense of \u00ab He has not finished yet \u00bb: \u00ab Il a d\u00e9j\u00e0 fini. \u00bb", ok:["il n'a pas encore fini"], nota:"The negative wraps around the auxiliary: n'a pas encore fini."}
+ ]
+},
+{
+ id:"K", clave:"Block K", titulo:"The irregulars and the exceptions",
+ regla:{
+   texto:"<p>Everything up to here followed a rule. <b>Not this block.</b> French has a handful of very common words that break the pattern. Either you have met them before or you have not: not knowing them tells us what to teach you, and nothing about how good your French is.</p><p>Each question tells you which rule is being broken. If you pick the regular form, your reasoning was sound \u2014 it is the word that disobeys, not you.</p>",
+   truco:"These are the frequent ones. Learn them by heart and stop fighting them: there is no logic here to find."
+ },
+ consigna:"This block is memory and nothing else. If you get one wrong, note it down and move on.",
+ tipo:"opcion",
+ items:[
+  {texto:"J'________ raison. (avoir \u2014 the regular form would be \u00ab avais \u00bb)", opciones:["ai", "ais", "avai"], ok:"ai", nota:"avoir: ai, as, a, avons, avez, ont. Learn it as one block."},
+  {texto:"Nous ________ fran\u00e7ais. (\u00eatre)", opciones:["sommes", "êtons", "étons"], ok:"sommes", nota:"\u00eatre: suis, es, est, sommes, \u00eates, sont."},
+  {texto:"Ils ________ au cin\u00e9ma tous les samedis. (aller)", opciones:["vont", "allent", "vaient"], ok:"vont", nota:"aller: vais, vas, va, allons, allez, vont."},
+  {texto:"J'ai ________ un g\u00e2teau. (faire \u2014 the regular participle would be \u00ab fairu \u00bb)", opciones:["fait", "fais", "faisu"], ok:"fait", nota:"Irregular participles to memorise: fait, eu, pris, mis, \u00e9crit, ouvert."},
+  {texto:"Elle est ________ \u00e0 Paris hier. (aller \u2014 and why \u00ab est \u00bb rather than \u00ab a \u00bb?)", opciones:["allée", "allé", "allés"], ok:"allée", nota:"aller builds its perfect tense with \u00eatre, and the participle agrees with the feminine subject."},
+  {texto:"C'est un ________ homme. (vieux, in front of a vowel)", opciones:["vieil", "vieux", "vieille"], ok:"vieil", nota:"In front of a vowel: vieil, bel, nouvel. It is about pronunciation, not gender."},
+  {texto:"J'ai commenc\u00e9 ________ apprendre le fran\u00e7ais.", opciones:["à", "de", "—"], ok:"à", nota:"The preposition depends on the verb and cannot be worked out: commencer \u00e0, d\u00e9cider de, esp\u00e9rer with nothing at all."},
+  {texto:"Quand j'________ dix-huit ans, je passerai mon permis. (avoir, future)", opciones:["aurai", "avrai", "airai"], ok:"aurai", nota:"An irregular future stem: aur-. Same for ser-, fer-, ir-, viendr-."}
+ ]
+},
+{
+ id:"L", clave:"Block L", titulo:"Going further: the subjunctive",
+ regla:{
+   texto:"<p>This goes beyond what is expected on entry. Have a go if you can; leaving it blank is not held against you.</p><p>The present subjunctive is built on the <b>ils</b> form of the present, minus <code>-ent</code>, plus the endings <code>-e, -es, -e, -ions, -iez, -ent</code>.</p>",
+   tabla:[["", "indicative", "subjunctive"],
+          ["ils", "ils finiss<b>ent</b>", "\u2014"],
+          ["que je", "", "que je finiss<b>e</b>"],
+          ["que tu", "", "que tu finiss<b>es</b>"],
+          ["qu'il", "", "qu'il finiss<b>e</b>"],
+          ["que nous", "", "que nous finiss<b>ions</b>"]],
+   truco:"It is the words in front that trigger it: il faut que, bien que, pour que, vouloir que, avant que, and \u00ab je ne pense pas que \u00bb. After a positive \u00ab je pense que \u00bb, you stay in the indicative."
+ },
+ consigna:"Choose the correct form. Not all of these want a subjunctive.",
+ tipo:"opcion",
+ items:[
+  {texto:"Il faut que tu ________ avec nous.", opciones:["viennes", "viens", "viendras"], ok:"viennes", nota:"\u00ab Il faut que \u00bb forces the subjunctive."},
+  {texto:"Bien qu'il ________ tr\u00e8s fatigu\u00e9, il a continu\u00e9.", opciones:["soit", "est", "était"], ok:"soit", nota:"\u00ab Bien que \u00bb always forces the subjunctive."},
+  {texto:"Je ne pense pas qu'elle ________ raison.", opciones:["ait", "a", "aura"], ok:"ait", nota:"\u00ab penser \u00bb in the negative brings in doubt: subjunctive."},
+  {texto:"Je pense qu'elle ________ raison.", opciones:["a", "ait", "aurait"], ok:"a", nota:"In the positive, \u00ab je pense que \u00bb keeps the indicative. Watch out for answering on autopilot."},
+  {texto:"Pour que les \u00e9l\u00e8ves ________ mieux, il faut des exemples.", opciones:["travaillent", "travaillons", "travailleront"], ok:"travaillent", nota:"\u00ab Pour que \u00bb forces the subjunctive."},
+  {texto:"Je veux que tu ________ tes devoirs ce soir.", opciones:["finisses", "finis", "finiras"], ok:"finisses", nota:"\u00ab vouloir que \u00bb forces the subjunctive: finiss- + es."},
+  {texto:"\u00ab Il naquit \u00e0 Paris en 1802. \u00bb Quel est l'\u00e9quivalent moderne ?", opciones:["Il est né à Paris en 1802.", "Il a né à Paris en 1802.", "Il était né à Paris en 1802."], ok:"Il est né à Paris en 1802.", nota:"That was a pass\u00e9 simple, kept for literary writing. In speech and ordinary writing: the perfect tense, with \u00eatre."},
+  {texto:"C'est le projet sur ________ nous travaillons depuis six mois.", opciones:["lequel", "que", "qui"], ok:"lequel", nota:"After a preposition, and for a thing: lequel."}
+ ]
+}
+];
+BLOQUES.splice(0,BLOQUES.length,...BLOQUES.filter(b=>["J", "L"].includes(b.id)));
+
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+const LS = 'entraineur-gram-fr-v1-p5';
+let S = {nombre:'', resp:{}, marcas:{}, creado:Date.now()};
+try{
+  const c = localStorage.getItem(LS);
+  if(c){ const p = JSON.parse(c); S = Object.assign(S,p); S.resp=S.resp||{}; S.marcas=S.marcas||{}; }
+}catch(e){}
+let guardadoOk = true;
+function guardar(){
+  try{ localStorage.setItem(LS, JSON.stringify(S)); }
+  catch(e){ guardadoOk=false; document.getElementById('avisoGuardado').textContent='impossible d\'enregistrer dans ce navigateur'; }
+}
+
+
+/* ============================================================
+   OPTION ORDER
+   The correct answer must not always be in the same place.
+   Placement is by rotation so the slots are used evenly across
+   a block (random order produces runs), with a random offset per
+   page load so repeat practice is not identical, and the
+   distractors shuffled into whatever slots are left.
+   Marking compares values, never positions, so this is safe.
+   ============================================================ */
+const _ordenes = new WeakMap();
+let _giro = Math.floor(Math.random()*7);
+function opcionesDe(it, k){
+  if(!it || !it.opciones) return [];
+  let orden = _ordenes.get(it);
+  if(orden) return orden;
+  const ops = it.opciones.slice();
+  const n = ops.length;
+  const correcta = it.ok;
+  const otras = ops.filter(o => o !== correcta);
+  for(let i = otras.length - 1; i > 0; i--){
+    const r = Math.floor(Math.random()*(i+1));
+    [otras[i], otras[r]] = [otras[r], otras[i]];
+  }
+  const destino = ((k|0) + _giro) % n;
+  orden = [];
+  let c = 0;
+  for(let i = 0; i < n; i++) orden.push(i === destino ? correcta : otras[c++]);
+  if(orden.indexOf(correcta) === -1) orden = ops;   /* never lose the answer */
+  _ordenes.set(it, orden);
+  return orden;
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+const norm = s => (s||'').toString().toLowerCase().trim()
+  .replace(/[.,;:!¡?¿"'»«]+$/g,'').replace(/\s+/g,' ');
+const sinTilde = s => norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const dosCifras = n => String(n).padStart(2,'0');
+function el(t,c,h){ const n=document.createElement(t); if(c)n.className=c; if(h!==undefined)n.innerHTML=h; return n; }
+
+function reg(nodo,clave){
+  nodo.dataset.k = clave;
+  const v = S.resp[clave];
+  if(v===undefined) return nodo;
+  if(nodo.type==='radio'){ if(nodo.value===v) nodo.checked=true; }
+  else nodo.value = v;
+  return nodo;
+}
+document.addEventListener('input', e=>{
+  const k = e.target.dataset && e.target.dataset.k;
+  if(k){ S.resp[k]=e.target.value; guardar(); }
+});
+document.addEventListener('change', e=>{
+  const k = e.target.dataset && e.target.dataset.k;
+  if(k){ S.resp[k]=e.target.value; guardar(); }
+});
+
+/* ============================================================
+   MAPA DE BLOQUES
+   ============================================================ */
+const chips = document.getElementById('chips');
+BLOQUES.forEach(b=>{
+  const a = el('a',null,b.id);
+  a.href = '#'+b.id; a.id = 'chip-'+b.id;
+  a.title = b.titulo;
+  chips.appendChild(a);
+});
+function pintarMapa(){
+  let corregidos=0, perfectos=0;
+  BLOQUES.forEach(b=>{
+    const m = S.marcas[b.id];
+    const c = document.getElementById('chip-'+b.id);
+    if(!m){ c.className=''; return; }
+    corregidos++;
+    const todo = m.aciertos===m.total;
+    if(todo) perfectos++;
+    c.className = todo ? 'completa' : 'parcial';
+  });
+  document.getElementById('leyenda').textContent = corregidos===0
+    ? BLOQUES.length+' blocks · nothing marked yet'
+    : `${corregidos} of ${BLOQUES.length} marked · ${perfectos} with nothing wrong`;
+}
+
+/* ============================================================
+   CONSTRUCCIÓN
+   ============================================================ */
+const zona = document.getElementById('bloques');
+
+BLOQUES.forEach(bl=>{
+  const sec = el('section'); sec.id = bl.id;
+  const rot = el('div','rotulo');
+  rot.appendChild(el('span','clave',bl.clave));
+  rot.appendChild(el('h2',null,bl.titulo));
+  const marc = el('span','marcador',''); marc.setAttribute('aria-live','polite');
+  rot.appendChild(marc);
+  sec.appendChild(rot);
+
+  /* --- la regla --- */
+  const reglaCaja = el('div','regla');
+  reglaCaja.appendChild(el('h3',null,'The rule'));
+  reglaCaja.insertAdjacentHTML('beforeend', bl.regla.texto);
+  if(bl.regla.tabla){
+    const t = el('table','conj');
+    bl.regla.tabla.forEach((fila,i)=>{
+      const tr = el('tr');
+      fila.forEach(celda=> tr.appendChild(el(i===0?'th':'td',null,celda)));
+      t.appendChild(tr);
+    });
+    reglaCaja.appendChild(t);
+  }
+  if(bl.regla.truco) reglaCaja.appendChild(el('p','truco','↳ '+bl.regla.truco));
+  sec.appendChild(reglaCaja);
+
+  sec.appendChild(el('p','consigna',bl.consigna));
+
+  const caja = el('div','tarjeta'+(bl.estilo?' '+bl.estilo:''));
+  const lista = el('ol','items');
+
+  bl.items.forEach((it,j)=>{
+    const li = el('li'); li.dataset.i = j;
+    const tipo = it.opciones ? 'opcion' : bl.tipo;
+    const clave = `${bl.id}i${j}`;
+
+    if(tipo==='opcion'){
+      const p = el('p','enunciado', it.texto);
+      li.appendChild(p);
+      const r = el('div','respuesta');
+      const g = el('div','opciones');
+      opcionesDe(it, j).forEach(op=>{
+        const lab = el('label','opcion');
+        const inp = el('input'); inp.type='radio'; inp.name=clave; inp.value=op;
+        reg(inp, clave);
+        lab.appendChild(inp); lab.appendChild(el('span',null,op)); g.appendChild(lab);
+      });
+      r.appendChild(g); li.appendChild(r);
+
+    } else {                                   /* hueco */
+      const p = el('p','enunciado', it.texto);
+      if(it.inf) p.appendChild(el('span','etiqueta','('+it.inf+')'));
+      li.appendChild(p);
+      const r = el('div','respuesta');
+      const inp = el('input'); inp.type='text';
+      inp.className = bl.largo ? 'largo' : 'corto';
+      inp.setAttribute('aria-label','Tu respuesta');
+      inp.autocapitalize='off'; inp.spellcheck=false;
+      reg(inp, clave);
+      r.appendChild(inp); li.appendChild(r);
+    }
+    lista.appendChild(li);
+  });
+
+  caja.appendChild(lista);
+
+  const barra = el('div','barra');
+  const bComp = el('button',null,'Check my answers');
+  const bFall = el('button','secundario','Refaire seulement les erreurs'); bFall.hidden = true;
+  const bVer  = el('button','secundario','Show the answers');
+  barra.appendChild(bComp); barra.appendChild(bFall); barra.appendChild(bVer);
+  caja.appendChild(barra);
+  sec.appendChild(caja);
+  zona.appendChild(sec);
+
+  if(S.marcas[bl.id]) marc.textContent = `${S.marcas[bl.id].aciertos} / ${S.marcas[bl.id].total}`;
+
+  function limpiar(li){
+    li.classList.remove('acierto','fallo');
+    li.querySelectorAll('.pista,.modelo').forEach(n=>n.remove());
+  }
+
+  bComp.addEventListener('click',()=>{
+    let aciertos = 0;
+    lista.querySelectorAll('li').forEach(li=>{
+      const j = +li.dataset.i, it = bl.items[j];
+      limpiar(li);
+      const tipo = it.opciones ? 'opcion' : bl.tipo;
+      let bien = false, aviso = null, casi = false;
+
+      if(tipo==='opcion'){
+        const sel = li.querySelector('input:checked');
+        if(!sel) aviso = 'You left this blank. The answer was: '+it.ok;
+        else { bien = sel.value===it.ok; if(!bien) aviso = it.nota; }
+      } else {
+        const v = li.querySelector('input').value;
+        if(!v.trim()) aviso = 'You left this blank. The answer was: '+it.ok[0];
+        else {
+          bien = it.ok.some(o=>norm(v)===norm(o));
+          if(!bien && it.ok.some(o=>sinTilde(v)===sinTilde(o))){ casi = true; }
+          else if(!bien) aviso = it.nota;
+        }
+      }
+
+      if(bien){ li.classList.add('acierto'); aciertos++; li.appendChild(el('p','pista bien','✓ Correct.')); }
+      else if(casi){ li.classList.add('fallo'); li.appendChild(el('p','pista tilde','⌃ Almost — the word is right, check the accent.')); }
+      else { li.classList.add('fallo'); li.appendChild(el('p','pista mal','✗ '+aviso)); }
+    });
+    const total = bl.items.length;
+    marc.textContent = `${aciertos} / ${total}`;
+    S.marcas[bl.id] = {aciertos, total, titulo: bl.clave+' — '+bl.titulo};
+    guardar(); pintarMapa(); pintarInforme();
+    bFall.hidden = (aciertos === total);
+  });
+
+  bFall.addEventListener('click',()=>{
+    lista.querySelectorAll('li.fallo').forEach(li=>{
+      li.querySelectorAll('input').forEach(inp=>{
+        if(inp.type==='radio') inp.checked = false; else inp.value = '';
+        if(inp.dataset.k) delete S.resp[inp.dataset.k];
+      });
+      limpiar(li);
+    });
+    guardar();
+    bFall.hidden = true;
+    const primero = lista.querySelector('input');
+    if(primero) primero.focus();
+  });
+
+  bVer.addEventListener('click',()=>{
+    lista.querySelectorAll('li').forEach(li=>{
+      const j = +li.dataset.i, it = bl.items[j];
+      li.querySelectorAll('.modelo').forEach(n=>n.remove());
+      const sol = it.opciones ? it.ok : it.ok.join('  /  ');
+      li.appendChild(el('div','modelo','<strong>Answer</strong>'+sol+(it.nota?' <em style="color:var(--tinta-70)">— '+it.nota+'</em>':'')));
+    });
+  });
+});
+
+/* ============================================================
+   REPASO MIXTO — práctica intercalada
+   ============================================================ */
+(function(){
+  const zonaMix = document.getElementById('zonaMix');
+  const bGen = document.getElementById('btnGenerar');
+  const bComp = document.getElementById('btnCompMix');
+  const bVer = document.getElementById('btnVerMix');
+  const marc = document.getElementById('marcMix');
+  const nota = document.getElementById('notaMix');
+  const CUANTOS = 15;
+  let tanda = [];
+
+  /* todos los ítems, cada uno recordando de qué bloque viene */
+  const POZO = [];
+  BLOQUES.forEach(bl=>bl.items.forEach(it=>POZO.push({it, bl})));
+
+  function generar(){
+    const copia = POZO.slice();
+    for(let i=copia.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [copia[i],copia[j]] = [copia[j],copia[i]];
+    }
+    tanda = copia.slice(0,CUANTOS);
+
+    zonaMix.innerHTML = '';
+    const lista = el('ol','items');
+    tanda.forEach((par,j)=>{
+      const {it, bl} = par;
+      const li = el('li'); li.dataset.i = j;
+      const tipo = it.opciones ? 'opcion' : bl.tipo;
+      const p = el('p','enunciado', it.texto);
+      p.appendChild(el('span','etiqueta','['+bl.id+(it.inf?' · '+it.inf:'')+']'));
+      li.appendChild(p);
+      const r = el('div','respuesta');
+      if(tipo==='opcion'){
+        const g = el('div','opciones');
+        opcionesDe(it, j).forEach(op=>{
+          const lab = el('label','opcion');
+          const inp = el('input'); inp.type='radio'; inp.name='mix'+j; inp.value=op;
+          lab.appendChild(inp); lab.appendChild(el('span',null,op)); g.appendChild(lab);
+        });
+        r.appendChild(g);
+      } else {
+        const inp = el('input'); inp.type='text';
+        inp.className = bl.largo ? 'largo' : 'corto';
+        inp.setAttribute('aria-label','Tu respuesta');
+        inp.autocapitalize='off'; inp.spellcheck=false;
+        r.appendChild(inp);
+      }
+      li.appendChild(r);
+      lista.appendChild(li);
+    });
+    zonaMix.appendChild(lista);
+    bComp.hidden = false; bVer.hidden = false;
+    marc.textContent = ''; nota.textContent = '';
+    bGen.textContent = 'Give me 15 more';
+  }
+
+  bGen.addEventListener('click', generar);
+
+  bComp.addEventListener('click',()=>{
+    let aciertos = 0;
+    const falladosPorBloque = {};
+    zonaMix.querySelectorAll('li').forEach(li=>{
+      const j = +li.dataset.i, {it, bl} = tanda[j];
+      li.classList.remove('acierto','fallo');
+      li.querySelectorAll('.pista,.modelo').forEach(n=>n.remove());
+      const tipo = it.opciones ? 'opcion' : bl.tipo;
+      let bien=false, aviso=null, casi=false;
+
+      if(tipo==='opcion'){
+        const sel = li.querySelector('input:checked');
+        if(!sel) aviso='You left this blank. The answer was: '+it.ok;
+        else { bien = sel.value===it.ok; if(!bien) aviso = it.nota; }
+      } else {
+        const v = li.querySelector('input').value;
+        if(!v.trim()) aviso='You left this blank. The answer was: '+it.ok[0];
+        else {
+          bien = it.ok.some(o=>norm(v)===norm(o));
+          if(!bien && it.ok.some(o=>sinTilde(v)===sinTilde(o))) casi = true;
+          else if(!bien) aviso = it.nota;
+        }
+      }
+
+      if(bien){ li.classList.add('acierto'); aciertos++; li.appendChild(el('p','pista bien','✓ Correct.')); }
+      else{
+        li.classList.add('fallo');
+        falladosPorBloque[bl.id] = (falladosPorBloque[bl.id]||0)+1;
+        if(casi) li.appendChild(el('p','pista tilde','⌃ Almost — check the accent.'));
+        else li.appendChild(el('p','pista mal','✗ '+aviso));
+      }
+    });
+    marc.textContent = `${aciertos} / ${tanda.length}`;
+    const ids = Object.keys(falladosPorBloque).sort((a,b)=>falladosPorBloque[b]-falladosPorBloque[a]);
+    nota.textContent = ids.length
+      ? 'Most of your mistakes came from: ' + ids.map(i=>i+' ('+falladosPorBloque[i]+')').join(', ') + '. Go back to those blocks and read the rule again.'
+      : 'Nothing wrong. Generate another set.';
+  });
+
+  bVer.addEventListener('click',()=>{
+    zonaMix.querySelectorAll('li').forEach(li=>{
+      const j = +li.dataset.i, {it} = tanda[j];
+      li.querySelectorAll('.modelo').forEach(n=>n.remove());
+      const sol = it.opciones ? it.ok : it.ok.join('  /  ');
+      li.appendChild(el('div','modelo','<strong>Answer</strong>'+sol+(it.nota?' <em style="color:var(--tinta-70)">— '+it.nota+'</em>':'')));
+    });
+  });
+})();
+
+/* ============================================================
+   INFORME
+   ============================================================ */
+const campoNombre = document.getElementById('nombre');
+campoNombre.value = S.nombre || '';
+campoNombre.addEventListener('input', e=>{ S.nombre = e.target.value.trim(); guardar(); pintarInforme(); });
+
+function pintarInforme(){
+  let puntos=0, maximo=0, corregidos=0, flojo=null, flojoPct=101;
+  BLOQUES.forEach(b=>{
+    const m = S.marcas[b.id];
+    if(!m) return;
+    corregidos++; puntos += m.aciertos; maximo += m.total;
+    const pct = 100*m.aciertos/m.total;
+    if(pct < flojoPct){ flojoPct = pct; flojo = b.id; }
+  });
+  document.getElementById('cBloques').textContent = corregidos;
+  document.getElementById('cPunt').textContent = maximo ? puntos+' / '+maximo : '—';
+  document.getElementById('cPct').textContent = maximo ? Math.round(100*puntos/maximo)+' %' : '0 %';
+  document.getElementById('cFlojo').textContent = (flojo && flojoPct<100) ? flojo : '—';
+
+  const tb = document.getElementById('tbDesglose');
+  tb.innerHTML = '';
+  BLOQUES.forEach(b=>{
+    const m = S.marcas[b.id];
+    const tr = el('tr', m ? null : 'pendiente');
+    tr.appendChild(el('td',null,'<b>'+b.id+'</b>  '+b.titulo));
+    if(m){
+      const pct = Math.round(100*m.aciertos/m.total);
+      tr.appendChild(el('td','n','<span class="mini"><i style="width:'+pct+'%"></i></span>'+m.aciertos+' / '+m.total));
+    } else {
+      tr.appendChild(el('td','n','not attempted'));
+    }
+    tb.appendChild(tr);
+  });
+
+  const nota = document.getElementById('notaGuardado');
+  nota.textContent = guardadoOk
+    ? (S.nombre ? `Your report will be downloaded in the name of ${S.nombre}.` : 'Write your name at the top before you download the report.')
+    : 'This browser is not saving anything: download your report before you close the page.';
+}
+
+function sello(){
+  const d=new Date();
+  return `${dosCifras(d.getDate())}/${dosCifras(d.getMonth()+1)}/${d.getFullYear()} ${dosCifras(d.getHours())}:${dosCifras(d.getMinutes())}`;
+}
+function fechaArchivo(){ const d=new Date(); return `${d.getFullYear()}-${dosCifras(d.getMonth()+1)}-${dosCifras(d.getDate())}`; }
+function paraArchivo(t){
+  return (t||'sin-nombre').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'sin-nombre';
+}
+
+function construirInforme(){
+  const L=[], raya='='.repeat(64);
+  L.push(raya);
+  L.push('GRAMMAR TRAINER · THE CORE RULES');
+  L.push('A-Level French · Edexcel 9FR0 · BBA Sixth Form');
+  L.push(raya); L.push('');
+  L.push('Name  : '+(S.nombre||'(no name given)'));
+  L.push('Date  : '+sello()); L.push('');
+
+  let puntos=0, maximo=0, corregidos=0;
+  BLOQUES.forEach(b=>{ const m=S.marcas[b.id]; if(!m)return; corregidos++; puntos+=m.aciertos; maximo+=m.total; });
+
+  L.push('SUMMARY'); L.push('-'.repeat(64));
+  L.push(`Blocks marked  : ${corregidos} of ${BLOQUES.length}`);
+  L.push(`Score          : ${maximo ? puntos+' / '+maximo+'  ('+Math.round(100*puntos/maximo)+' %)' : 'not marked yet'}`);
+  L.push('');
+
+  L.push('BLOCK BY BLOCK'); L.push('-'.repeat(64));
+  BLOQUES.forEach(b=>{
+    const m = S.marcas[b.id];
+    const nom = (b.id+'  '+b.titulo).padEnd(50,' ');
+    L.push(nom+'  '+(m ? `${m.aciertos} / ${m.total}` : 'not attempted'));
+  });
+  L.push('');
+
+  /* qué repasar */
+  const flojos = BLOQUES.filter(b=>{ const m=S.marcas[b.id]; return m && m.aciertos < m.total; });
+  if(flojos.length){
+    L.push('TO GO BACK OVER'); L.push('-'.repeat(64));
+    flojos.forEach(b=>{
+      const m = S.marcas[b.id];
+      L.push(`· ${b.titulo} (${m.aciertos}/${m.total})`);
+      b.items.forEach((it,j)=>{
+        const v = S.resp[`${b.id}i${j}`];
+        const bien = it.opciones ? v===it.ok : (v!==undefined && it.ok.some(o=>norm(v)===norm(o)));
+        if(!bien){
+          const correcta = it.opciones ? it.ok : it.ok[0];
+          L.push(`    ${j+1}. you wrote: ${v && v.trim() ? v : '(blank)'}   →  ${correcta}`);
+        }
+      });
+      L.push('');
+    });
+  }
+
+  /* bloque J: producción escrita, se transcribe entera */
+  const bJ = BLOQUES.find(b=>b.id==='J');
+  if(bJ && bJ.items.some((_,j)=>(S.resp['Ji'+j]||'').trim())){
+    L.push('BLOC J · CE QUE TU AS ÉCRIT'); L.push('-'.repeat(64));
+    bJ.items.forEach((it,j)=>{
+      L.push(`${j+1}. ${it.texto}`);
+      L.push(`   > ${(S.resp['Ji'+j]||'').trim() || '(nothing written)'}`);
+      L.push('');
+    });
+  }
+
+  L.push(raya);
+  L.push('Every block above has a rule and a table. Read the rule before you try the block again.');
+  return L.join('\n');
+}
+
+document.getElementById('btnInforme').addEventListener('click',()=>{
+  /* name optional (Dec 2026): no block */
+  const blob = new Blob([construirInforme()],{type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `grammar-trainer_${paraArchivo(S.nombre)}_${fechaArchivo()}.txt`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+document.getElementById('btnBorrar').addEventListener('click',()=>{
+  if(!confirm('Erase all your answers and scores on this device? This cannot be undone.')) return;
+  try{ localStorage.removeItem(LS); }catch(e){}
+  location.reload();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && e.target.matches('input[type=text]')){
+    e.preventDefault();
+    const todos=[...document.querySelectorAll('input[type=text]')];
+    const n=todos[todos.indexOf(e.target)+1]; if(n) n.focus();
+  }
+});
+
+pintarMapa();
+pintarInforme();
+</script>
+  <script>window.BBA_KIT = {name:false};</script>
+  <script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {strict:true});</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+window.BBA_HOOKED=true;
+window.addEventListener("load",function(){
+  if(!window.BBAMeter||typeof window.pintarMapa!=="function")return;
+  var o=window.pintarMapa;
+  function report(rec){ try{ var T=0,a=0,c=0; BLOQUES.forEach(function(b){ var n=(b.items||[]).length; T+=n;
+      for(var j=0;j<n;j++){ var v=S.resp[b.id+"i"+j]; if(v!==undefined&&String(v).trim()) a++; }
+      var m=S.marcas[b.id]; if(m) c+=m.aciertos; });
+    BBAMeter.set(a,c,T,{record:rec!==false}); }catch(e){} }
+  window.pintarMapa=function(){ var r=o.apply(this,arguments); setTimeout(function(){report(true);},0); return r; };
+  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) setTimeout(function(){report(false);},0); }); });
+  report(false);
+});
+</script>
+</body>
+</html>

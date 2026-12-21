@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier de grammaire — Les lacunes d'Edexcel · partie 3</title>
+<style>
+  :root{
+    --ink:#1a2733; --paper:#ffffff; --bg:#eef2f6;
+    --accent:#00546b; --accent2:#8a1538; --ok:#1e7b45; --warn:#b06f00; --bad:#a12727;
+    --line:#c9d4dd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.55;
+       color:var(--ink);background:var(--bg);padding:24px 16px 120px}
+  .wrap{max-width:880px;margin:0 auto;background:var(--paper);border:1px solid var(--line);
+        border-radius:8px;padding:28px 32px}
+  header{border-bottom:3px solid var(--accent);padding-bottom:12px;margin-bottom:18px}
+  h1{font-size:1.6em;color:var(--accent)}
+  .meta{color:#5a6a78;font-style:italic;margin-top:4px}
+  h2{font-size:1.25em;color:var(--accent);margin:28px 0 8px;border-left:5px solid var(--accent);padding-left:10px}
+  h2 .pts{font-size:.75em;color:#5a6a78;font-weight:normal}
+  .consigne{background:#f2f7fa;border-left:4px solid var(--accent);padding:10px 14px;margin:8px 0 14px;border-radius:0 6px 6px 0}
+  .name-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+  .name-row input{padding:9px 12px;font-size:1em;border:2px solid var(--accent);border-radius:6px;width:280px;font-family:inherit}
+  .item{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px}
+  .item p.q{margin-bottom:8px}
+  .item input[type=text],.item textarea{width:100%;padding:8px 10px;font-size:1em;font-family:inherit;
+      border:1.5px solid var(--line);border-radius:5px;margin-top:4px}
+  .item textarea{min-height:90px;resize:vertical}
+  .opts label{display:block;padding:7px 10px;margin:5px 0;border:1.5px solid var(--line);border-radius:5px;cursor:pointer}
+  .opts label:hover{background:#f2f7fa}
+  details.aide{margin:8px 0 2px}
+  details.aide summary{cursor:pointer;color:var(--warn);font-weight:bold}
+  details.aide div{background:#fff8ec;border-left:4px solid var(--warn);padding:8px 12px;margin-top:6px;border-radius:0 6px 6px 0}
+  .fb{display:none;margin-top:8px;padding:9px 12px;border-radius:6px;font-size:.95em}
+  .fb.ok{display:block;background:#e9f5ee;border-left:4px solid var(--ok);color:var(--ok)}
+  .fb.almost{display:block;background:#fff8ec;border-left:4px solid var(--warn);color:var(--warn)}
+  .fb.bad{display:block;background:#fbeeee;border-left:4px solid var(--bad);color:var(--bad)}
+  .stretch{border:2px dashed var(--accent2);border-radius:8px;padding:16px;margin:26px 0;background:#fdf7f9}
+  .stretch h2{color:var(--accent2);border-left-color:var(--accent2)}
+  .btn{background:var(--accent);color:#fff;border:none;padding:11px 20px;font-size:1em;font-family:inherit;
+       border-radius:6px;cursor:pointer;margin:6px 6px 6px 0}
+  .btn:hover{filter:brightness(1.15)}
+  .btn.dl{background:var(--ok)}
+  .btn.second{background:#5a6a78}
+  .score-banner{display:none;margin:18px 0;padding:14px;border-radius:8px;background:#f2f7fa;
+       border:2px solid var(--accent);font-size:1.15em;font-weight:bold;color:var(--accent)}
+  /* ---------- Floating accent pad ---------- */
+  #accentPad{position:fixed;bottom:18px;right:18px;background:#fff;border:2px solid var(--accent);
+       border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:10px;z-index:1000;
+       display:flex;flex-wrap:wrap;gap:5px;max-width:340px;user-select:none}
+  #accentPad .drag{width:100%;cursor:move;font-size:.8em;color:#5a6a78;text-align:center;padding-bottom:4px}
+  #accentPad button{font-size:1.05em;font-family:inherit;min-width:34px;padding:6px 4px;border:1px solid var(--line);
+       border-radius:5px;background:#f2f7fa;cursor:pointer}
+  #accentPad button:hover{background:var(--accent);color:#fff}
+  #accentPad .maj{font-size:.8em;background:#e6e9ec}
+  #padToggle{position:fixed;bottom:18px;right:18px;z-index:999;background:var(--accent);color:#fff;
+       border:none;border-radius:50px;padding:12px 18px;font-size:1em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  @media print{#accentPad,#padToggle{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Atelier de grammaire — Les lacunes d'Edexcel · partie 3</h1>
+    <p class="meta">A-Level French (Edexcel) · L'immigration, la politique française, les médias, <em>La Haine</em>,
+    <em>L'Étranger</em> · Durée conseillée : 10 min</p>
+  </header>
+
+  <div class="name-row">
+    <label for="studentName"><strong>Votre nom :</strong></label>
+    <input type="text" id="studentName" placeholder="Prénom NOM" maxlength="60">
+  </div>
+
+  <div class="consigne"><strong>Consignes :</strong> Cette partie couvre deux points de grammaire souvent négligés au niveau A-Level : le futur antérieur et le conditionnel passé, puis le passé simple (reconnaissance). Lisez la brève explication au début de chaque section, puis complétez les exercices. Cliquez sur
+  « Vérifier » pour un retour détaillé, puis téléchargez vos résultats.</div>
+
+  <!-- ============ SECTION 5 : futur antérieur / conditionnel passé ============ -->
+  <h2>Section 5 · Futur antérieur et conditionnel passé <span class="pts">(5 points)</span></h2>
+  <div class="consigne">Le futur antérieur (aurai/serai + participe passé) exprime une action future antérieure à
+  une autre action future (souvent après « dès que », « quand », « aussitôt que »). Le conditionnel passé
+  (aurais/serais + participe passé) s'utilise notamment dans l'hypothèse irréelle du passé : Si + plus-que-parfait,
+  conditionnel passé (regret, hypothèse impossible à réaliser).</div>
+
+  <div class="item" data-type="text" data-a="YXVyYSB2b3Rl" data-exp="wqsgZMOocyBxdWUvYXVzc2l0w7R0IHF1ZSArIGZ1dHVyIGFudMOpcmlldXIsIGZ1dHVyIHNpbXBsZSDCuyBleHByaW1lIGwnYW50w6lyaW9yaXTDqSBlbnRyZSBkZXV4IGFjdGlvbnMgZnV0dXJlcyA6IGF1cmEgdm90w6kgKGF2YW50KSDihpIgZW50cmVyYSBlbiB2aWd1ZXVyIChhcHLDqHMpLg==">
+    <p class="q">1. Mettez au futur antérieur : « Dès que le Parlement (voter) cette loi sur l'immigration, elle entrera en vigueur. »</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>« dès que » + futur antérieur pour une action future achevée avant une autre action future.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="text" data-a="YXVyYXMgZmluaQ==" data-exp="Q29tbWUgwqsgZMOocyBxdWUgwrssIMKrIHF1YW5kIMK7IGludHJvZHVpc2FudCB1bmUgYWN0aW9uIGZ1dHVyZSB0ZXJtaW7DqWUgYXZhbnQgdW5lIGF1dHJlIGV4aWdlIGxlIGZ1dHVyIGFudMOpcmlldXIgOiBhdXJhcyBmaW5pLg==">
+    <p class="q">2. Mettez au futur antérieur : « Quand tu (finir) de lire <em>L'Étranger</em>, tu comprendras le sens du titre. »</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Comme « dès que », « quand » introduisant une action future terminée avant une autre exige le futur antérieur.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="text" data-a="bidhdXJhaXQgcGFzIGV0ZQ==" data-exp="U3RydWN0dXJlIGRlIGwnaXJyw6llbCBkdSBwYXNzw6kgKHR5cGUgMykgOiBTaSArIHBsdXMtcXVlLXBhcmZhaXQsIGNvbmRpdGlvbm5lbCBwYXNzw6kuIExlIHZlcmJlIMKrIMOqdHJlIGNvbmRhbW7DqSDCuyBzZSBjb25qdWd1ZSBhdmVjIGF2b2lyIGF1IGNvbmRpdGlvbm5lbCBwYXNzw6kgOiBuJ2F1cmFpdCBwYXMgw6l0w6kgY29uZGFtbsOpLg==">
+    <p class="q">3. Complétez la phrase hypothétique de type 3 : « Si Meursault n'avait pas tué l'Arabe, il (ne pas être) condamné à mort. »</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Si + plus-que-parfait → conditionnel passé (aurait/serait + participe passé) dans la principale.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="text" data-a="bidhdXJhaWVudCBwYXMgYXVnbWVudGU=" data-exp="RGFucyBsYSBwcmluY2lwYWxlIGQndW5lIGh5cG90aMOoc2UgaXJyw6llbGxlIGR1IHBhc3PDqSwgb24gZW1wbG9pZSBsZSBjb25kaXRpb25uZWwgcGFzc8OpIDogbidhdXJhaWVudCBwYXMgYXVnbWVudMOpIChzdWpldCBwbHVyaWVsIMKrIGxlcyB0ZW5zaW9ucyDCuywgcGFydGljaXBlIGludmFyaWFibGUgYXZlYyBhdm9pciku">
+    <p class="q">4. Complétez : « Si le gouvernement avait mieux géré la crise migratoire, les tensions (ne pas augmenter) autant. »</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Conditionnel passé = aurait/serait + participe passé.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="mcq" data-a="MA==" data-exp="U2V1bGUgbGEgcGhyYXNlIEEgY29tYmluZSDCqyBzaSArIHBsdXMtcXVlLXBhcmZhaXQgwrsgZXQgwqsgY29uZGl0aW9ubmVsIHBhc3PDqSDCuywgc3RydWN0dXJlIHR5cGlxdWUgZHUgcmVncmV0IG91IGRlIGwnaHlwb3Row6hzZSBpbXBvc3NpYmxlIMOgIHLDqWFsaXNlciBkYW5zIGxlIHBhc3PDqSAodHlwZSAzKS4=">
+    <p class="q">5. Quelle phrase exprime une hypothèse irréalisable dans le passé (regret) ?</p>
+    <div class="opts">
+      <label><input type="radio" name="s5q5" value="0"> A) Si j'avais su, je serais parti plus tôt.</label>
+      <label><input type="radio" name="s5q5" value="1"> B) Si je sais, je pars plus tôt.</label>
+      <label><input type="radio" name="s5q5" value="2"> C) Quand j'aurai fini, je partirai.</label>
+    </div>
+    <details class="aide"><summary>Indice</summary><div>L'hypothèse irréelle du passé combine plus-que-parfait (si) et conditionnel passé.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <!-- ============ SECTION 6 : passé simple ============ -->
+  <h2>Section 6 · Le passé simple (reconnaissance) <span class="pts">(5 points)</span></h2>
+  <div class="consigne">Le passé simple ne s'utilise presque plus à l'oral, mais il est essentiel de le RECONNAÎTRE
+  en lecture (romans, comme <em>L'Étranger</em> d'Albert Camus). Entraînez-vous à identifier l'infinitif à partir
+  d'une forme au passé simple.</div>
+
+  <div class="item" data-type="mcq" data-a="MA==" data-exp="wqsgc3Vpdml0IMK7IGVzdCBsYSAzZSBwZXJzb25uZSBkdSBzaW5ndWxpZXIgZHUgcGFzc8OpIHNpbXBsZSBkZSDCqyBzdWl2cmUgwrsgKGlsIHN1aXQg4oaSIGlsIHN1aXZpdCwgY29tbWUgaWwgZGl0LCBpbCBwcml0LCBpbCBtaXQpLg==">
+    <p class="q">6. Quel est l'infinitif du verbe « il suivit » (passé simple) ?</p>
+    <div class="opts">
+      <label><input type="radio" name="s6q1" value="0"> A) suivre</label>
+      <label><input type="radio" name="s6q1" value="1"> B) suivir</label>
+      <label><input type="radio" name="s6q1" value="2"> C) suire</label>
+    </div>
+    <details class="aide"><summary>Indice</summary><div>Les verbes du 3e groupe en -re/-ir donnent souvent des formes en -it au passé simple (il suivit, il dit, il prit).</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="mcq" data-a="MQ==" data-exp="wqsgaWwgZnV0IMK7IGVzdCBsYSAzZSBwZXJzb25uZSBkdSBzaW5ndWxpZXIgZHUgcGFzc8OpIHNpbXBsZSBkdSB2ZXJiZSDCqyDDqnRyZSDCuyAoaXJyw6lndWxpZXIpIDogamUgZnVzLCB0dSBmdXMsIGlsIGZ1dCwgbm91cyBmw7ttZXPigKY=">
+    <p class="q">7. Quel est l'infinitif du verbe « il fut » (passé simple) ?</p>
+    <div class="opts">
+      <label><input type="radio" name="s6q2" value="0"> A) faire</label>
+      <label><input type="radio" name="s6q2" value="1"> B) être</label>
+      <label><input type="radio" name="s6q2" value="2"> C) aller</label>
+    </div>
+    <details class="aide"><summary>Indice</summary><div>« fut » est une forme irrégulière très fréquente du passé simple.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="mcq" data-a="MA==" data-exp="wqsgaWwgZXV0IMK7IGVzdCBsYSAzZSBwZXJzb25uZSBkdSBzaW5ndWxpZXIgZHUgcGFzc8OpIHNpbXBsZSBkdSB2ZXJiZSDCqyBhdm9pciDCuyA6IGonZXVzLCB0dSBldXMsIGlsIGV1dCwgbm91cyBlw7ttZXPigKY=">
+    <p class="q">8. Quel est l'infinitif du verbe « il eut » (passé simple) ?</p>
+    <div class="opts">
+      <label><input type="radio" name="s6q3" value="0"> A) avoir</label>
+      <label><input type="radio" name="s6q3" value="1"> B) être</label>
+      <label><input type="radio" name="s6q3" value="2"> C) devoir</label>
+    </div>
+    <details class="aide"><summary>Indice</summary><div>« eut » se prononce comme « fut » sans le f — un autre auxiliaire irrégulier.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="text" data-a="dmVuaXI=" data-exp="wqsgaWwgdmludCDCuyBlc3QgbGEgM2UgcGVyc29ubmUgZHUgc2luZ3VsaWVyIGR1IHBhc3PDqSBzaW1wbGUgZGUgwqsgdmVuaXIgwrsgKGNvbW1lIMKrIGlsIHRpbnQgwrsgdmllbnQgZGUgwqsgdGVuaXIgwrspLg==">
+    <p class="q">9. Donnez l'infinitif du verbe « il vint » (passé simple) — un verbe important dans le récit de Meursault.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Les verbes en -enir (venir, tenir) ont un passé simple irrégulier en -int.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <div class="item" data-type="text" data-a="Y29tcHJlbmRyZQ==" data-exp="wqsgaWwgY29tcHJpdCDCuyB2aWVudCBkZSDCqyBjb21wcmVuZHJlIMK7LCBzdXIgbGUgbW9kw6hsZSBkZSDCqyBwcmVuZHJlIMK7IOKGkiBpbCBwcml0LCBpbCBjb21wcml0LCBpbCBhcHByaXQu">
+    <p class="q">10. Donnez l'infinitif du verbe « il comprit » (passé simple).</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Les composés de « prendre » (comprendre, apprendre, surprendre) suivent le même modèle irrégulier.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <button class="btn" onclick="checkAll()">✔ Vérifier mes réponses</button>
+  <button class="btn second" onclick="resetAll()">↺ Recommencer</button>
+  <div class="score-banner" id="scoreBanner"></div>
+
+  <!-- ============ DÉFI A* (stretch) ============ -->
+  <div class="stretch">
+    <h2>Défi A* — Trois traductions exigeantes</h2>
+    <div class="consigne">Traduisez les trois phrases suivantes. Chacune impose une structure précise : « dont »,
+    l'évitement du passif (on / se), puis le conditionnel passé (si + plus-que-parfait). Comparez ensuite avec le
+    modèle fourni pour chaque phrase.</div>
+
+    <div class="item" data-type="text" data-a="c2kgbGUgZ291dmVybmVtZW50IGF2YWl0IGVjb3V0ZSBsZXMgamV1bmVzIGxlcyBlbWV1dGVzIG4nYXVyYWllbnQgcGFzIGV1IGxpZXV8c2kgbGUgZ291dmVybmVtZW50IGF2YWl0IGVjb3V0ZSBsZXMgamV1bmVzIGxlcyBlbWV1dGVzIG5lIHNlIHNlcmFpZW50IHBhcyBwcm9kdWl0ZXM=" data-exp="U3RydWN0dXJlIGlycsOpZWxsZSBkdSBwYXNzw6kgOiBTaSArIHBsdXMtcXVlLXBhcmZhaXQsIGNvbmRpdGlvbm5lbCBwYXNzw6kuIMKrIGF2b2lyIGxpZXUgwrsgc2UgY29uanVndWUgYXZlYyBhdm9pciA6IG4nYXVyYWllbnQgcGFzIGV1IGxpZXUu">
+      <p class="q">11. Traduisez avec un conditionnel passé (si + plus-que-parfait) : « If the government had listened to young people, the riots would not have happened. »</p>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <details class="aide"><summary>Indice</summary><div>Si + plus-que-parfait (avait écouté), conditionnel passé (n'auraient pas eu lieu).</div></details>
+      <div class="fb"></div>
+    </div>
+
+    <details class="aide"><summary>Voir les modèles de traduction (après avoir écrit les vôtres)</summary>
+      <div id="modelAnswer">
+      31. C'est un sujet dont les médias français parlent constamment.<br>
+      32. On parle souvent de l'immigration aux informations sans beaucoup de nuance. (ou : L'immigration se discute souvent aux informations sans beaucoup de nuance.)<br>
+      33. Si le gouvernement avait écouté les jeunes, les émeutes n'auraient pas eu lieu. (ou : … ne se seraient pas produites.)
+      </div>
+    </details>
+  </div>
+
+  <button class="btn dl" onclick="downloadResults()">📥 Télécharger mes résultats</button>
+</div>
+
+<!-- ============ FLOATING ACCENT PAD ============ -->
+<button id="padToggle" onclick="togglePad()">é à ç — Accents</button>
+<div id="accentPad" style="display:none">
+  <div class="drag">⋮⋮ déplacer</div>
+</div>
+
+<script>
+/* ================= HOUSE ENGINE — do not weaken ================= */
+/* Answers are base64-encoded (UTF-8 safe) so they never sit in plain text next to the inputs. */
+function d(b){try{return decodeURIComponent(escape(atob(b)))}catch(e){return""}}
+function e64(s){return btoa(unescape(encodeURIComponent(s)))} /* helper for authoring */
+
+function norm(s){return (s||"").toLowerCase().replace(/['']/g,"'").replace(/\s+/g," ").trim()}
+function deacc(s){return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"")}
+
+/* tolerant text check: returns "ok" | "accents" | "bad" ; accepted = array */
+function judge(val, accepted){
+  const v=norm(val);
+  if(accepted.some(a=>norm(a)===v)) return "ok";
+  if(accepted.some(a=>deacc(a)===deacc(val))) return "accents";
+  return "bad";
+}
+
+let results=[]; /* {label, given, ok, expected} */
+
+function checkAll(){
+  results=[]; let score=0, max=0;
+  document.querySelectorAll(".item").forEach((it,idx)=>{
+    const type=it.dataset.type, fb=it.querySelector(".fb");
+    const label=(it.querySelector(".q")?it.querySelector(".q").textContent.trim():("Défi "+(idx+1))).slice(0,90);
+    if(type==="mcq"){
+      max++;
+      const sel=it.querySelector("input[type=radio]:checked");
+      const correct=d(it.dataset.a), exp=d(it.dataset.exp||"");
+      if(!sel){fb.className="fb bad";fb.textContent="⚠ Répondez à la question.";results.push({label,given:"—",ok:false});return}
+      if(sel.value===correct){score++;fb.className="fb ok";fb.textContent="✔ Correct. "+exp;
+        results.push({label,given:sel.parentElement.textContent.trim(),ok:true});}
+      else{fb.className="fb bad";fb.textContent="✘ Incorrect. "+exp;
+        results.push({label,given:sel.parentElement.textContent.trim(),ok:false});}
+    }
+    if(type==="text"){
+      max++;
+      const inp=it.querySelector("input,textarea");
+      const accepted=d(it.dataset.a).split("|"), exp=d(it.dataset.exp||"");
+      const r=judge(inp.value,accepted);
+      if(r==="ok"){score++;fb.className="fb ok";fb.textContent="✔ Correct. "+exp;}
+      else if(r==="accents"){fb.className="fb almost";fb.textContent="≈ Presque ! Vérifiez les accents : "+accepted[0]+". "+exp;}
+      else{fb.className="fb bad";fb.textContent="✘ Réponse attendue : "+accepted[0]+". "+exp;}
+      results.push({label,given:inp.value||"—",ok:r==="ok"});
+    }
+    if(type==="free"){
+      const ta=it.querySelector("textarea"), min=parseInt(it.dataset.min||"40");
+      const words=(ta.value.trim().match(/\S+/g)||[]).length;
+      if(words===0){fb.className="fb";fb.textContent="";}
+      else if(words<min){fb.className="fb almost";fb.textContent="≈ "+words+" mots — visez au moins "+min+". Développez avec un connecteur (cependant, en revanche…).";}
+      else{fb.className="fb ok";fb.textContent="✔ "+words+" mots. Comparez maintenant avec le modèle, puis améliorez une phrase.";}
+      results.push({label,given:ta.value||"—",ok:words>=min});
+    }
+  });
+  const b=document.getElementById("scoreBanner");
+  b.style.display="block";
+  const pct=max?Math.round(100*score/max):0;
+  b.textContent="Score : "+score+" / "+max+" ("+pct+" %) — "+(pct>=80?"Excellent !":pct>=60?"Bien — corrigez les points signalés.":"Relisez les indices et réessayez.");
+  window._score={score,max};
+}
+
+function resetAll(){
+  document.querySelectorAll(".item input[type=text], .item textarea").forEach(i=>i.value="");
+  document.querySelectorAll(".item input[type=radio]").forEach(r=>r.checked=false);
+  document.querySelectorAll(".fb").forEach(f=>{f.className="fb";f.textContent=""});
+  document.getElementById("scoreBanner").style.display="none";
+  results=[];window._score=null;window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function downloadResults(){
+  const name=document.getElementById("studentName").value.trim();
+  /* name optional (Dec 2026): no block */
+  if(!window._score){alert("Cliquez d'abord sur « Vérifier mes réponses ».");return}
+  let txt="RÉSULTATS — "+document.title+"\n";
+  txt+="Élève : "+name+"\nDate : "+new Date().toLocaleString("fr-FR")+"\n";
+  txt+="Score : "+window._score.score+" / "+window._score.max+"\n";
+  txt+="".padEnd(60,"=")+"\n\n";
+  results.forEach((r,i)=>{txt+=(i+1)+". "+r.label+"\n   Réponse : "+r.given+"\n   "+(r.ok?"✔ correct":"✘ à revoir")+"\n\n";});
+  const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=(document.title.split("—")[0].trim()||"resultats").replace(/\s+/g,"_")+"_"+name.replace(/\s+/g,"_")+".txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Accent pad ---------- */
+const CHARS=["é","è","ê","ë","à","â","î","ï","ô","ù","û","ü","ç","œ","æ","«","»","'","É","È","À","Ç","Œ"];
+let lastField=null;
+document.addEventListener("focusin",e=>{
+  if(e.target.matches("input[type=text],textarea") && e.target.id!=="studentName") lastField=e.target;
+  if(e.target.id==="studentName") lastField=e.target;
+});
+const pad=document.getElementById("accentPad");
+CHARS.forEach(c=>{
+  const b=document.createElement("button");
+  b.textContent=c; if(c===c.toUpperCase()&&c.toLowerCase()!==c) b.className="maj";
+  b.addEventListener("mousedown",ev=>{
+    ev.preventDefault(); /* keep focus in the field */
+    if(!lastField) return;
+    const s=lastField.selectionStart??lastField.value.length, t=lastField.selectionEnd??s;
+    lastField.value=lastField.value.slice(0,s)+c+lastField.value.slice(t);
+    lastField.selectionStart=lastField.selectionEnd=s+c.length;
+    lastField.focus();
+  });
+  pad.appendChild(b);
+});
+function togglePad(){
+  const show=pad.style.display==="none";
+  pad.style.display=show?"flex":"none";
+  document.getElementById("padToggle").style.display=show?"none":"block";
+  if(show){ /* add close button once */
+    if(!pad.querySelector(".closer")){
+      const x=document.createElement("button");x.textContent="✕";x.className="closer";
+      x.addEventListener("mousedown",ev=>{ev.preventDefault();togglePad()});pad.appendChild(x);
+    }
+  }
+}
+/* drag the pad */
+(function(){
+  const h=pad.querySelector(".drag");let sx,sy,ox,oy,drag=false;
+  h.addEventListener("mousedown",e=>{drag=true;sx=e.clientX;sy=e.clientY;const r=pad.getBoundingClientRect();ox=r.left;oy=r.top;
+    pad.style.right="auto";pad.style.bottom="auto";e.preventDefault()});
+  document.addEventListener("mousemove",e=>{if(!drag)return;pad.style.left=(ox+e.clientX-sx)+"px";pad.style.top=(oy+e.clientY-sy)+"px"});
+  document.addEventListener("mouseup",()=>drag=false);
+})();
+</script>
+   <script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {strict:true});</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+window.BBA_HOOKED=true;
+window.addEventListener("load",function(){
+  if(!window.BBAMeter||typeof window.checkAll!=="function")return;
+  var items=function(){return Array.prototype.filter.call(document.querySelectorAll(".item"),function(it){return it.dataset.type==="mcq"||it.dataset.type==="text";});};
+  var answered=function(){return items().filter(function(it){ if(it.dataset.type==="mcq")return !!it.querySelector("input[type=radio]:checked"); var i=it.querySelector("input,textarea"); return !!(i&&i.value.trim());}).length;};
+  var last=null, show=function(rec){ var n=items().length; if(n) BBAMeter.set(answered(), last, n, {record:!!rec}); };
+  var orig=window.checkAll;
+  window.checkAll=function(){ var r=orig.apply(this,arguments); try{ if(window._score){ last=window._score.score; show(true);} }catch(e){} return r; };
+  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(e.target.closest&&e.target.closest(".item")) show(false); }); });
+  show(false);
+});
+</script>
+</body>
+</html>

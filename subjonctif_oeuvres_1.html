@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratique du subjonctif — La Haine &amp; L'Étranger · partie 1</title>
+<style>
+  :root{
+    --ink:#1a2733; --paper:#ffffff; --bg:#eef2f6;
+    --accent:#00546b; --accent2:#8a1538; --ok:#1e7b45; --warn:#b06f00; --bad:#a12727;
+    --line:#c9d4dd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.55;
+       color:var(--ink);background:var(--bg);padding:24px 16px 120px}
+  .wrap{max-width:880px;margin:0 auto;background:var(--paper);border:1px solid var(--line);
+        border-radius:8px;padding:28px 32px}
+  header{border-bottom:3px solid var(--accent);padding-bottom:12px;margin-bottom:18px}
+  h1{font-size:1.6em;color:var(--accent)}
+  .meta{color:#5a6a78;font-style:italic;margin-top:4px}
+  h2{font-size:1.25em;color:var(--accent);margin:28px 0 8px;border-left:5px solid var(--accent);padding-left:10px}
+  h2 .pts{font-size:.75em;color:#5a6a78;font-weight:normal}
+  .consigne{background:#f2f7fa;border-left:4px solid var(--accent);padding:10px 14px;margin:8px 0 14px;border-radius:0 6px 6px 0}
+  .name-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+  .name-row input{padding:9px 12px;font-size:1em;border:2px solid var(--accent);border-radius:6px;width:280px;font-family:inherit}
+  .item{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px}
+  .item p.q{margin-bottom:8px}
+  .item input[type=text],.item textarea{width:100%;padding:8px 10px;font-size:1em;font-family:inherit;
+      border:1.5px solid var(--line);border-radius:5px;margin-top:4px}
+  .item textarea{min-height:90px;resize:vertical}
+  .opts label{display:block;padding:7px 10px;margin:5px 0;border:1.5px solid var(--line);border-radius:5px;cursor:pointer}
+  .opts label:hover{background:#f2f7fa}
+  details.aide{margin:8px 0 2px}
+  details.aide summary{cursor:pointer;color:var(--warn);font-weight:bold}
+  details.aide div{background:#fff8ec;border-left:4px solid var(--warn);padding:8px 12px;margin-top:6px;border-radius:0 6px 6px 0}
+  .fb{display:none;margin-top:8px;padding:9px 12px;border-radius:6px;font-size:.95em}
+  .fb.ok{display:block;background:#e9f5ee;border-left:4px solid var(--ok);color:var(--ok)}
+  .fb.almost{display:block;background:#fff8ec;border-left:4px solid var(--warn);color:var(--warn)}
+  .fb.bad{display:block;background:#fbeeee;border-left:4px solid var(--bad);color:var(--bad)}
+  .stretch{border:2px dashed var(--accent2);border-radius:8px;padding:16px;margin:26px 0;background:#fdf7f9}
+  .stretch h2{color:var(--accent2);border-left-color:var(--accent2)}
+  .btn{background:var(--accent);color:#fff;border:none;padding:11px 20px;font-size:1em;font-family:inherit;
+       border-radius:6px;cursor:pointer;margin:6px 6px 6px 0}
+  .btn:hover{filter:brightness(1.15)}
+  .btn.dl{background:var(--ok)}
+  .btn.second{background:#5a6a78}
+  .score-banner{display:none;margin:18px 0;padding:14px;border-radius:8px;background:#f2f7fa;
+       border:2px solid var(--accent);font-size:1.15em;font-weight:bold;color:var(--accent)}
+  /* ---------- Floating accent pad ---------- */
+  #accentPad{position:fixed;bottom:18px;right:18px;background:#fff;border:2px solid var(--accent);
+       border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:10px;z-index:1000;
+       display:flex;flex-wrap:wrap;gap:5px;max-width:340px;user-select:none}
+  #accentPad .drag{width:100%;cursor:move;font-size:.8em;color:#5a6a78;text-align:center;padding-bottom:4px}
+  #accentPad button{font-size:1.05em;font-family:inherit;min-width:34px;padding:6px 4px;border:1px solid var(--line);
+       border-radius:5px;background:#f2f7fa;cursor:pointer}
+  #accentPad button:hover{background:var(--accent);color:#fff}
+  #accentPad .maj{font-size:.8em;background:#e6e9ec}
+  #padToggle{position:fixed;bottom:18px;right:18px;z-index:999;background:var(--accent);color:#fff;
+       border:none;border-radius:50px;padding:12px 18px;font-size:1em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  @media print{#accentPad,#padToggle{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Pratique du subjonctif — La Haine &amp; L'Étranger · partie 1</h1>
+    <p class="meta">A-Level French (Edexcel) · La Haine (Kassovitz) &amp; L'Étranger (Camus) · Durée conseillée : 10 min</p>
+  </header>
+
+  <div class="name-row">
+    <label for="studentName"><strong>Votre nom :</strong></label>
+    <input type="text" id="studentName" placeholder="Prénom NOM" maxlength="60">
+  </div>
+
+  <div class="consigne"><strong>Consignes :</strong> Cet atelier vous entraîne à maîtriser le subjonctif (présent et passé) à travers des phrases portant sur <em>La Haine</em> et <em>L'Étranger</em> — un point grammatical essentiel pour obtenir les meilleures notes à l'écrit A-Level. Lisez le rappel, puis complétez chaque exercice et cliquez sur « Vérifier ».</div>
+
+  <!-- ============ RAPPEL : déclencheurs ============ -->
+  <h2>Rappel · Les déclencheurs du subjonctif</h2>
+<div class="consigne">
+<strong>Rappel — quand utiliser le subjonctif ?</strong> Le subjonctif s'emploie après certains déclencheurs qui expriment la volonté, le doute, le sentiment ou certaines conjonctions. Il exprime un fait envisagé, souhaité ou incertain — pas un fait constaté.
+<ul style="margin:10px 0 0 20px">
+<li><strong>Volonté / obligation :</strong> il faut que, il est nécessaire que, vouloir que, exiger que</li>
+<li><strong>Sentiment :</strong> il est regrettable/dommage que, avoir peur que, être content(e) que</li>
+<li><strong>Doute / possibilité :</strong> il est possible que, il semble que, douter que, il est peu probable que</li>
+<li><strong>Jugement :</strong> il est essentiel/important/normal que, il vaut mieux que</li>
+<li><strong>Conjonctions :</strong> bien que, quoique, pour que, afin que, avant que, à moins que, jusqu'à ce que, sans que</li>
+</ul>
+Attention : <strong>après que</strong> se construit avec l'<strong>indicatif</strong> (et non le subjonctif), contrairement à <strong>avant que</strong>.
+</div>
+
+  <!-- ============ EXERCICE 1 : conjugaison en contexte ============ -->
+  <h2>Exercice 1 · Conjuguez au subjonctif présent <span class="pts">(14 points)</span></h2>
+  <div class="consigne">Complétez chaque phrase avec la forme correcte du subjonctif présent du verbe entre parenthèses. Ces phrases portent sur <em>La Haine</em> et <em>L'Étranger</em>.</div>
+
+  <div class="item" data-type="text" data-a="dmV1aWxsZQ==" data-exp="wqsgVm91bG9pciDCuyBhdSBzdWJqb25jdGlmIDogcXVlIGplIHZldWlsbGUsIHF1J2lsL2VsbGUgdmV1aWxsZSAocmFkaWNhbCBpcnLDqWd1bGllciB2ZXVpbGwtKS4=">
+    <p class="q">1. Bien que Vinz (vouloir) se venger de la police, Hubert essaie de le raisonner.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Radical irrégulier : veuill-</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="Y29tcHJlbm5l" data-exp="wqsgQ29tcHJlbmRyZSDCuyBzdWl0IGxlIG1vZMOobGUgZGUgwqsgcHJlbmRyZSDCuyA6IHJhZGljYWwgZGVzIGlscyBhdSBwcsOpc2VudCAoaWxzIGNvbXByZW5uZW50KSDihpIgY29tcHJlbm5lLg==">
+    <p class="q">2. Il est possible que Meursault (comprendre) trop tard la gravité de son geste.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Partez de la forme « ils comprennent ».</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="cmVuZGU=" data-exp="VmVyYmUgcsOpZ3VsaWVyIGVuIC1yZSA6IHJhZGljYWwgwqsgcmVuZC0gwrsgKGlscyByZW5kZW50KSArIHRlcm1pbmFpc29uIC1lLg==">
+    <p class="q">3. Il faut que la police (rendre) compte de la mort d'Abdel.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="ZXhwcmltZW50" data-exp="VmVyYmUgcsOpZ3VsaWVyIGVuIC1lciA6IHJhZGljYWwgwqsgZXhwcmltZW50LSDCuyAoaWxzIGV4cHJpbWVudCkgKyB0ZXJtaW5haXNvbiAtZW50Lg==">
+    <p class="q">4. Il est essentiel que les jeunes de la cité (exprimer) leur colère autrement que par la violence.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="ZXNzYWllfGVzc2F5ZQ==" data-exp="wqsgRXNzYXllciDCuyA6IHJhZGljYWwgZGVzIGlscyAoaWxzIGVzc2FpZW50L2Vzc2F5ZW50KSDihpIgZXNzYWllIG91IGVzc2F5ZSwgbGVzIGRldXggZm9ybWVzIHNvbnQgYWNjZXB0w6llcy4=">
+    <p class="q">5. Bien que Saïd (essayer) de calmer Vinz, la tension monte.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="cmVqZXR0ZQ==" data-exp="wqsgUmVqZXRlciDCuyBkb3VibGUgbGUgdCBhdSBzaW5ndWxpZXIgZXQgw6AgbGEgM2UgcGVyc29ubmUgZHUgcGx1cmllbCA6IHF1ZSBqZS9pbCByZWpldHRlLg==">
+    <p class="q">6. Il est regrettable que la société (rejeter) les habitants des banlieues.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="bmFpc3Nl" data-exp="wqsgTmHDrnRyZSDCuyA6IHJhZGljYWwgZGVzIGlscyAoaWxzIG5haXNzZW50KSDihpIgbmFpc3NlLg==">
+    <p class="q">7. Pour que le dialogue (naître) entre la police et les jeunes, il faut une vraie volonté politique.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="Y2hhbmdl" data-exp="VmVyYmUgcsOpZ3VsaWVyIGVuIC1lciA6IHJhZGljYWwgwqsgY2hhbmctIMK7IChpbHMgY2hhbmdlbnQpICsgLWUu">
+    <p class="q">8. Il est peu probable que la situation (changer) du jour au lendemain.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="ZMOpZmVuZGU=" data-exp="VmVyYmUgcsOpZ3VsaWVyIGVuIC1yZSA6IHJhZGljYWwgwqsgZMOpZmVuZC0gwrsgKGlscyBkw6lmZW5kZW50KSArIC1lLg==">
+    <p class="q">9. Quoique l'avocat (défendre) Meursault avec sérieux, le procès tourne autour de son absence d'émotion.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="anVnZQ==" data-exp="VmVyYmUgcsOpZ3VsaWVyIGVuIC1lciA6IHJhZGljYWwgwqsganVnLSDCuyAoaWxzIGp1Z2VudCkgKyAtZS4=">
+    <p class="q">10. Il semble que la société (juger) Meursault non pour son crime, mais pour son indifférence.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="cmV2aWVubmU=" data-exp="wqsgUmV2ZW5pciDCuyBzdWl0IGxlIG1vZMOobGUgZGUgwqsgdmVuaXIgwrsgOiByYWRpY2FsIGlycsOpZ3VsaWVyIMKrIHJldmllbm4tIMK7IChpbHMgcmV2aWVubmVudCkg4oaSIHJldmllbm5lLg==">
+    <p class="q">11. Hubert veut que Vinz se débarrasse du revolver avant que la police ne (revenir) dans la cité.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <details class="aide"><summary>Indice</summary><div>Même famille que « venir ».</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="Z3JhbmRpc3Nl" data-exp="VmVyYmUgZW4gLWlyIHR5cGUgwqsgZmluaXIgwrsgOiByYWRpY2FsIGRlcyBpbHMgKGlscyBncmFuZGlzc2VudCkg4oaSIGdyYW5kaXNzZS4=">
+    <p class="q">12. Il est dommage que la haine (grandir) plus vite que l'espoir dans cette cité.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="aW50ZXJ2aWVubmU=" data-exp="wqsgSW50ZXJ2ZW5pciDCuyBzdWl0IGxlIG1vZMOobGUgZGUgwqsgdmVuaXIgwrsgOiByYWRpY2FsIGlycsOpZ3VsaWVyIMKrIGludGVydmllbm4tIMK7IOKGkiBpbnRlcnZpZW5uZS4=">
+    <p class="q">13. À moins que quelqu'un (intervenir) rapidement, l'engrenage de la violence continuera.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="csOpZmzDqWNoaXNzZQ==" data-exp="VmVyYmUgZW4gLWlyIHR5cGUgwqsgZmluaXIgwrsgOiByYWRpY2FsIGRlcyBpbHMgKGlscyByw6lmbMOpY2hpc3NlbnQpIOKGkiByw6lmbMOpY2hpc3NlLg==">
+    <p class="q">14. Il est nécessaire que le lecteur (réfléchir) au sens de l'absurde chez Camus.</p>
+    <input type="text" autocomplete="off" spellcheck="false">
+    <div class="fb"></div>
+  </div>
+
+  <button class="btn" onclick="checkAll()">✔ Vérifier mes réponses</button>
+  <button class="btn second" onclick="resetAll()">↺ Recommencer</button>
+  <div class="score-banner" id="scoreBanner"></div>
+
+  <div class="stretch">
+    <h2>Défi A* — Pour aller plus loin</h2>
+    <div class="consigne">Rédigez <strong>trois phrases</strong> que vous pourriez utiliser dans une dissertation sur <em>La Haine</em> ou <em>L'Étranger</em>, en employant chacune un subjonctif différent (présent ou passé). Variez les déclencheurs (bien que, il est regrettable que, il se peut que, quoique…).</div>
+    <p><em>Amorces :</em> « Bien que Vinz…», « Il est regrettable que la société… », « Quoique Meursault…», « Il se peut que le lecteur… »</p>
+    <div class="item" data-type="free" data-min="35">
+      <textarea placeholder="Rédigez vos trois phrases ici (35 mots minimum au total)…"></textarea>
+      <div class="fb"></div>
+    </div>
+    <details class="aide"><summary>Voir un modèle de réponse (après avoir écrit le vôtre)</summary>
+      <div id="modelAnswer">Modèle : « Bien que Vinz veuille venger Abdel, Hubert parvient à le raisonner in extremis. Il est regrettable que la société ait laissé s'installer l'engrenage de violence qui touche les cités. Quoique Meursault soit conscient de la gravité de son crime, il refuse de feindre un remords qu'il ne ressent pas. »</div></details>
+  </div>
+
+  <button class="btn dl" onclick="downloadResults()">📥 Télécharger mes résultats</button>
+</div>
+
+<!-- ============ FLOATING ACCENT PAD ============ -->
+<button id="padToggle" onclick="togglePad()">é à ç — Accents</button>
+<div id="accentPad" style="display:none">
+  <div class="drag">⋮⋮ déplacer</div>
+</div>
+
+<script>
+/* ================= HOUSE ENGINE — do not weaken ================= */
+/* Answers are base64-encoded (UTF-8 safe) so they never sit in plain text next to the inputs. */
+function d(b){try{return decodeURIComponent(escape(atob(b)))}catch(e){return""}}
+function e64(s){return btoa(unescape(encodeURIComponent(s)))} /* helper for authoring */
+
+function norm(s){return (s||"").toLowerCase().replace(/['']/g,"'").replace(/\s+/g," ").trim()}
+function deacc(s){return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"")}
+
+/* tolerant text check: returns "ok" | "accents" | "bad" ; accepted = array */
+function judge(val, accepted){
+  const v=norm(val);
+  if(accepted.some(a=>norm(a)===v)) return "ok";
+  if(accepted.some(a=>deacc(a)===deacc(val))) return "accents";
+  return "bad";
+}
+
+let results=[]; /* {label, given, ok, expected} */
+
+function checkAll(){
+  results=[]; let score=0, max=0;
+  document.querySelectorAll(".item").forEach((it,idx)=>{
+    const type=it.dataset.type, fb=it.querySelector(".fb");
+    const label=(it.querySelector(".q")?it.querySelector(".q").textContent.trim():("Défi "+(idx+1))).slice(0,90);
+    if(type==="mcq"){
+      max++;
+      const sel=it.querySelector("input[type=radio]:checked");
+      const correct=d(it.dataset.a), exp=d(it.dataset.exp||"");
+      if(!sel){fb.className="fb bad";fb.textContent="⚠ Répondez à la question.";results.push({label,given:"—",ok:false});return}
+      if(sel.value===correct){score++;fb.className="fb ok";fb.textContent="✔ Correct. "+exp;
+        results.push({label,given:sel.parentElement.textContent.trim(),ok:true});}
+      else{fb.className="fb bad";fb.textContent="✘ Incorrect. "+exp;
+        results.push({label,given:sel.parentElement.textContent.trim(),ok:false});}
+    }
+    if(type==="text"){
+      max++;
+      const inp=it.querySelector("input,textarea");
+      const accepted=d(it.dataset.a).split("|"), exp=d(it.dataset.exp||"");
+      const r=judge(inp.value,accepted);
+      const v=norm(inp.value);
+      if(r!=="ok" && v && it.dataset.last!==v){ it.dataset.tries=(+it.dataset.tries||0)+1; it.dataset.last=v; }
+      const tries=+it.dataset.tries||0, aide=it.querySelector(".aide div");
+      if(!v){fb.className="fb";fb.textContent="";}
+      else if(r==="ok"){score++;fb.className="fb ok";fb.textContent="✔ Correct. "+exp;}
+      else if(tries<2 && r==="accents"){fb.className="fb almost";fb.textContent="≈ Almost: the right form, but check the accent, then click « Vérifier » again.";}
+      else if(tries<2){fb.className="fb almost";fb.textContent="✘ Not yet. "+(aide?"Indice : "+aide.textContent+" Then check again.":"Check the tense the brackets ask for and the stem of the verb (subjunctive present: ils form minus -ent, plus -e, -es, -e…); then check again.");}
+      else{fb.className="fb bad";fb.textContent="✘ Réponse : "+accepted[0]+". "+exp;}
+      results.push({label,given:inp.value||"—",ok:r==="ok"});
+    }
+    if(type==="free"){
+      const ta=it.querySelector("textarea"), min=parseInt(it.dataset.min||"40");
+      const words=(ta.value.trim().match(/\S+/g)||[]).length;
+      if(words===0){fb.className="fb";fb.textContent="";}
+      else if(words<min){fb.className="fb almost";fb.textContent="≈ "+words+" mots — visez au moins "+min+". Développez avec un connecteur (cependant, en revanche…).";}
+      else{
+        const t=" "+norm(ta.value)+" ";
+        const subj=["bien que","bien qu'","quoique","quoiqu'","il se peut que","il se peut qu'","il est regrettable que","il est regrettable qu'","il faut que","il faut qu'","pour que","pour qu'","à moins que","avant que","il est possible que","il est possible qu'","je doute que","je ne pense pas que","il est essentiel que","il est important que","il semble que","sans que","afin que"];
+        const ind=["il est indéniable que","il est certain que","il est évident que","je pense que","après que","il est clair que"];
+        const got=subj.filter(k=>t.includes(" "+k)), trap=ind.filter(k=>t.includes(" "+k));
+        fb.className=got.length>=3&&!trap.length?"fb ok":"fb almost";
+        fb.textContent="✔ "+words+" words. Subjunctive triggers found: "+(got.length?got.join(", "):"none")+(got.length<3?". Aim for three different ones.":".")+(trap.length?" Careful: « "+trap.join(" », « ")+" » expresses certainty and takes the indicative, not the subjunctive.":"")+" Compare with the model, then improve one sentence.";}
+      results.push({label,given:ta.value||"—",ok:words>=min});
+    }
+  });
+  const b=document.getElementById("scoreBanner");
+  b.style.display="block";
+  const pct=max?Math.round(100*score/max):0;
+  b.textContent="Score : "+score+" / "+max+" ("+pct+" %) — "+(pct>=80?"Excellent !":pct>=60?"Bien — corrigez les points signalés.":"Relisez les indices et réessayez.");
+  window._score={score,max};
+}
+
+function resetAll(){
+  document.querySelectorAll(".item input[type=text], .item textarea").forEach(i=>i.value="");
+  document.querySelectorAll(".item input[type=radio]").forEach(r=>r.checked=false);
+  document.querySelectorAll(".fb").forEach(f=>{f.className="fb";f.textContent=""});
+  document.getElementById("scoreBanner").style.display="none";
+  results=[];window._score=null;window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function downloadResults(){
+  const name=document.getElementById("studentName").value.trim();
+  if(!window._score) checkAll();
+  let txt="RÉSULTATS — "+document.title+"\n";
+  txt+="Élève : "+(name||"(sans nom)")+"\nDate : "+new Date().toLocaleString("fr-FR")+"\n";
+  txt+="Score : "+window._score.score+" / "+window._score.max+"\n";
+  txt+="".padEnd(60,"=")+"\n\n";
+  results.forEach((r,i)=>{txt+=(i+1)+". "+r.label+"\n   Réponse : "+r.given+"\n   "+(r.ok?"✔ correct":"✘ à revoir")+"\n\n";});
+  const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=(document.title.split("—")[0].trim()||"resultats").replace(/\s+/g,"_")+"_"+(name||"sans_nom").replace(/\s+/g,"_")+".txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Accent pad ---------- */
+const CHARS=["é","è","ê","ë","à","â","î","ï","ô","ù","û","ü","ç","œ","æ","«","»","'","É","È","À","Ç","Œ"];
+let lastField=null;
+document.addEventListener("focusin",e=>{
+  if(e.target.matches("input[type=text],textarea") && e.target.id!=="studentName") lastField=e.target;
+  if(e.target.id==="studentName") lastField=e.target;
+});
+const pad=document.getElementById("accentPad");
+CHARS.forEach(c=>{
+  const b=document.createElement("button");
+  b.textContent=c; if(c===c.toUpperCase()&&c.toLowerCase()!==c) b.className="maj";
+  b.addEventListener("mousedown",ev=>{
+    ev.preventDefault(); /* keep focus in the field */
+    if(!lastField) return;
+    const s=lastField.selectionStart??lastField.value.length, t=lastField.selectionEnd??s;
+    lastField.value=lastField.value.slice(0,s)+c+lastField.value.slice(t);
+    lastField.selectionStart=lastField.selectionEnd=s+c.length;
+    lastField.focus();
+  });
+  pad.appendChild(b);
+});
+function togglePad(){
+  const show=pad.style.display==="none";
+  pad.style.display=show?"flex":"none";
+  document.getElementById("padToggle").style.display=show?"none":"block";
+  if(show){ /* add close button once */
+    if(!pad.querySelector(".closer")){
+      const x=document.createElement("button");x.textContent="✕";x.className="closer";
+      x.addEventListener("mousedown",ev=>{ev.preventDefault();togglePad()});pad.appendChild(x);
+    }
+  }
+}
+/* drag the pad */
+(function(){
+  const h=pad.querySelector(".drag");let sx,sy,ox,oy,drag=false;
+  h.addEventListener("mousedown",e=>{drag=true;sx=e.clientX;sy=e.clientY;const r=pad.getBoundingClientRect();ox=r.left;oy=r.top;
+    pad.style.right="auto";pad.style.bottom="auto";e.preventDefault()});
+  document.addEventListener("mousemove",e=>{if(!drag)return;pad.style.left=(ox+e.clientX-sx)+"px";pad.style.top=(oy+e.clientY-sy)+"px"});
+  document.addEventListener("mouseup",()=>drag=false);
+})();
+</script>
+   <script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {strict:true});</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+window.BBA_HOOKED=true;
+window.addEventListener("load",function(){
+  if(!window.BBAMeter||typeof window.checkAll!=="function")return;
+  var items=function(){return Array.prototype.filter.call(document.querySelectorAll(".item"),function(it){return it.dataset.type==="mcq"||it.dataset.type==="text";});};
+  var answered=function(){return items().filter(function(it){ if(it.dataset.type==="mcq")return !!it.querySelector("input[type=radio]:checked"); var i=it.querySelector("input,textarea"); return !!(i&&i.value.trim());}).length;};
+  var last=null, show=function(rec){ var n=items().length; if(n) BBAMeter.set(answered(), last, n, {record:!!rec}); };
+  var orig=window.checkAll;
+  window.checkAll=function(){ var r=orig.apply(this,arguments); try{ if(window._score){ last=window._score.score; show(true);} }catch(e){} return r; };
+  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(e.target.closest&&e.target.closest(".item")) show(false); }); });
+  show(false);
+});
+</script>
+</body>
+</html>

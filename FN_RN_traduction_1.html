@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Du FN au RN — traduction 1972–1999 · partie 1</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaecef;
+        }
+        
+        .exercise-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .english-text {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .translation-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            background-color: #fafbfc;
+            transition: all 0.3s ease;
+        }
+        
+        .translation-section.active {
+            border-color: #3498db;
+            background-color: #edf7ff;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-number {
+            background-color: #3498db;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .english-sentence {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 1px solid #d1d5da;
+            border-radius: 6px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .check-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .check-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .mark-scheme {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none;
+            border-left: 4px solid #6c757d;
+        }
+        
+        .mark-scheme h4 {
+            margin-top: 0;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .accepted {
+            color: #28a745;
+            margin-bottom: 8px;
+        }
+        
+        .rejected {
+            color: #dc3545;
+            margin-bottom: 8px;
+        }
+        
+        .toggle-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .toggle-btn:hover {
+            background-color: #5a6268;
+        }
+        
+        .section-score {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .correct .section-score {
+            color: #28a745;
+        }
+        
+        .incorrect .section-score {
+            color: #dc3545;
+        }
+        
+        .score-display {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        /* Floating Accent Keyboard Styles */
+        #accent-keyboard {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            padding: 15px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 1px solid #e1e4e8;
+            max-width: 300px;
+        }
+        
+        .keyboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eaecef;
+        }
+        
+        .keyboard-title {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+        
+        .close-keyboard {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #6c757d;
+        }
+        
+        .accent-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        
+        .accent-btn {
+            padding: 8px 5px;
+            background-color: #f8f9fa;
+            border: 1px solid #d1d5da;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .accent-btn:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .accent-btn:active {
+            background-color: #dee2e6;
+            transform: translateY(0);
+        }
+        
+        .keyboard-instructions {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .show-keyboard-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .show-keyboard-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            #accent-keyboard {
+                max-width: 280px;
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .accent-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Du FN au RN — traduction 1972–1999 · partie 1</h1>
+        <p>Translate three short texts on the history of the Front national / Rassemblement national, sentence by sentence. Original texts, facts checked to July 2026</p>
+    </header>
+    
+    <div class="score-display">
+        Total Score: <span id="total-score">0</span>/9
+    </div>
+    
+    <button class="show-keyboard-btn" id="show-keyboard-btn">é</button>
+    
+    <div id="accent-keyboard" style="display: none;">
+        <div class="keyboard-header">
+            <div class="keyboard-title">French Accents</div>
+            <button class="close-keyboard" id="close-keyboard">×</button>
+        </div>
+        <div class="accent-buttons">
+            <button class="accent-btn" data-accent="à">à</button>
+            <button class="accent-btn" data-accent="â">â</button>
+            <button class="accent-btn" data-accent="ç">ç</button>
+            <button class="accent-btn" data-accent="è">è</button>
+            <button class="accent-btn" data-accent="é">é</button>
+            <button class="accent-btn" data-accent="ê">ê</button>
+            <button class="accent-btn" data-accent="ë">ë</button>
+            <button class="accent-btn" data-accent="î">î</button>
+            <button class="accent-btn" data-accent="ï">ï</button>
+            <button class="accent-btn" data-accent="ô">ô</button>
+            <button class="accent-btn" data-accent="ù">ù</button>
+            <button class="accent-btn" data-accent="û">û</button>
+            <button class="accent-btn" data-accent="ü">ü</button>
+            <button class="accent-btn" data-accent="œ">œ</button>
+            <button class="accent-btn" data-accent="«">«</button>
+            <button class="accent-btn" data-accent="»">»</button>
+        </div>
+        <div class="keyboard-instructions">
+            Click an accent, then click in a text area to insert
+        </div>
+    </div>
+
+    <!-- EXERCISE 1 -->
+    <div class="exercise-container" id="exercise-1">
+        <h2>Exercise 1: A party on the margins (1972–1999) · partie 1</h2>
+        
+        <div class="english-text">
+            <h3>English text (9 sentences):</h3>
+            <p>The National Front was founded in October 1972 on the initiative of a far-right movement. Jean-Marie Le Pen took over its leadership. At first, the party had very little success: in 1974, Le Pen won only 0.75% of the vote. The breakthrough came in the mid-1980s. In 1984, the FN won more than 10% at the European elections and, two years later, 35 FN deputies entered the Assembly thanks to proportional representation.</p>
+        </div>
+        
+        <div id="translation-sections-1">
+            <!-- Sections will be dynamically generated by JavaScript -->
+        </div>
+    </div>
+
+    
+
+    
+
+    <script>
+        // Complete mark scheme data for all three texts
+        const markSchemes = {
+            text1: [
+                {"english": "The National Front was founded in October 1972", "mainTranslation": "Le Front national a été fondé en octobre 1972", "accepted": ["Le Front national fut fondé en octobre 1972", "Le FN a été fondé en octobre 1972", "Le Front national a été créé en octobre 1972"], "rejected": ["Le Front national était fondé", "Le Front national a fondé"]},
+                {"english": "on the initiative of a far-right movement.", "mainTranslation": "à l'initiative d'un mouvement d'extrême droite", "accepted": ["sur l'initiative d'un mouvement d'extrême droite", "à l'initiative d'un mouvement d'extrême-droite"], "rejected": ["par l'initiative", "d'un mouvement de droite extrême"]},
+                {"english": "Jean-Marie Le Pen took over its leadership.", "mainTranslation": "Jean-Marie Le Pen en a pris la présidence", "accepted": ["Jean-Marie Le Pen en prit la présidence", "Jean-Marie Le Pen en a pris la tête", "Jean-Marie Le Pen a pris la tête du parti"], "rejected": ["Jean-Marie Le Pen a pris son leadership"]},
+                {"english": "At first, the party had very little success:", "mainTranslation": "Au début, le parti a eu très peu de succès", "accepted": ["Au départ, le parti a eu très peu de succès", "Au début, le parti n'a eu que très peu de succès"], "rejected": ["Au début, le parti avait très petit succès"]},
+                {"english": "in 1974, Le Pen won only 0.75% of the vote.", "mainTranslation": "en 1974, Le Pen n'a obtenu que 0,75 % des voix", "accepted": ["en 1974, Le Pen n'a obtenu que 0,75% des voix", "en 1974, Le Pen n'a recueilli que 0,75 % des voix", "en 1974, Le Pen a seulement obtenu 0,75 % des voix"], "rejected": ["0.75 %", "des votes seulement"]},
+                {"english": "The breakthrough came in the mid-1980s.", "mainTranslation": "La percée est arrivée au milieu des années 1980", "accepted": ["La percée est venue au milieu des années 1980", "La percée a eu lieu au milieu des années 1980"], "rejected": ["dans le milieu des années 1980s"]},
+                {"english": "In 1984, the FN won more than 10% at the European elections", "mainTranslation": "En 1984, le FN a obtenu plus de 10 % aux élections européennes", "accepted": ["En 1984, le FN a obtenu plus de 10% aux élections européennes", "En 1984, le FN a dépassé 10 % aux élections européennes", "En 1984, le FN a obtenu plus de 10 % aux européennes"], "rejected": ["plus que 10 %", "les élections européens"]},
+                {"english": "and, two years later, 35 FN deputies entered the Assembly", "mainTranslation": "et, deux ans plus tard, 35 députés FN sont entrés à l'Assemblée", "accepted": ["et deux ans plus tard 35 députés du FN sont entrés à l'Assemblée", "et, deux ans après, 35 députés FN sont entrés à l'Assemblée"], "rejected": ["ont entré à l'Assemblée", "35 députés sont entrés dans l'Assemblée deux ans tard"]},
+                {"english": "thanks to proportional representation.", "mainTranslation": "grâce à la proportionnelle", "accepted": ["grâce au scrutin proportionnel", "grâce à la représentation proportionnelle"], "rejected": ["merci à la proportionnelle"]}
+            ],
+            text2: [
+                {"english": "On 21 April 2002, Jean-Marie Le Pen caused a shock", "mainTranslation": "Le 21 avril 2002, Jean-Marie Le Pen a provoqué un choc", "accepted": ["Le 21 avril 2002, Jean-Marie Le Pen a créé la surprise", "Le 21 avril 2002, Jean-Marie Le Pen provoqua un choc"], "rejected": ["Sur le 21 avril 2002", "a causé un choc"]},
+                {"english": "by qualifying for the second round of the presidential election.", "mainTranslation": "en se qualifiant pour le second tour de l'élection présidentielle", "accepted": ["en se qualifiant pour le deuxième tour de l'élection présidentielle", "en se qualifiant pour le second tour de la présidentielle"], "rejected": ["par se qualifier", "en qualifiant pour"]},
+                {"english": "Hundreds of thousands of people demonstrated against him", "mainTranslation": "Des centaines de milliers de personnes ont manifesté contre lui", "accepted": ["Des centaines de milliers de gens ont manifesté contre lui", "Des centaines de milliers de personnes manifestèrent contre lui"], "rejected": ["Centaines de milliers de personnes ont démontré"]},
+                {"english": "and Jacques Chirac was re-elected with more than 82% of the vote.", "mainTranslation": "et Jacques Chirac a été réélu avec plus de 82 % des voix", "accepted": ["et Jacques Chirac a été réélu avec plus de 82% des voix", "et Jacques Chirac fut réélu avec plus de 82 % des voix"], "rejected": ["plus que 82 %", "a réélu"]},
+                {"english": "In 2011, his daughter Marine succeeded him", "mainTranslation": "En 2011, sa fille Marine lui a succédé", "accepted": ["En 2011, sa fille Marine lui succéda", "En 2011, sa fille Marine Le Pen lui a succédé"], "rejected": ["l'a succédé", "a succédé lui"]},
+                {"english": "and set out to make the party more respectable.", "mainTranslation": "et a entrepris de rendre le parti plus respectable", "accepted": ["et s'est donné pour but de rendre le parti plus respectable", "et a cherché à rendre le parti plus respectable"], "rejected": ["faire le parti plus respectable"]},
+                {"english": "This strategy is called « dédiabolisation ».", "mainTranslation": "Cette stratégie s'appelle la « dédiabolisation »", "accepted": ["On appelle cette stratégie la « dédiabolisation »", "Cette stratégie est appelée la « dédiabolisation »", "Cette stratégie s'appelle la dédiabolisation"], "rejected": ["Cette stratégie est nommée dédiabolisation"]},
+                {"english": "She talked more about purchasing power", "mainTranslation": "Elle a parlé davantage du pouvoir d'achat", "accepted": ["Elle a parlé plus du pouvoir d'achat", "Elle parlait davantage du pouvoir d'achat", "Elle parlait plus du pouvoir d'achat"], "rejected": ["Elle a parlé plus sur le pouvoir d'achat"]},
+                {"english": "and social protection,", "mainTranslation": "et de la protection sociale", "accepted": ["et de protection sociale"], "rejected": ["et la protection sociale"]},
+                {"english": "while keeping « national priority » at the heart of the programme.", "mainTranslation": "tout en gardant la « priorité nationale » au cœur du programme", "accepted": ["tout en gardant la priorité nationale au cœur du programme", "tout en conservant la « priorité nationale » au cœur du programme"], "rejected": ["pendant gardant", "au cœur du programme pendant que"]},
+                {"english": "In 2015, she even expelled her own father", "mainTranslation": "En 2015, elle est même allée jusqu'à exclure son propre père", "accepted": ["En 2015, elle a même exclu son propre père", "En 2015, elle a même expulsé son propre père"], "rejected": ["son père propre"]},
+                {"english": "after new remarks about the Second World War.", "mainTranslation": "après de nouveaux propos sur la Seconde Guerre mondiale", "accepted": ["après de nouvelles déclarations sur la Seconde Guerre mondiale", "après de nouveaux propos sur la Deuxième Guerre mondiale"], "rejected": ["après nouvelles remarques"]},
+                {"english": "The FN came first in the 2014 European elections", "mainTranslation": "Le FN est arrivé en tête des élections européennes de 2014", "accepted": ["Le FN est arrivé premier aux élections européennes de 2014", "Le FN est arrivé en tête aux européennes de 2014"], "rejected": ["Le FN a venu premier"]},
+                {"english": "and in 2018 it changed its name", "mainTranslation": "et en 2018 il a changé de nom", "accepted": ["et, en 2018, il a changé de nom", "et en 2018 le parti a changé de nom"], "rejected": ["il a changé son nom"]},
+                {"english": "to become the Rassemblement national.", "mainTranslation": "pour devenir le Rassemblement national", "accepted": ["et est devenu le Rassemblement national"], "rejected": ["à devenir"]},
+                {"english": "Its opponents believe", "mainTranslation": "Ses adversaires estiment", "accepted": ["Ses adversaires pensent", "Ses opposants estiment", "Ses adversaires croient"], "rejected": ["Ses opposants croyent"]},
+                {"english": "that nothing has changed in substance;", "mainTranslation": "que rien n'a changé sur le fond", "accepted": ["que rien n'a changé au fond", "que rien n'a changé sur le fond"], "rejected": ["que rien a changé", "que rien n'a changé en substance"]},
+                {"english": "its supporters reply", "mainTranslation": "ses partisans répondent", "accepted": ["ses sympathisants répondent", "ses partisans rétorquent"], "rejected": ["ses supporteurs répliquent"]},
+                {"english": "that the party has simply become normal.", "mainTranslation": "que le parti s'est simplement normalisé", "accepted": ["que le parti est simplement devenu normal", "que le parti s'est tout simplement normalisé"], "rejected": ["que le parti a simplement devenu normal"]},
+                {"english": "The debate is far from over.", "mainTranslation": "Le débat est loin d'être terminé", "accepted": ["Le débat est loin d'être fini", "Le débat est loin d'être clos"], "rejected": ["Le débat est loin de fini"]}
+            ],
+            text3: [
+                {"english": "In 2022, Marine Le Pen won 41% of the vote", "mainTranslation": "En 2022, Marine Le Pen a obtenu 41 % des voix", "accepted": ["En 2022, Marine Le Pen a obtenu 41% des voix", "En 2022, Marine Le Pen a recueilli 41 % des voix"], "rejected": ["a gagné 41 % du vote"]},
+                {"english": "in the second round against Emmanuel Macron,", "mainTranslation": "au second tour face à Emmanuel Macron", "accepted": ["au second tour contre Emmanuel Macron", "au deuxième tour face à Emmanuel Macron"], "rejected": ["dans le second tour"]},
+                {"english": "and 89 RN deputies were elected.", "mainTranslation": "et 89 députés RN ont été élus", "accepted": ["et 89 députés du RN ont été élus", "et le RN a fait élire 89 députés"], "rejected": ["ont élu 89 députés", "89 députés RN étaient élus"]},
+                {"english": "Two years later, the list led by Jordan Bardella", "mainTranslation": "Deux ans plus tard, la liste menée par Jordan Bardella", "accepted": ["Deux ans plus tard, la liste conduite par Jordan Bardella", "Deux ans après, la liste menée par Jordan Bardella"], "rejected": ["la liste mené par"]},
+                {"english": "won the European elections with over 31% of the vote.", "mainTranslation": "a remporté les élections européennes avec plus de 31 % des voix", "accepted": ["a remporté les européennes avec plus de 31 % des voix", "a gagné les élections européennes avec plus de 31 % des voix", "a remporté les élections européennes avec plus de 31% des voix"], "rejected": ["plus que 31 %"]},
+                {"english": "That same evening,", "mainTranslation": "Le soir même", "accepted": ["Le même soir", "Ce soir-là"], "rejected": ["Ce même soir-ci"]},
+                {"english": "the President dissolved the National Assembly.", "mainTranslation": "le président a dissous l'Assemblée nationale", "accepted": ["le président de la République a dissous l'Assemblée nationale", "le président dissout l'Assemblée nationale"], "rejected": ["a dissolvé", "a dissoudu"]},
+                {"english": "The RN came first in the first round,", "mainTranslation": "Le RN est arrivé en tête au premier tour", "accepted": ["Le RN est arrivé premier au premier tour", "Le RN est arrivé en tête du premier tour"], "rejected": ["Le RN a arrivé"]},
+                {"english": "but other parties joined forces against it", "mainTranslation": "mais les autres partis se sont unis contre lui", "accepted": ["mais d'autres partis se sont alliés contre lui", "mais les autres partis ont uni leurs forces contre lui"], "rejected": ["ont joint forces"]},
+                {"english": "and it finished third.", "mainTranslation": "et il a fini troisième", "accepted": ["et il est arrivé troisième", "et il a terminé en troisième position", "et il a terminé troisième"], "rejected": ["et il a fini le troisième"]},
+                {"english": "Even so, it now has more than 120 deputies.", "mainTranslation": "Malgré tout, il compte désormais plus de 120 députés", "accepted": ["Malgré cela, il a désormais plus de 120 députés", "Il compte tout de même désormais plus de 120 députés", "Pourtant, il compte maintenant plus de 120 députés"], "rejected": ["Même si, il a"]},
+                {"english": "In March 2025, Marine Le Pen was convicted", "mainTranslation": "En mars 2025, Marine Le Pen a été condamnée", "accepted": ["En mars 2025, Marine Le Pen fut condamnée"], "rejected": ["a été condamné", "était condamnée"]},
+                {"english": "of embezzling European public funds", "mainTranslation": "pour détournement de fonds publics européens", "accepted": ["pour avoir détourné des fonds publics européens"], "rejected": ["pour détourner"]},
+                {"english": "and barred from standing for election with immediate effect.", "mainTranslation": "et déclarée inéligible avec effet immédiat", "accepted": ["et déclarée inéligible avec exécution immédiate", "et rendue inéligible avec effet immédiat"], "rejected": ["et déclaré inéligible"]},
+                {"english": "In July 2026, the appeal court confirmed her guilt", "mainTranslation": "En juillet 2026, la cour d'appel a confirmé sa culpabilité", "accepted": ["En juillet 2026, la cour d'appel confirma sa culpabilité"], "rejected": ["la cour d'appel a confirmé son culpabilité"]},
+                {"english": "but shortened her ban.", "mainTranslation": "mais a réduit son inéligibilité", "accepted": ["mais a réduit la durée de son inéligibilité", "mais a raccourci son inéligibilité"], "rejected": ["mais a écourté sa bannissement"]},
+                {"english": "She may therefore stand", "mainTranslation": "Elle peut donc se présenter", "accepted": ["Elle pourra donc se présenter", "Elle peut donc être candidate"], "rejected": ["Elle peut donc se tenir"]},
+                {"english": "in the 2027 presidential election.", "mainTranslation": "à l'élection présidentielle de 2027", "accepted": ["à la présidentielle de 2027"], "rejected": ["dans l'élection présidentielle"]},
+                {"english": "No one knows yet", "mainTranslation": "Personne ne sait encore", "accepted": ["Personne ne le sait encore", "On ne sait pas encore"], "rejected": ["Personne sait encore", "Aucun ne sait"]},
+                {"english": "whether the « republican front » will hold one more time.", "mainTranslation": "si le « front républicain » tiendra encore une fois", "accepted": ["si le front républicain tiendra encore une fois", "si le « front républicain » tiendra une fois de plus", "si le front républicain tiendra une fois de plus"], "rejected": ["si le front républicain tienne", "si le front républicain va tenir encore un temps"]}
+            ],
+        };
+
+        // Initialize all translation sections
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeExercise('text1', 'translation-sections-1');
+                                    
+            // Set up accent keyboard functionality
+            setupAccentKeyboard();
+            
+            // Set up active section tracking
+            setupActiveSectionTracking();
+        });
+
+        // Function to initialize an exercise
+        function initializeExercise(textId, containerId) {
+            const sectionsContainer = document.getElementById(containerId);
+            const markScheme = markSchemes[textId];
+            
+            markScheme.forEach((item, index) => {
+                const section = document.createElement('div');
+                section.className = 'translation-section';
+                section.id = `${textId}-section-${index + 1}`;
+                
+                section.innerHTML = `
+                    <div class="section-header">
+                        <div class="section-number">${index + 1}</div>
+                        <div class="section-score">0/1</div>
+                    </div>
+                    <div class="english-sentence">${item.english}</div>
+                    <textarea id="${textId}-translation-${index + 1}" placeholder="Enter your French translation here..."></textarea>
+                    <button class="check-btn" onclick="checkTranslation('${textId}', ${index})">Check Translation</button>
+                    <div id="${textId}-feedback-${index + 1}" class="feedback"></div>
+                    <button class="toggle-btn" onclick="toggleMarkScheme('${textId}', ${index})">Show Mark Scheme</button>
+                    <div id="${textId}-mark-scheme-${index + 1}" class="mark-scheme">
+                        <h4>Mark Scheme</h4>
+                        <p><strong>Main Translation:</strong> ${item.mainTranslation}</p>
+                        <p class="accepted"><strong>Accepted Elements:</strong> ${item.accepted.join('; ')}</p>
+                        <p class="rejected"><strong>Rejected Elements:</strong> ${item.rejected.join('; ')}</p>
+                    </div>
+                `;
+                
+                sectionsContainer.appendChild(section);
+            });
+        }
+
+        // Function to check a translation
+        function checkTranslation(textId, index) {
+            const userTranslation = document.getElementById(`${textId}-translation-${index + 1}`).value.trim();
+            const feedbackElement = document.getElementById(`${textId}-feedback-${index + 1}`);
+            const sectionElement = document.getElementById(`${textId}-section-${index + 1}`);
+            const sectionScoreElement = sectionElement.querySelector('.section-score');
+            
+            if (!userTranslation) {
+                feedbackElement.textContent = "Please enter a translation before checking.";
+                feedbackElement.className = "feedback incorrect";
+                feedbackElement.style.display = "block";
+                sectionScoreElement.textContent = "0/1";
+                sectionElement.classList.remove("correct", "incorrect");
+                sectionElement.classList.add("incorrect");
+                updateTotalScore();
+                return;
+            }
+            
+            const item = markSchemes[textId][index];
+            let isCorrect = false;
+            
+            // Check against main translation
+            if (normalizeText(userTranslation) === normalizeText(item.mainTranslation)) {
+                isCorrect = true;
+            }
+            
+            // Check against accepted elements
+            if (!isCorrect) {
+                for (const accepted of item.accepted) {
+                    if (normalizeText(userTranslation) === normalizeText(accepted)) {
+                        isCorrect = true;
+                        break;
+                    }
+                }
+            }
+            
+            // Display feedback
+            if (isCorrect) {
+                feedbackElement.textContent = "Correct! Your translation matches the mark scheme.";
+                feedbackElement.className = "feedback correct";
+                sectionScoreElement.textContent = "1/1";
+                sectionElement.classList.remove("correct", "incorrect");
+                sectionElement.classList.add("correct");
+            } else {
+                feedbackElement.textContent = "Your translation doesn't match the accepted options. Check the mark scheme for guidance.";
+                feedbackElement.className = "feedback incorrect";
+                sectionScoreElement.textContent = "0/1";
+                sectionElement.classList.remove("correct", "incorrect");
+                sectionElement.classList.add("incorrect");
+            }
+            
+            feedbackElement.style.display = "block";
+            updateTotalScore();
+        }
+        
+        // Function to normalize text for comparison
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, '')
+                .trim();
+        }
+        
+        // Function to toggle mark scheme visibility
+        function toggleMarkScheme(textId, index) {
+            const markSchemeElement = document.getElementById(`${textId}-mark-scheme-${index + 1}`);
+            const button = markSchemeElement.previousElementSibling;
+            
+            if (markSchemeElement.style.display === "block") {
+                markSchemeElement.style.display = "none";
+                button.textContent = "Show Mark Scheme";
+            } else {
+                markSchemeElement.style.display = "block";
+                button.textContent = "Hide Mark Scheme";
+            }
+        }
+        
+        // Function to update total score
+        function updateTotalScore() {
+            let totalScore = 0;
+            const sections = document.querySelectorAll('.translation-section');
+            
+            sections.forEach(section => {
+                const scoreText = section.querySelector('.section-score').textContent;
+                if (scoreText === "1/1") {
+                    totalScore++;
+                }
+            });
+            
+            document.getElementById('total-score').textContent = totalScore;
+        }
+        
+        // Function to set up the accent keyboard
+        function setupAccentKeyboard() {
+            const showKeyboardBtn = document.getElementById('show-keyboard-btn');
+            const closeKeyboardBtn = document.getElementById('close-keyboard');
+            const accentKeyboard = document.getElementById('accent-keyboard');
+            const accentButtons = document.querySelectorAll('.accent-btn');
+            
+            // Track the currently focused textarea
+            let activeTextarea = null;
+            
+            // Add focus event to all textareas
+            document.querySelectorAll('textarea').forEach(textarea => {
+                textarea.addEventListener('focus', function() {
+                    activeTextarea = this;
+                });
+            });
+            
+            // Show keyboard when button is clicked
+            showKeyboardBtn.addEventListener('click', function() {
+                accentKeyboard.style.display = 'block';
+                showKeyboardBtn.style.display = 'none';
+            });
+            
+            // Hide keyboard when close button is clicked
+            closeKeyboardBtn.addEventListener('click', function() {
+                accentKeyboard.style.display = 'none';
+                showKeyboardBtn.style.display = 'flex';
+            });
+            
+            // Add click event to all accent buttons
+            accentButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const accent = this.getAttribute('data-accent');
+                    insertAccent(accent);
+                });
+            });
+            
+            // Function to insert accent into focused textarea
+            function insertAccent(accent) {
+                if (activeTextarea) {
+                    const start = activeTextarea.selectionStart;
+                    const end = activeTextarea.selectionEnd;
+                    const text = activeTextarea.value;
+                    activeTextarea.value = text.substring(0, start) + accent + text.substring(end);
+                    activeTextarea.selectionStart = activeTextarea.selectionEnd = start + accent.length;
+                    activeTextarea.focus();
+                } else {
+                    // If no textarea is focused, focus on the first one
+                    const firstTextarea = document.querySelector('textarea');
+                    if (firstTextarea) {
+                        firstTextarea.focus();
+                        activeTextarea = firstTextarea;
+                        insertAccent(accent);
+                    }
+                }
+            }
+        }
+        
+        // Function to track active section for keyboard positioning
+        function setupActiveSectionTracking() {
+            const translationSections = document.querySelectorAll('.translation-section');
+            
+            // Create an Intersection Observer to track which section is active
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove active class from all sections
+                        translationSections.forEach(section => {
+                            section.classList.remove('active');
+                        });
+                        
+                        // Add active class to the current section
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            });
+            
+            // Observe each translation section
+            translationSections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+    </script>
+     <script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {strict:true});</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+window.BBA_HOOKED=true;
+window.addEventListener("load",function(){
+  if(!window.BBAMeter)return;
+  var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
+  function bbaFields(scope){
+    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
+    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
+      var t=(e.type||"").toLowerCase();
+      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
+      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
+      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
+      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
+      else list.push([e]);
+    });
+    return list;
+  }
+  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
+    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
+    if(e.tagName==="SELECT") return e.selectedIndex>0;
+    return !!String(e.value||"").trim(); }
+
+  var OKC=/(^|[\s_-])(correct|right|ok|bien|is-correct|success|good|acierto|juste|valid)([\s_-]|$)/i,
+      BADC=/(^|[\s_-])(incorrect|wrong|bad|error|mal|is-wrong|fallo|faux|invalid|almost|near|partial)([\s_-]|$)/i;
+  function green(el){ var cs=getComputedStyle(el), c=(cs.borderTopColor||"")+" "+(cs.backgroundColor||"");
+    var m=(cs.borderTopColor||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if(!m) return false;
+    var r=+m[1],g=+m[2],b=+m[3]; return g>120&&g>r+40&&g>b+10; }
+  function verdict(g){ var e=g[0], t=(e.type||"").toLowerCase(), nodes=[];
+    if(t==="radio"||t==="checkbox"){ var ch=g.filter(function(x){return x.checked;})[0]; if(!ch) return 0; nodes=[ch, ch.parentElement, ch.closest("label")]; }
+    else nodes=[e];
+    var ok=false,bad=false; nodes.forEach(function(n){ if(!n) return; var cl=n.className&&typeof n.className==="string"?n.className:""; if(BADC.test(cl)) bad=true; else if(OKC.test(cl)) ok=true; });
+    if(!ok&&!bad&&t!=="radio"&&t!=="checkbox"&&e.tagName!=="TEXTAREA"&&green(e)) ok=true;
+    return bad?-1:(ok?1:0); }
+  var marked=false, lastSig="", INIT=new Map(), CHECKED=false;
+  document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("button,input[type=button],input[type=submit],a.btn,.btn");
+    if(b&&!b.closest("#bba-kit")&&/v[ée]rifi|verifica|check|corrig|correg|comprob|valid|submit|soumet|[ée]valu|score|puntuaci|r[ée]sultat|resultado|terminer|finish/i.test(b.textContent||b.value||"")){ CHECKED=true; setTimeout(calc,400); } },true);
+  var RSEL=null||'[id*="score" i],[class*="score" i],[id*="result" i],[class*="result" i],[id*="puntu" i],[class*="puntu" i],[id*="acierto" i],[id*="total" i]';
+  function resultEls(){ return Array.prototype.filter.call(document.querySelectorAll(RSEL),function(e){ return !e.closest("#bba-kit,.bba-meter,.bba-strip,#bba-howto")&&!/(^|\s)bba-/.test(e.className||""); }); }
+  resultEls().forEach(function(e){ INIT.set(e,(e.textContent||"").replace(/\s+/g," ")); });
+  function pageMark(){ var best=null; resultEls().forEach(function(e){ if(best) return; var tx=(e.textContent||"").replace(/\s+/g," ");
+      if(tx.length>160||(tx===INIT.get(e)&&!CHECKED)) return; if(e.offsetParent===null&&getComputedStyle(e).position!=="fixed") return;
+      var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/); if(!m) return; var x=parseFloat(m[1].replace(",",".")), y=parseFloat(m[2].replace(",","."));
+      if(y>0&&x<=y) best={s:x,m:y}; }); return best; }
+  function calc(){ var L=bbaFields(null); if(!L.length) return;
+    var a=0,c=0,anyMark=false; L.forEach(function(g){ if(bbaFilled(g)) a++; var v=verdict(g); if(v){ anyMark=true; if(v>0) c++; } });
+    if(anyMark) marked=true;
+    var pm=pageMark(), sig=a+"/"+c+"/"+L.length+"/"+(pm?pm.s+"/"+pm.m:""); var rec=(sig!==lastSig); lastSig=sig;
+    if(pm){ BBAMeter.points(a, L.length, pm.s, pm.m, {record:rec&&a>0}); return; }
+    BBAMeter.set(a, marked?c:null, L.length, {record:rec&&a>0}); }
+  var t=null, sched=function(){ clearTimeout(t); t=setTimeout(calc,120); };
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var n=ms[i].target; if(n.closest&&n.closest("#bba-kit,.bba-meter")) continue; sched(); return; } })
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"],childList:true,characterData:true});
+  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) sched(); }); });
+  calc();
+});
+</script>
+</body>
+</html>
