@@ -226,7 +226,53 @@ body:not(.show-acc) .acc{display:none!important}
   .pb-st th{text-align:left;border-bottom:0.75pt solid #000;padding:2pt 4pt;font-size:7.2pt}
   .pb-st td{border-bottom:0.4pt solid #ccc;padding:1.5pt 4pt}
   .pb-st td.n,.pb-st th.n{text-align:right}
+  /* Dec 2026: compact one-page table */
+  body{padding:7mm 10mm;font-size:8.5pt}
+  header.site{padding:0 0 2pt;margin:0 0 3pt}
+  header.site .brand{font-size:12pt}
+  header.site .brand-sub{font-size:7pt}
+  #printHead{font-size:7.5pt;margin:2pt 0 4pt}
+  #printKey{display:none!important}
+  .sec-head{font-size:10.5pt;margin:5pt 0 2pt}
+  .section-label{margin:3pt 0 2pt;font-size:7.5pt}
+  .task-in,#results .hint{font-size:7pt;margin:1pt 0 2pt!important}
+  table.ov{font-size:8pt}
+  table.ov th{padding:1.5pt 4pt;font-size:6.8pt;line-height:1.1}
+  table.ov th small{font-size:6pt;line-height:1.05}
+  table.ov td{padding:1pt 4pt;line-height:1.15;white-space:nowrap}
+  table.ov td small{display:inline;margin-left:3pt;font-size:6.5pt}
+  table.ov td:last-child small{display:none}
+  button.who{padding:0;font-size:8pt}
+  /* Dec 2026: the information table takes page 1 on its own; the explanations follow on page 2 */
+  #printFine{display:block;break-before:page;page-break-before:always}
+  #printFine p{font-size:8pt;color:#333;margin:0 0 6pt}
+  #legendCard{break-before:page;page-break-before:always;margin-top:0}
+  #printFine:not(:empty) + #legendCard, #printFine:not(:empty) ~ #legendCard{break-before:auto;page-break-before:auto}
+  #results, header.site, #printHead{zoom:var(--pz,1)}
 }
+/* the same compact rules, applied on screen for a moment to measure the table before printing */
+body.pmeasure{padding:7mm 10mm;font-size:8.5pt}
+body.pmeasure header.site{padding:0 0 2pt;margin:0 0 3pt}
+body.pmeasure header.site .brand{font-size:12pt}
+body.pmeasure header.site .brand-sub{font-size:7pt}
+body.pmeasure #printHead{font-size:7.5pt;margin:2pt 0 4pt}
+body.pmeasure #printKey{display:none!important}
+body.pmeasure .sec-head{font-size:10.5pt;margin:5pt 0 2pt}
+body.pmeasure .section-label{margin:3pt 0 2pt;font-size:7.5pt}
+body.pmeasure .task-in,#results .hint{font-size:7pt;margin:1pt 0 2pt!important}
+body.pmeasure table.ov{font-size:8pt}
+body.pmeasure table.ov th{padding:1.5pt 4pt;font-size:6.8pt;line-height:1.1}
+body.pmeasure table.ov th small{font-size:6pt;line-height:1.05}
+body.pmeasure table.ov td{padding:1pt 4pt;line-height:1.15;white-space:nowrap}
+body.pmeasure table.ov td small{display:inline;margin-left:3pt;font-size:6.5pt}
+body.pmeasure table.ov td:last-child small{display:none}
+body.pmeasure button.who{padding:0;font-size:8pt}
+body.pmeasure main{max-width:none;width:277mm;padding:0}
+body.pmeasure .ov-wrap{overflow:visible}
+body.pmeasure table.ov th small{display:block}
+body.pmeasure #results details.detail,body.pmeasure #results details.sec-fold,body.pmeasure button.rm,body.pmeasure .acc{display:none!important}
+body.pmeasure table.ov th{position:static}
+
 </style>
 <script src="bba-progress.js"></script>
 <!-- This is the one dashboard for all four sites. The French catalogue sits
@@ -290,6 +336,7 @@ body:not(.show-acc) .acc{display:none!important}
   <div id="results"></div>
 
   <div id="printBreakdown" class="print-only"></div>
+  <div id="printFine" class="print-only"></div>
   <div class="card" id="legendCard" style="display:none">
     <h2>Reading the tables</h2>
     <p class="legend">
@@ -3096,12 +3143,32 @@ if (!roster.entries.length) showPane("paneSetup");
 $("#btnAllDocx").addEventListener("click", () => downloadProfiles(allProfileKeys()));
 $("#btnAdd").addEventListener("click", () => { if (roster.entries.length) showPane("paneOverview"); });
 
+
+/* ── Dec 2026: the information table fits one A4 page. Measure it with the print rules, scale if needed,
+      and send the explanations to page 2. ── */
+function fitPrint(){
+  try{
+    const key = document.getElementById("printKey"), fine = document.getElementById("printFine");
+    if (fine && key && !fine.textContent.trim()) fine.innerHTML = "<p>" + key.innerHTML + "</p>";
+    const root = document.documentElement; root.style.setProperty("--pz", "1");
+    document.body.classList.add("pmeasure");
+    const mm = 96/25.4;
+    const parts = [document.querySelector("header.site"), document.getElementById("printHead"), document.getElementById("results")];
+    let h = 0; parts.forEach(e => { if (e && e.offsetParent !== null){ const cs = getComputedStyle(e); h += e.getBoundingClientRect().height + parseFloat(cs.marginTop||0) + parseFloat(cs.marginBottom||0); } });
+    document.body.classList.remove("pmeasure");
+    const avail = (210 - 14) * mm * 0.96;         /* A4 landscape, 7 mm top and bottom, a little slack */
+    h *= 1.08;                                       /* print layout runs a little taller than the screen measure */
+    const z = h > avail ? Math.max(0.6, Math.floor(avail / h * 100) / 100) : 1;   /* below 60 % the print is too small to read: it runs on instead */
+    root.style.setProperty("--pz", String(z));
+  }catch(e){}
+}
+window.addEventListener("beforeprint", fitPrint); window.fitPrint = fitPrint;
 /* ── printing ── */
 $("#btnPrint").addEventListener("click", () => {
   const f = clsFilter === "mine" ? "my groups" : clsFilter ? "class " + clsFilter : "all classes";
   $("#printHead").textContent = "Class overview · " + f + " · printed " + new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"})
     + " · from the progress codes received. Names are first name and surname initial only.";
-  showPane("paneOverview"); window.print();
+  showPane("paneOverview"); fitPrint(); window.print();
 });
 window.addEventListener("beforeprint", () => {
   if (!$("#printHead").textContent){ const f = clsFilter ? (clsFilter === "mine" ? "my groups" : "class " + clsFilter) : "all classes";
