@@ -179,6 +179,9 @@ table.pf td:first-child{min-width:150px}
 table.pf td:nth-child(2) b{white-space:nowrap}
 @media(max-width:640px){.pf-kpis{grid-template-columns:1fr}}
 .print-only{display:none}
+body:not(.show-acc) .acc{display:none!important}
+#accToggle{font-size:.8rem;display:inline-flex;gap:6px;align-items:center;cursor:pointer;margin-left:14px;white-space:nowrap}
+@media print{.acc,#accToggle{display:none!important}}
 /* ── printing: the class overview only, one clean table per site ── */
 @page{size:A4 landscape;margin:0}
 @media print{
@@ -246,7 +249,8 @@ table.pf td:nth-child(2) b{white-space:nowrap}
       <div class="brand">Teacher dashboard <span>·</span> BBA</div>
       <div class="brand-sub">A-Level French 9FR0 &amp; Spanish 9SP0 · Sixth Form</div>
     </div>
-    <div class="roster-state" id="rosterState">roster empty</div>
+    <div style="margin-left:auto;text-align:right"><div class="roster-state" id="rosterState">roster empty</div>
+      <label id="accToggle" title="Accuracy (% correct) is hidden by default: mastered already means 80 % right. Switch it on to see it here and in the Excel export. It is never printed and never in the Word profiles."><input type="checkbox" id="accBox"> Show accuracy</label></div>
   </div>
 </header>
 
@@ -678,6 +682,33 @@ const fmtDate = ts => { const d=new Date(ts); return isNaN(d) ? "—" :
    show "—" until the student sends a new one.
    ═══════════════════════════════════════════════════════════════════ */
 const MASTER_PCT = 80;
+/* ACCURACY (21 Dec 2026). The department's two measures are questions answered
+   and mastered; mastery already contains the accuracy rule (80 % right). So
+   accuracy is not part of the basic display, is never printed and never goes
+   into the Word profiles. A teacher can switch it on for the screen and the
+   Excel export with "Show accuracy" in the header. Off by default. */
+const ACC_KEY = "bba-teacher-acc";
+function accOn(){ try{ return localStorage.getItem(ACC_KEY) === "1"; }catch(e){ return false; } }
+const ACC_HEAD = /accuracy|% correct|average best score|^average\b|best score/i;   /* column headings */
+const ACC_ROW  = /accuracy|average best score/i;                                   /* key-figure rows */
+const ACC_COL  = /^(accuracy( %)?|average( %)?)$/i;                                /* Excel summary columns */
+const ACC_CSV = /^(accuracy( %)?|average( %)?|result %)$/i;
+function accTable(rows){            /* rows[0] is the heading row */
+  if (accOn() || !rows.length) return rows;
+  const keep = rows[0].map(h => !ACC_CSV.test(String(h == null ? "" : h)));
+  return keep.every(Boolean) ? rows : rows.map(r => r.filter((v,i) => i >= keep.length || keep[i]));
+}
+function accSheets(sheets){
+  if (accOn()) return sheets;
+  return sheets.map(sh => {
+    const cols = sh.columns || [], keep = cols.map(c => !ACC_COL.test(String(c && c.header || "")));
+    if (keep.every(Boolean)) return sh;
+    const out = {}; for (const k in sh) out[k] = sh[k];
+    out.columns = cols.filter((c,i) => keep[i]);
+    out.rows = (sh.rows || []).map(r => Array.isArray(r) && r.length ? r.filter((v,i) => i >= keep.length || keep[i]) : r);
+    return out;
+  });
+}
 function ansAll(c){ const o = (c && c.o) || {}; return typeof o.ans === "number" ? o.ans : null; }
 function ansTask(c){ const o = (c && c.o) || {}; return typeof o.ansT === "number" ? o.ansT : null; }
 function mastOf(c, kind){
@@ -1177,7 +1208,7 @@ function gridSpec(studs, id){
                                        acc: by[i] ? by[i].pct : null,
                                        sub: by[i] ? (by[i].attempts>1 ? "×"+by[i].attempts : "") : "open task"} : null; },
       sheet:"Answered by activity", accSheet:"Marks by activity",
-      caption:"Questions answered by activity — every activity anyone in this group has attempted (best mark small)"};
+      caption:"Questions answered by activity — every activity anyone in this group has attempted"};
   }
   const seen = new Set();
   studs.forEach(st => (Array.isArray(st.cur.l) ? st.cur.l : []).forEach(r => { if (r && r[0] != null) seen.add(String(r[0])); }));
@@ -1192,7 +1223,7 @@ function gridSpec(studs, id){
         return {ans: typeof r[4] === "number" ? r[4] : null, acc:acc,
                 sub: typeof r[5] === "number" ? r[5]+" mastered" : (r[1]||0)+"/"+(r[2]||0)}; }; },
     sheet:"Answered by list", accSheet:"Accuracy by list",
-    caption:"Lists by name — questions answered per list, all time (mastered and accuracy small)"};
+    caption:"Lists by name — questions answered per list, all time (mastered small)"};
 }
 
 /* The grid as data: one header, one row per student, a class row last.
@@ -1227,8 +1258,8 @@ function gridHtml(spec, studs){
            + '</tr></thead><tbody>';
   const sums = cols.map(()=>({a:0, n:0, s:0}));
   const small = (v)=>'<br><span style="color:var(--muted);font-size:.72em">'
-      + (v.sub ? esc(v.sub) : '') + (v.acc == null ? '' : (v.sub ? ' · ' : '')
-      + '<span style="color:'+(v.acc>=70?'#2E7D52':v.acc>=45?'#9a6a00':'#a5281b')+'">'+v.acc+' %</span>') + '</span>';
+      + (v.sub ? esc(v.sub) : '') + (v.acc == null ? '' : '<span class="acc">' + (v.sub ? ' · ' : '')
+      + '<span style="color:'+(v.acc>=70?'#2E7D52':v.acc>=45?'#9a6a00':'#a5281b')+'">'+v.acc+' %</span></span>') + '</span>';
   studs.forEach(st=>{
     const at = spec.cells(st);
     html += '<tr><td class="name"'+seenTitle(st.cur)+'>'+esc(dispName(st.cur))+'</td>';
@@ -1240,10 +1271,10 @@ function gridHtml(spec, studs){
     });
     html += '</tr>';
   });
-  html += '<tr style="border-top:2px solid var(--ink)"><td class="name"><b>Class</b> <span style="color:var(--muted);font-size:.8em">total · average</span></td>';
+  html += '<tr style="border-top:2px solid var(--ink)"><td class="name"><b>Class</b> <span style="color:var(--muted);font-size:.8em">total<span class="acc"> · average</span></span></td>';
   cols.forEach((c,k)=>{
     if(!sums[k].any){ html += '<td class="num">·</td>'; return; }
-    html += '<td class="num">'+(sums[k].ka ? '<b>'+sums[k].a+'</b>' : '<span style="color:var(--muted)">—</span>')+'<br><span style="color:var(--muted);font-size:.72em">'+(sums[k].n ? Math.round(sums[k].s/sums[k].n)+' %' : 'open task')+'</span></td>';
+    html += '<td class="num">'+(sums[k].ka ? '<b>'+sums[k].a+'</b>' : '<span style="color:var(--muted)">—</span>')+'<br><span style="color:var(--muted);font-size:.72em">'+(sums[k].n ? '<span class="acc">'+Math.round(sums[k].s/sums[k].n)+' %</span>' : 'open task')+'</span></td>';
   });
   html += '</tr></tbody></table></div>';
   const w = document.createElement("div"); w.innerHTML = html; return w.firstChild;
@@ -1286,7 +1317,7 @@ function downloadXlsx(id){
   const grid = gridTables[id];
   if (grid){
     sheets.push(gridSheet(grid.spec, gridRows(grid.spec, grid.studs, null, "ans"), grid.spec.sheet));
-    sheets.push(gridSheet(grid.spec, gridRows(grid.spec, grid.studs, null, "acc"), grid.spec.accSheet));
+    if (accOn()) sheets.push(gridSheet(grid.spec, gridRows(grid.spec, grid.studs, null, "acc"), grid.spec.accSheet));
   }
 
   /* 4. who to look at first */
@@ -1321,7 +1352,7 @@ function downloadXlsx(id){
     });
   }
 
-  BBAXlsx.download("bba_" + id + "_" + new Date().toISOString().slice(0,10) + ".xlsx", sheets);
+  BBAXlsx.download("bba_" + id + "_" + new Date().toISOString().slice(0,10) + ".xlsx", accSheets(sheets));
 }
 let lastStuds = {};
 
@@ -1459,10 +1490,10 @@ function downloadAllXlsx(){
       return;
     }
     sheets.push(gridSheet(spec, gridRows(spec, studs, lead, "ans"), g.sheet));
-    sheets.push(gridSheet(spec, gridRows(spec, studs, lead, "acc"), (g.sheet + " accuracy").slice(0, 31)));
+    if (accOn()) sheets.push(gridSheet(spec, gridRows(spec, studs, lead, "acc"), (g.sheet + " accuracy").slice(0, 31)));
   });
   if (!students){ showOk("Nothing in the roster yet."); return; }
-  BBAXlsx.download("bba-roster-" + new Date().toISOString().slice(0,10) + ".xlsx", sheets);
+  BBAXlsx.download("bba-roster-" + new Date().toISOString().slice(0,10) + ".xlsx", accSheets(sheets));
   showOk(students + " student row" + (students===1?"":"s") + " across " + sheets.length + " sheet" + (sheets.length===1?"":"s") + " exported.");
 }
 
@@ -2397,6 +2428,9 @@ function wP(runs, o){ o = o || {};
   return '<w:p>' + (pr ? '<w:pPr>'+pr+'</w:pPr>' : '') + (Array.isArray(runs) ? runs.join("") : (runs || "")) + '</w:p>'; }
 const W_FULL = 9638;   /* A4 less 2 cm margins, in twentieths of a point */
 function wTable(head, rows, widths, numFrom, numTo){
+  { /* Word profiles never carry accuracy: such columns are left out */
+    const keep = head.map(h => !ACC_HEAD.test(String(h)));
+    if (!keep.every(Boolean)){ head = head.filter((h,i)=>keep[i]); rows = rows.map(r => r.filter((v,i)=>keep[i])); widths = widths.filter((w,i)=>keep[i]); } }
   const tot = widths.reduce((a,b)=>a+b,0), ws = widths.map(w => Math.round(w*W_FULL/tot));
   const bd = '<w:tblBorders>' + ["top","left","bottom","right","insideH","insideV"].map(s => '<w:'+s+' w:val="single" w:sz="4" w:space="0" w:color="BFC5D2"/>').join("") + '</w:tblBorders>';
   const cell = (t, i, hd) => '<w:tc><w:tcPr><w:tcW w:w="'+ws[i]+'" w:type="dxa"/>' + (hd ? '<w:shd w:val="clear" w:color="auto" w:fill="E8ECF4"/>' : '') + '</w:tcPr>'
@@ -2436,7 +2470,7 @@ function profileDocBody(M, firstPage){
                  + (S.dm.share == null ? "" : " (" + S.dm.share + " % of their questions answered)"),
          !S.tp ? "no task recorded" : S.tp.noCode ? "no code since it was set" : (S.tp.of ? S.tp.done + " of " + S.tp.of + " done" : nf(S.since) + " questions"),
          S.score.v == null ? "—" : "Average best score: " + S.score.v + " % correct"]);
-  b += wTable(["Site", "Work done", "The task", "Score — what it measures"], glance, [28, 34, 14, 24], 9);
+  b += wTable(["Site", "Work done", "The task"], glance.map(r => r.slice(0, 3)), [30, 48, 22], 9);
   b += wP(wR("Teacher's comment"), {style: "Heading1", keep: true});
   b += '<w:tbl><w:tblPr><w:tblW w:w="'+W_FULL+'" w:type="dxa"/><w:tblBorders>'
      + ["top","left","bottom","right"].map(s => '<w:'+s+' w:val="single" w:sz="6" w:space="0" w:color="8A8F9E"/>').join("")
@@ -2446,7 +2480,7 @@ function profileDocBody(M, firstPage){
   b += wP(wR("1. ", {sz: 20}), {after: 120}) + wP(wR("2. ", {sz: 20}), {after: 120}) + wP(wR("3. ", {sz: 20}), {after: 120});
   M.sites.forEach((S, si) => {
     b += wP(wR(S.name), {style: "Heading1", keep: true, pb: si === 0});
-    b += wTable(["Figure", "Value", "What it means"], keyFigures(S).map(r => [r[0], {t: r[1], b: true}, r[2]]), [34, 14, 52], 9);
+    b += wTable(["Figure", "Value", "What it means"], keyFigures(S).filter(r => !ACC_ROW.test(r[0])).map(r => [r[0], {t: r[1], b: true}, r[2]]), [34, 14, 52], 9);
     if (S.tp && !S.tp.noCode && S.tp.items.length){
       b += wP(wR("The task, item by item"), {style: "Heading2", keep: true});
       b += wTable([S.kind === "lex" ? "List" : "Activity", "Since the task was set", "Done"],
@@ -2463,7 +2497,7 @@ function profileDocBody(M, firstPage){
         b += wTable(["Unit", "Questions answered", "Words practised", "Comprehension (% correct)", "Production (% correct)", "Words mastered (production)"],
                     S.units.map(u => [u.name, nf(u.ans), u.seen + " of " + u.of, u.accC == null ? u.acc + " % (both)" : pw(u.accC), pw(u.accP), nf(u.mast)]), [16, 16, 16, 18, 17, 17], 1);
       }
-      const wl = weakLists(S);
+      const wl = [];                       /* an accuracy list: not in the Word profile */
       if (wl.length){
         b += wP(wR("Lists to revisit — lowest accuracy"), {style: "Heading2", keep: true});
         b += wTable(["List", "Questions answered", "Accuracy (% correct)"], wl.map(it => [it.name, nf(it.ans), it.acc + " %"]), [64, 18, 18], 1);
@@ -2481,7 +2515,7 @@ function profileDocBody(M, firstPage){
                     S.items.map(it => [it.name, itemComp(it) ? "yes" : "", it.done == null ? (it.ticked ? "ticked, no answers" : "opened") : it.done + " of " + it.of,
                                        it.best == null ? "—" : it.best + " %"]), [52, 14, 18, 16], 1);
       }
-      const la = lowActivities(S);
+      const la = [];                       /* an accuracy list: not in the Word profile */
       if (la.length){
         b += wP(wR("Activities to revisit — best score under 60 %"), {style: "Heading2", keep: true});
         b += la.map(it => wP(wR("•  " + it.name + " — best score " + it.best + " %", {sz: 20}), {after: 20})).join("");
@@ -2606,7 +2640,7 @@ function lexTable(studs, id){
       else{
         const uacc = d[3]!=null ? d[3] : pct(d[0]||0, d[1]||0), ua = typeof d[4] === "number" ? d[4] : null;
         html += '<td class="num">'+(ua!=null?'<b>'+ua+'</b>':'<span style="color:var(--muted)">—</span>')
-              + '<br><span style="color:var(--muted);font-size:.8em">'+(d[2]||0)+' mastered · '+uacc+' %</span></td>';
+              + '<br><span style="color:var(--muted);font-size:.8em">'+(d[2]||0)+' mastered<span class="acc"> · '+uacc+' %</span></span></td>';
         rowOut.push(ua!=null?ua:"");
       }
     });
@@ -2676,7 +2710,7 @@ function dosTable(studs, id){
       else{
         const secAvg = d.length>3 && d[3]!=null ? d[3] : null;
         html += '<td class="num">'+(d[0]||0)+'/'+(d[1]||0)
-              + (secAvg!=null ? ' <span style="color:var(--muted)">· '+secAvg+' %</span>' : '')
+              + (secAvg!=null ? ' <span class="acc" style="color:var(--muted)">· '+secAvg+' %</span>' : '')
               + '</td>';
         rowOut.push((d[0]||0)+"/"+(d[1]||0)+(secAvg!=null?(" · "+secAvg+" %"):""));
       }
@@ -2763,8 +2797,7 @@ function csvCell(v){
 function downloadCsv(id){
   const t = lastTables[id];
   if(!t) return;
-  const lines = [t.header.map(csvCell).join(",")]
-    .concat(t.rows.map(r=>r.map(csvCell).join(",")));
+  const lines = accTable([t.header].concat(t.rows)).map(r=>r.map(csvCell).join(","));
   const blob = new Blob(["﻿"+lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -3270,7 +3303,7 @@ function csvText(rows){
 }
 $("#btnAllXlsx").addEventListener("click", downloadAllXlsx);
 $("#btnAllCsv").addEventListener("click", ()=>{
-  const rows = rosterCsv();
+  const rows = accTable(rosterCsv());
   if(rows.length < 2){ showOk("Nothing in the roster yet."); return; }
   /* a BOM, so Excel opens the accents correctly */
   const blob = new Blob(["\ufeff" + csvText(rows)], {type:"text/csv;charset=utf-8"});
@@ -4257,6 +4290,29 @@ function recordTask(site, o){
 (function(){
   renderTaskRecords();
   render(roster.entries);
+})();
+/* accuracy: tag what is accuracy, wherever a table is drawn; the switch shows or hides it */
+(function(){
+  function tag(){
+    document.querySelectorAll("table").forEach(function(t){
+      var hr = t.tHead ? t.tHead.rows[t.tHead.rows.length-1] : t.rows[0]; if (!hr) return;
+      var idx = [];
+      Array.prototype.forEach.call(hr.cells, function(c, i){ if (c.tagName === "TH" && ACC_HEAD.test((c.textContent||"").trim())){ idx.push(i); c.classList.add("acc"); } });
+      Array.prototype.forEach.call(t.rows, function(r){
+        if (r === hr) return;
+        if (idx.length && r.cells.length === hr.cells.length) idx.forEach(function(i){ r.cells[i].classList.add("acc"); });
+        if (r.cells.length && r.cells.length <= 3 && r.cells[0].tagName === "TD" && ACC_ROW.test(r.cells[0].textContent||"")) r.classList.add("acc");
+      });
+    });
+    document.querySelectorAll("h4").forEach(function(h){
+      if (/lowest accuracy|best score under/i.test(h.textContent||"")){ h.classList.add("acc"); if (h.nextElementSibling) h.nextElementSibling.classList.add("acc"); }
+    });
+  }
+  var box = document.getElementById("accBox"), timer = null;
+  function apply(){ document.body.classList.toggle("show-acc", accOn()); if (box) box.checked = accOn(); }
+  if (box) box.addEventListener("change", function(){ try{ localStorage.setItem(ACC_KEY, box.checked ? "1" : "0"); }catch(e){} apply(); });
+  apply(); tag();
+  new MutationObserver(function(){ clearTimeout(timer); timer = setTimeout(tag, 60); }).observe(document.body, {childList:true, subtree:true});
 })();
 })();
 </script>
