@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La table de mixage — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 2: a game. Same news, twenty-seven ways to say it. Move the faders and hear how one sentence changes voice: chatty or formal, certain or unconfirmed, admiring or critical.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+(function(){
+var AX=[{n:"Registre",no:"**The register is not right.** Is it chatty, everyday or formal French that the producer wants?"},{n:"Certitude",no:"**The degree of certainty is not right.** Is this news a fact, a probability, or unconfirmed?"},{n:"Ton",no:"**The attitude is not right.** Should the sentence admire, stay neutral, or criticise?"}];
+window.GAME = {
+ lang:"fr", engine:"mixer", section:"T2", sectionName:"Theme 2", color:"#8E3B6E", tint:"#F8ECF3",
+ title:"La table de mixage",
+ lead:"Same news, twenty-seven ways to say it. Move the faders and hear how one sentence changes voice: chatty or formal, certain or unconfirmed, admiring or critical.",
+ meta:"Theme 2 · music, media, festivals · 5 broadcasts · about 12 min · trains register and nuance for Papers 1, 2 and 3",
+ how:["The faders have no labels and change places every time. Move one and read what changes.","Set all three for the producer's order, then press À l'antenne.","Afterwards, tap the words that do a particular job."],
+ rounds:[
+ {title:"L'émission menacée", axes:AX, target:[2,2,1], start:[0,0,0], brief:"National evening news. Formal French. Our source has **not been confirmed**. No opinion, please.",
+  seg:["La chaîne ",[1,"supprime","va sans doute supprimer","supprimerait"]," ",[2,"cette belle émission","cette émission","cette émission sans intérêt"]," ",[0,"parce que les gens s'en fichent.","parce que peu de gens la regardent.","en raison d'une audience insuffisante."]],
+  why:"« supprimerait » is not « would cancel » here: it is the **conditional of rumour**. French news uses it for anything unconfirmed. « en raison de » is the formal « à cause de ».",
+  tap:{q:"Tap the word that protects the journalist if the news turns out to be false.",hit:[1],why:"« supprimerait »: reportedly plans to cancel. English needs an extra word; French only needs the tense."}},
+ {title:"Le rappeur au stade", axes:AX, target:[0,0,0], brief:"Youth radio, breakfast show. Talk like a friend. The figures are **official**. The presenter is a **fan**.",
+  seg:[[2,"Ce rappeur talentueux","Ce rappeur","Ce rappeur surestimé"]," ",[1,"a rempli","a dû remplir","aurait rempli"]," le stade ",[0,"en un rien de temps, c'est dingue !","en quelques minutes.","en un temps remarquablement bref."]],
+  why:"Three signals: « talentueux » admires, « a rempli » states a fact, « c'est dingue » is something you say to friends, never in an essay.",
+  tap:{q:"Tap the words you should never write in an essay.",hit:[4],hint:"Look for spoken French.",why:"« en un rien de temps, c'est dingue ! » is fine with friends. In an essay: « en quelques minutes »."}},
+ {title:"L'éditorial", axes:AX, target:[2,0,2], brief:"Opinion column in a serious newspaper. Formal. The writer is **sure of the facts** and **distrusts social media**.",
+  seg:[[0,"Les journaux papier, c'est fini :","La presse papier recule :","La presse imprimée connaît un déclin certain :"]," les lecteurs ",[1,"préfèrent","préfèrent apparemment","préféreraient"]," ",[2,"la liberté des réseaux sociaux.","l'information des réseaux sociaux.","les rumeurs des réseaux sociaux."]],
+  why:"One noun gives the writer away: « les rumeurs ». « connaître un déclin » is the formal way to say « reculer ».",
+  tap:{q:"Tap the words that reveal the writer's opinion.",hit:[4],hint:"Which noun is a judgement?",why:"« rumeurs » instead of « information »: a single noun is enough to criticise. Paper 1 often asks about the author's attitude."}},
+ {title:"La fête annulée ?", axes:AX, target:[1,1,1], start:[2,2,2], brief:"Local news website. Everyday French. The town hall has **not decided, but it looks likely**. Neutral.",
+  seg:[[2,"Cette fête magnifique","Cette fête","Cette fête trop bruyante"]," ",[1,"n'aura pas lieu","n'aura probablement pas lieu","n'aurait pas lieu"]," cette année, ",[0,"faute de sous.","faute d'argent.","faute de moyens financiers."]],
+  why:"« probablement » sits between the verb and « pas ». And « faute de » (for lack of) takes no article: **faute d'argent**.",
+  tap:{q:"Tap the words that say « likely ».",hit:[2],hint:"Look for the adverb.",why:"« n'aura **probablement** pas lieu »: the future tense plus an adverb. Not certain, not a rumour: in between."}},
+ {title:"La chanson de la machine", axes:AX, target:[2,2,2], start:[0,0,0], brief:"Review in an arts magazine. Very formal. **Nobody can prove it.** The critic **dislikes the song**.",
+  seg:["Une intelligence artificielle ",[1,"a composé","a probablement composé","aurait composé"]," ",[2,"cette chanson étonnante,","cette chanson,","cette chanson sans âme,"]," ",[0,"et tout le monde s'est fait avoir.","et personne ne s'en est rendu compte.","et nul ne s'en est aperçu."]],
+  why:"« aurait composé » is the **past** conditional of rumour: is said to have composed. « nul ne » is the literary « personne ne ».",
+  tap:{q:"Tap the words that mean « nobody noticed », in the most formal French.",hit:[5],hint:"Look at the end of the sentence.",why:"« nul ne s'en est aperçu »: s'apercevoir **de** something becomes « s'**en** apercevoir »."}}],
+ defi:{task:"Write the same piece of news twice, about a festival, a singer or a website: first for a friend, then for a national newspaper that has no confirmation.", start:"« T'as vu ? … », « Selon certaines sources, … », a verb in the conditional: **serait**, **aurait**, **quitterait**", ideas:[["a verb in the conditional of rumour","\\b\\w+(rait|raient)\\b"],["a source (selon…, d'après…)","selon|d'apres|source"],["a formal expression (en raison de, faute de, nul…)","en raison|faute de|faute d'|nul |connait un|a la suite"]],
+  model:"T'as vu ? Le festival, c'est mort cette année, y a plus d'argent ! — Selon plusieurs sources, le festival n'aurait pas lieu cette année en raison de difficultés financières. La direction n'a pas encore confirmé cette information."}
+};
+})();
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

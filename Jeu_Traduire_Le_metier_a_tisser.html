@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · Le métier à tisser — A-Level French</title>
+<meta name="description" content="A-Level French, Translation into French: a game. A translation is a piece of weaving. Tie each English thread to its French partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"fr", engine:"loom", section:"P2TR", sectionName:"Translation into French", color:"#A03060", tint:"#FBEDF2",
+ title:"Le métier à tisser",
+ lead:"A translation is a piece of weaving. Tie each English thread to its French partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.",
+ meta:"Paper 2, Section A · English into French · 6 sentences · about 14 min",
+ how:["Tap an English piece, then its French partner. A wrong thread snaps: you may break two.","Some pieces have no partner. Tap them, then the knot.","When the row is woven, the French disappears and you write it yourself."],
+ /* [piece, thread, note]: the same letter ties two pieces; no letter = no partner */
+ rounds:[
+ {title:"Le pronom saute", en:[["She","a"],["gives","b"],["them","c"],["advice","d"],["every week","e"]], tl:[["Elle","a"],["leur","c"],["donne","b"],["des",0,"French needs an article where English has none."],["conseils","d"],["toutes les semaines","e"]],
+  ans:["Elle leur donne des conseils toutes les semaines","Elle leur donne des conseils chaque semaine","Chaque semaine, elle leur donne des conseils","Toutes les semaines, elle leur donne des conseils"],
+  why:"Look at the crossing: « them » jumps **in front of** the verb. And « advice » is a plural in French: des conseils."},
+ {title:"La radio", en:[["Do","q"],["young people","a"],["still","b"],["listen","c"],["to",0,"« écouter » takes no preposition: écouter la radio."],["the radio?","d"]], tl:[["Est-ce que","q"],["les jeunes","a"],["écoutent","c"],["encore","b"],["la radio ?","d"]],
+  ans:["Est-ce que les jeunes écoutent encore la radio","Est-ce que les jeunes écoutent toujours la radio","Les jeunes écoutent-ils encore la radio","Les jeunes écoutent-ils toujours la radio","Les jeunes écoutent encore la radio"],
+  why:"« still » and the verb cross: the adverb goes **after** the verb in French. And « to » is left hanging."},
+ {title:"Le fil caché", en:[["The policies","a"],["we","b"],["are",0,"English builds « are talking » with two words. French uses one."],["talking","c"],["about","d"],["have failed.","e"]], tl:[["Les politiques","a"],["dont","d"],["nous","b"],["parlons","c"],["ont échoué.","e"]],
+  ans:["Les politiques dont nous parlons ont échoué","Les politiques dont on parle ont échoué"],
+  why:"The long thread is the lesson: « about », at the end in English, becomes **dont**, at the front in French. parler **de** → **dont**."},
+ {title:"Depuis des années", en:[["Many","a"],["immigrants","b"],["have been living","c"],["here","d"],["for","e"],["years.","f"]], tl:[["Beaucoup d'","a"],["immigrés","b"],["vivent","c"],["ici","d"],["depuis","e"],["des",0,"depuis **des** années: the article English leaves out."],["années.","f"]],
+  ans:["Beaucoup d'immigrés vivent ici depuis des années","Beaucoup d'immigrés habitent ici depuis des années","De nombreux immigrés vivent ici depuis des années","De nombreux immigrés habitent ici depuis des années"],
+  why:"The threads hardly cross. The trap is the tense: three English words, « have been living », tied to one French **present**: vivent."},
+ {title:"Leur obéir", en:[["He","a"],["refused","b"],["to","e"],["obey","c"],["them.","d"]], tl:[["Il","a"],["a refusé","b"],["de","e"],["leur","d"],["obéir.","c"]],
+  ans:["Il a refusé de leur obéir"],
+  why:"refuser **de**, obéir **à**: so « them » is **leur**, not « les », and it stands before the infinitive."},
+ {title:"À ta place", en:[["If I","a"],["were","c"],["you,","d"],["I","h"],["would tell","e"],["him","f"],["the truth.","g"]], tl:[["Si j'","a"],["étais","c"],["toi,","d"],["je","h"],["lui","f"],["dirais","e"],["la vérité.","g"]],
+  ans:["Si j'étais toi, je lui dirais la vérité","Si j'étais vous, je lui dirais la vérité","À ta place, je lui dirais la vérité","À votre place, je lui dirais la vérité"],
+  why:"**si** + imparfait, then the conditional. « him » crosses once more: je **lui** dirais."}],
+ defi:{task:"Weave this one alone: « The film my teacher told us about has just come out. »", start:"Three crossings: « about » → **dont**, « us » before the verb, « has just » → **venir de**", ideas:[["dont","dont"],["nous before the verb","nous a (parle|dit)"],["vient de sortir","vient de sortir"]],
+  model:"Le film dont mon professeur nous a parlé vient de sortir."}
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · Le télégramme — A-Level French</title>
+<meta name="description" content="A-Level French, Paper 1 training: a game. In the days of the telegram, every word cost money. Cut a text to the bone without losing its meaning. That is the summary skill of Paper 1, and it is oddly satisfying.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"fr", engine:"telegram", section:"P1L", sectionName:"Paper 1 training", color:"#7A5A12", tint:"#F7EFD9",
+ title:"Le télégramme",
+ lead:"In the days of the telegram, every word cost money. Cut a text to the bone without losing its meaning. That is the summary skill of Paper 1, and it is oddly satisfying.",
+ meta:"Paper 1 · summary and gist · 5 messages · about 12 min",
+ how:["Tap a group of words to cut it. Tap again to bring it back.","If you cut something essential, your reader misunderstands, and you will see how.","Then replace a long phrase with a single word."],
+ rounds:[
+ {title:"Au bureau", keys:["la réunion de lundi matin","elle se fait en ligne","à dix heures","les trains sont en grève"], look:"politeness, asides, and what the reader already knows.",
+  ch:[["Cher collègue,"],["je t'écris pour te dire que"],["la réunion",1,"something is happening on Monday. But what?"],["de lundi matin,",1,"the meeting is today."],["qui devait avoir lieu au bureau,"],["se fera"],["finalement"],["en ligne",1,"I must travel to the office."],["à dix heures,",1,"I can log on whenever I like."],["parce que"],["les trains,",1,"it is the office staff who are on strike."],["comme tu le sais sans doute,"],["sont en grève.",1,"the trains are fine, so I will take one."]],
+  press:{t:"comme tu le sais sans doute",o:[{t:"évidemment",ok:1,why:"« évidemment » = obviously. Nine letters instead of six words."},{t:"malheureusement",why:"That means « unfortunately »: a feeling, not something already known."},{t:"soudain",why:"That means « suddenly »."}]}},
+ {title:"Le concert reporté", keys:["le concert de samedi","reporté en juin","à cause de la tempête","les billets restent valables"], look:"the formal opening, and every « who/which » clause.",
+  ch:[["Nous avons le regret de vous informer que"],["le concert",1,"the shop is closing in June."],["très attendu"],["de samedi,",1,"all the concerts are postponed."],["prévu depuis plus de six mois,"],["est reporté",1,"the concert goes ahead."],["au mois de juin",1,"no new date: I shall ask for my money back."],["à cause de"],["la tempête.",1,"the singer must be ill."],["Les billets",1,"what is still valid?"],["que vous avez déjà achetés"],["restent valables,",1,"I need to buy new tickets."],["bien entendu,"],["pour la nouvelle date."]],
+  press:{t:"Nous avons le regret de vous informer que",o:[{t:"malheureusement",ok:1,why:"One adverb does the work of eight words."},{t:"heureusement",why:"That is « fortunately »."},{t:"notamment",why:"That means « in particular »."}]}},
+ {title:"La carte de séjour", keys:["pour une carte de plusieurs années","un étranger doit","réussir un examen civique","et parler un français de base"], look:"comments on the rules, and pairs like « non seulement… mais aussi ».",
+  ch:[["Pour obtenir",1,"this happens after getting the card."],["une carte de séjour",1,"it is for a driving licence."],["de plusieurs années,",1,"every visitor has to do this, even for a month."],["un étranger",1,"French citizens must take this exam too."],["qui vit en France"],["doit",1,"it is optional."],["désormais,"],["selon les règles les plus récentes,"],["non seulement"],["réussir un examen civique,",1,"a language test is enough."],["mais aussi"],["parler",1,"I have to read about basic French."],["un français de base.",1,"the exam is the only condition."]],
+  press:{t:"un étranger qui vit en France",o:[{t:"un immigré",ok:1,why:"« un immigré » was born abroad and lives in France. Precise and neutral."},{t:"un touriste",why:"A tourist is passing through."},{t:"un citoyen",why:"A citizen has the nationality of the country."}]}},
+ {title:"Message à Londres, 1943", keys:["deux aviateurs cachés","dans une ferme près de la rivière","envoyez un avion jeudi soir","la route est surveillée"], look:"politeness and description. In 1943, a long message was a dangerous message.",
+  ch:[["Nous tenons à vous signaler que"],["deux aviateurs",1,"someone is hidden, but who, and how many?"],["anglais,"],["fatigués mais en bonne santé,"],["sont cachés",1,"the airmen have been captured."],["dans une ferme",1,"they are in the river."],["près de la rivière.",1,"which farm? There are hundreds."],["Envoyez",1,"a plane is already coming."],["si possible"],["un avion",1,"send what? A letter?"],["jeudi soir,",1,"tonight?"],["quand la lune sera pleine."],["Attention :"],["la route principale",1,"the farm is being watched."],["est surveillée.",1,"take the main road."]],
+  press:{t:"fatigués mais en bonne santé",o:[{t:"indemnes",ok:1,why:"« indemne » = unharmed. A word for news reports and for history."},{t:"blessés",why:"« blessé » = wounded. London would send a doctor."},{t:"disparus",why:"« disparu » = missing."}]}},
+ {title:"Les oubliées", keys:["les femmes résistantes","cachaient des résistants ou étaient agents de liaison","leur rôle a été oublié","six femmes seulement sur 1 038 Compagnons"], look:"words that insist (« absolument », « longues ») and anything said twice.",
+  ch:[["Les femmes",1,"this is about all resistance members."],["de la Résistance"],["cachaient",1,"the women were in hiding themselves."],["et nourrissaient souvent"],["des résistants",1,"they hid weapons, or perhaps papers?"],["ou servaient d'agents de liaison ;",1,"they only stayed at home."],["pourtant,"],["pendant de longues années,"],["leur rôle",1,"the women themselves were lost."],["absolument essentiel"],["a été oublié :",1,"their role was honoured straight away."],["seules six femmes",1,"plenty of women were honoured."],["figurent parmi",1,"six women hid the 1,038 Compagnons."],["les 1 038 Compagnons de la Libération.",1,"there were six women in the whole Resistance."]],
+  press:{t:"cachaient et nourrissaient",o:[{t:"aidaient",ok:1,why:"A general verb sums up several precise ones: the key move in any summary."},{t:"trahissaient",why:"« trahir » = to betray."},{t:"combattaient",why:"Some women did fight, but that is not what these two verbs say."}]}}],
+ defi:{task:"Take the first paragraph of any article you have read this week. Write it as a telegram: 20 words at most, every key idea in it.", start:"Drop « qui… » clauses and adjectives. Use one general verb for several. Keep numbers and dates.", ideas:[["20 words at most","^\\s*(\\S+\\s*){1,20}$"],["at least 8 words","(\\S+ +){7}"]],
+  model:"Concert samedi reporté en juin, tempête. Billets valables."},
+ src:[["Texts 3 and 5 rework facts from FR8 and FR12 · Maîtriser le contenu on this site. The other three were written for this game.",""]]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

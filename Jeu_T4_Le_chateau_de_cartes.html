@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · Le château de cartes — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 4: a game. History as a house of cards. Pull one event out: what falls with it, and what was standing on its own? Then say it with the sentence that impresses examiners: « Si… n'avait pas…, … n'aurait pas… »">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"fr", engine:"cards", section:"T4", sectionName:"Theme 4", color:"#6B4E23", tint:"#F6EFE2",
+ title:"Le château de cartes",
+ lead:"History as a house of cards. Pull one event out: what falls with it, and what was standing on its own? Then say it with the sentence that impresses examiners: « Si… n'avait pas…, … n'aurait pas… »",
+ meta:"Theme 4 · Occupation, Vichy, Resistance · 5 towers · about 13 min · causes and consequences, plus si + plus-que-parfait",
+ how:["The dark card is about to be removed.","Tap the cards that depend on it. A card that came first, or that had another cause, stays up.","The game asks what **depended** on what. What would have happened instead, nobody knows."],
+ rounds:[
+ {title:"Sans l'armistice", cards:[{t:"La défaite militaire",y:"mai-juin 1940",r:0,w:"it came first, and it is what led to the armistice."},{t:"**L'armistice**",y:"22 juin 1940",r:0,pull:1},{t:"L'appel du général de Gaulle",y:"18 juin 1940",r:0,w:"it was broadcast four days **before** the armistice was signed."},{t:"La ligne de démarcation",y:"juin 1940",r:1,f:1},{t:"Le gouvernement installé à Vichy",y:"juillet 1940",r:1,f:1},{t:"Le statut des Juifs, loi de Vichy",y:"3 octobre 1940",r:2,f:1}],
+  hint:"Check the dates, then ask: which law needs a government at Vichy?",
+  why:"The armistice cut France in two and left a French government in place. That government then passed its own laws, including the statut des Juifs, without waiting for a German order.",
+  si:{t:"Si l'armistice {0}, la France {1} en deux zones.",v:["ne pas être signé","ne pas être coupé"],a:[["n'avait pas été signé"],["n'aurait pas été coupée"]],why:"Both verbs are passive, so **été** is needed twice. « coupé**e** » agrees with la France."}},
+ {title:"Sans les pleins pouvoirs", cards:[{t:"L'armistice",y:"juin 1940",r:0,w:"it was signed more than two weeks before the vote."},{t:"**Le vote des pleins pouvoirs à Pétain**",y:"10 juillet 1940",r:0,pull:1},{t:"Le prestige du « vainqueur de Verdun »",y:"depuis 1916",r:0,w:"it goes back to the First World War. It helped to cause the vote."},{t:"La fin de la IIIe République",y:"juillet 1940",r:1,f:1},{t:"L'« État français »",y:"juillet 1940",r:1,f:1},{t:"La Révolution nationale",y:"1940",r:2,f:1}],
+  hint:"One vote ends a Republic and opens a new regime. What is built on that regime?",
+  why:"569 members of Parliament voted for, 80 against. The Republic was not overthrown by force: it handed over its powers. That is why this vote still matters in debates about Vichy.",
+  si:{t:"Si les parlementaires {0} les pleins pouvoirs, la IIIe République {1} en juillet 1940.",v:["ne pas voter","ne pas disparaître"],a:[["n'avaient pas voté"],["n'aurait pas disparu"]],why:"Plural **avaient** for les parlementaires, singular **aurait** for la République. disparaître → **disparu**."}},
+ {title:"Sans le STO", cards:[{t:"Radio Londres",y:"dès 1940",r:0,w:"the broadcasts began in 1940."},{t:"**Le Service du travail obligatoire**",y:"février 1943",r:0,pull:1},{t:"Les premiers mouvements de résistance",y:"1940-1941",r:0,w:"they existed before 1943. Refusal did not wait for the STO."},{t:"Les journaux clandestins",y:"dès 1940",r:1,w:"they were printed by the first movements, years earlier."},{t:"Les réfractaires au travail en Allemagne",y:"1943",r:1,f:1},{t:"L'arrivée massive de jeunes au maquis",y:"1943",r:2,f:1}],
+  hint:"« réfractaire »: someone who refuses to go. To go where?",
+  why:"The STO sent young men to work in Germany. Many went into hiding instead, and some joined the maquis. It did not **create** the Resistance: it made it grow.",
+  si:{t:"Si le STO {0}, beaucoup de jeunes {1} au maquis.",v:["ne pas être créé","ne pas partir"],a:[["n'avait pas été créé"],["ne seraient pas partis"]],why:"partir takes **être**, so: ne **seraient** pas parti**s**. « beaucoup de jeunes » is plural."}},
+ {title:"Sans Jean Moulin", cards:[{t:"Le mouvement Combat",y:"zone sud",r:0,w:"Henri Frenay's movement was born with no link to London."},{t:"**La mission de Jean Moulin**",y:"janvier 1942",r:0,pull:1},{t:"La France libre, à Londres",y:"dès 1940",r:0,w:"de Gaulle was there before he met Moulin. He is the one who sent him."},{t:"Le mouvement Libération-Sud",y:"zone sud",r:1,w:"it was also born separately, around Emmanuel d'Astier."},{t:"Les Mouvements unis de la Résistance",y:"janvier 1943",r:1,f:1},{t:"La première réunion du CNR, qu'il préside",y:"27 mai 1943",r:2,f:1}],
+  hint:"His mission was to bring together groups that already existed.",
+  why:"The movements were there, and they were rivals. Moulin's work was to **unite** them. Unity might have come another way, but this is how it came.",
+  si:{t:"Si Jean Moulin {0} en France, les mouvements {1} si vite.",v:["ne pas revenir","ne pas s'unir"],a:[["n'était pas revenu"],["ne se seraient pas unis"]],why:"revenir and s'unir both take **être**. With a reflexive verb: ne **se seraient** pas uni**s**."}},
+ {title:"Sans le Débarquement", cards:[{t:"L'occupation de la zone sud",y:"novembre 1942",r:0,w:"it happened a year and a half earlier."},{t:"**Le débarquement en Normandie**",y:"6 juin 1944",r:0,pull:1},{t:"Le Conseil national de la Résistance",y:"mai 1943",r:0,w:"it had been at work for a year."},{t:"La libération de Paris",y:"août 1944",r:1,f:1},{t:"Le départ forcé de Pétain pour l'Allemagne",y:"20 août 1944",r:1,f:1},{t:"De Gaulle sur les Champs-Élysées",y:"26 août 1944",r:2,f:1}],
+  hint:"Three events in August 1944.",
+  why:"Two months after the landings, Paris was free, the Germans took Pétain away, and de Gaulle walked down the Champs-Élysées.",
+  si:{t:"Si les Alliés {0} en juin 1944, Paris {1} dès le mois d'août.",v:["ne pas débarquer","ne pas être libéré"],a:[["n'avaient pas débarqué"],["n'aurait pas été libéré","n'aurait pas été libérée"]],why:"débarquer takes **avoir**. The second verb is passive: n'aurait pas **été** libéré."}}],
+ defi:{task:"Take one card out of the history of the Resistance. In two or three sentences, say what would not have happened, then add a nuance.", start:"« Si… n'avait pas…, … n'aurait pas… », « Toutefois, on peut supposer que… », « Il ne faut pas oublier que… »", ideas:[["si + plus-que-parfait","si .*(avait|avaient|etait|etaient)"],["a conditionnel passé","(aurait|auraient|serait|seraient)"],["a nuance (toutefois, cependant, il ne faut pas oublier…)","toutefois|cependant|pourtant|il ne faut pas|neanmoins|mais"]],
+  model:"Si Jean Moulin n'avait pas été envoyé en France, les mouvements de résistance seraient sans doute restés divisés plus longtemps. Toutefois, il ne faut pas oublier que Combat et Libération-Sud existaient déjà : Moulin n'a pas créé la Résistance, il l'a unifiée."},
+ src:[["The events are those of FR10, FR11 and FR12 · Maîtriser le contenu on this site, with their sources","FR11_vichy_maitrise_du_contenu.html"],["Chemins de mémoire (ministère des Armées)","https://www.cheminsdememoire.gouv.fr/"]]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

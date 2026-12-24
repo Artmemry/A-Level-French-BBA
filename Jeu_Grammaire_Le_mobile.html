@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · Le mobile — A-Level French</title>
+<meta name="description" content="A-Level French, Core grammar and AO3: a game. A French sentence hangs in balance, like a mobile. Change one word and the whole thing tips. Turn the other plates until it hangs level again.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"fr", engine:"mobile", section:"S1", sectionName:"Core grammar and AO3", color:"#2B4C9B",
+ title:"Le mobile",
+ lead:"A French sentence hangs in balance, like a mobile. Change one word and the whole thing tips. Turn the other plates until it hangs level again.",
+ meta:"Grammar · agreement, tense and mood · 10 sentences · about 12 min · the slips that cost most AO3 marks",
+ how:["The red word is new. The blue plates turn when you tap them.","Decide what must change **before** you let go.","Beware: some blue plates are already right."],
+ /* w: the plates in order. A list = a plate that turns; its first form is the old one. sol: the right form of each. */
+ rounds:[
+ {title:"De la certitude au doute", before:"Je sais qu'il est malade et qu'il a peur.", trig:0, w:["Je doute","qu'il",["est","soit","sera"],"malade et qu'il",["a","ait","aura"],"peur"], sol:{2:"soit",4:"ait"}, hint:"What does doubt call for?", why:"douter que + **subjunctive**, and the second « qu' » is governed by the same verb: soit, ait."},
+ {title:"Du masculin au féminin pluriel", before:"Le nouveau texte est long et ambigu.", trig:0, w:["Les nouvelles lois",["est","sont"],["long","longs","longue","longues"],"et",["ambigu","ambigus","ambiguë","ambiguës"]], sol:{1:"sont",2:"longues",4:"ambiguës"}, hint:"Feminine **and** plural, everywhere.", why:"long → lon**gue**s. ambigu → ambi**guë**s: the two dots make the u heard."},
+ {title:"L'objet passe devant", before:"J'ai revu ces scènes hier.", trig:0, w:["Ces scènes, je les",["ai","ont"],["revu","revus","revue","revues"],"hier et elles m'ont",["plu","plus","plues"]], sol:{1:"ai",2:"revues",4:"plu"}, hint:"Which object stands **before** the verb, and what is its gender?", why:"The object « les » comes before avoir: revu**es**. But plaire **à** quelqu'un has no direct object, so **plu** never changes."},
+ {title:"Quand demain arrivera", before:"Quand il pleut, nous restons ici et nous lisons.", trig:0, w:["Quand il pleuvra,","nous",["restons","resterons","resterions"],"ici et nous",["lisons","lirons","lirions"]], sol:{2:"resterons",4:"lirons"}, hint:"English says « when it rains ». French looks at the real time.", why:"**quand** + future when the future is meant, and the main verbs follow: resterons, lirons."},
+ {title:"Être ou avoir", before:"Il est sorti et il a trouvé un emploi.", trig:0, w:["Elle est",["sorti","sortie","sortis"],"et elle a",["trouvé","trouvée"],"un emploi"], sol:{1:"sortie",3:"trouvé"}, hint:"Two auxiliaries, two rules.", why:"With **être**, the participle agrees with the subject: sorti**e**. With **avoir**, it does not: trouvé."},
+ {title:"Du réel à l'hypothèse", before:"Si j'ai le temps, je viendrai et je t'aiderai.", trig:0, w:["Si j'avais","le temps, je",["viendrai","viendrais","venais"],"et je t'",["aiderai","aiderais","aidais"]], sol:{2:"viendrais",4:"aiderais"}, hint:"si + imparfait calls for…", why:"**si** + imparfait → **conditional**. One letter changes: viendrai**s**, aiderai**s**."},
+ {title:"Dire non", before:"Il boit du café et il adore le thé.", trig:0, w:["Il ne boit pas",["du","de","le"],"café mais il adore",["le","du","de"],"thé"], sol:{1:"de",3:"le"}, hint:"The negative touches one article only.", why:"After **pas**, du/de la/des → **de**. But « il adore » is positive, and verbs of liking keep **le**."},
+ {title:"Parler de, penser à", before:"Elle parle de ses projets et elle en parle souvent.", trig:0, w:["Elle pense",["de","à","en"],"ses projets et elle",["en","y"],"pense souvent"], sol:{1:"à",3:"y"}, hint:"Which preposition goes with penser? The pronoun depends on it.", why:"parler **de** → **en**. penser **à** → **y**. The verb decides the preposition, the preposition decides the pronoun."},
+ {title:"Un frère, deux frères", before:"Mon frère a oublié son sac et ses clés.", trig:0, w:["Mes frères",["a","ont"],"oublié",["son","leur","leurs"],"sac et",["ses","leur","leurs"],"clés"], sol:{1:"ont",3:"leur",5:"leurs"}, hint:"Who owns the things? Then: one thing or several?", why:"Several owners → **leur**. It takes an s only when the **thing** is plural: leur sac, leurs clés."},
+ {title:"Il faut que", before:"Il faut partir avant la nuit.", trig:0, w:["Il faut que nous",["partir","partons","partions"],"avant qu'il",["fait","fasse","fera"],"nuit"], sol:{1:"partions",3:"fasse"}, hint:"Two expressions here call for the same mood.", why:"**il faut que** and **avant que** both take the subjunctive: partions, fasse."}],
+ defi:{task:"Build your own mobile. Write a sentence that starts « Je suis sûr(e) que… », then rewrite it with « Il est regrettable que… » and change everything that must change.", start:"Choose a subject you will need in Paper 3. Irregular subjunctives: **soit, ait, fasse, puisse, aille**", ideas:[["the certain version","sure? que|sur qu"],["the version that tips it","regrettable qu"],["a subjunctive","soit|soient|ait|aient|fasse|puiss|aille|sache|veuille"]],
+  model:"Je suis sûr que les jeunes ont peur de l'avenir et qu'ils ne font plus confiance à la presse. — Il est regrettable que les jeunes aient peur de l'avenir et qu'ils ne fassent plus confiance à la presse."}
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

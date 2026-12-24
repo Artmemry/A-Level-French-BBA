@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La rumeur — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 3: a game. A true sentence is passed from phone to phone. By the end of the street, it is false. Find the exact word where the truth broke, and repair it before it spreads.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"fr", engine:"rumour", section:"T3", sectionName:"Theme 3", color:"#B3452C", tint:"#FCEEE9",
+ title:"La rumeur",
+ lead:"A true sentence is passed from phone to phone. By the end of the street, it is false. Find the exact word where the truth broke, and repair it before it spreads.",
+ meta:"Theme 3 · immigration, integration, the far right · 6 rumours · about 14 min · trains the close reading Paper 1 rewards",
+ how:["Read the source first: it is the only truth here.","Phones may use other words and still be right. Hunt for the change of **meaning**, not the change of words.","Tap the words where it breaks, then choose the correction."],
+ rounds:[
+ {title:"Un tiers en moins", src:"À CV égal, les candidats au nom maghrébin ont reçu **près d'un tiers de réponses positives en moins**.",
+  chain:["((Avec le même CV,|« à CV égal » and « avec le même CV »: same idea.)) les candidats au nom maghrébin ont reçu près d'un tiers de réponses positives en moins.","Avec le même CV, ils ont reçu ((environ 30 %|Near enough to « près d'un tiers ».)) de réponses positives ((en moins|These two words are essential, and they are still here.)).","Avec le même CV, ils [[n'ont reçu que]] 30 % de réponses positives.","Sept candidats maghrébins sur dix sont toujours refusés !"],
+  why:"30 % **fewer** is not **only** 30 %. The words « en moins » have disappeared, and « ne… que » has taken their place.",
+  fixed:"Avec le même CV, ils ont reçu 30 % de réponses positives **en moins**.",
+  fix:[{t:"ont reçu 30 % de réponses positives **en moins**",ok:1,why:"« en moins » compares two groups. Without it, the figure means something else."},{t:"ont reçu 30 % **seulement** de toutes les réponses positives",why:"« seulement » says the same thing as « ne… que ». The mistake is still there."},{t:"ont reçu 30 % de réponses positives **en plus**",why:"That reverses the finding."}]},
+ {title:"Dire et prouver", src:"Selon une grande enquête de l'Insee, un tiers des descendants d'immigrés non européens **disent avoir subi** une discrimination.",
+  chain:["((D'après l'Insee|« selon » and « d'après » both give the source.)), un tiers des descendants d'immigrés non européens disent avoir subi une discrimination.","D'après l'Insee, ils sont ((un sur trois|« un tiers » = « un sur trois ».)) à ((déclarer|« dire » and « déclarer »: it is still what people report.)) qu'ils ont subi une discrimination.","D'après l'Insee, un sur trois ((s'estime|« s'estimer » = to consider oneself: still an opinion.)) discriminé.","L'Insee [[a prouvé]] qu'un sur trois est discriminé."],
+  why:"A survey records what people **say** they have experienced. That matters a great deal, but it is testimony, not proof. The verb decides.",
+  fixed:"L'Insee **a constaté** qu'un sur trois **se dit** discriminé.",
+  fix:[{t:"L'Insee **a constaté** qu'un sur trois **se dit** discriminé",ok:1,why:"« se dire » + adjective: to say that one is. Precise and very useful in Paper 3."},{t:"L'Insee **a prouvé** qu'un sur trois a été victime de discrimination",why:"That is still proof. The survey records what people **say**."},{t:"L'Insee **nie** qu'un sur trois soit discriminé",why:"« nier » = to deny. That is the opposite."}]},
+ {title:"Ce que dit la loi de 1905", src:"Depuis 1905, l'État **ne reconnaît et ne finance aucune religion** : il garantit à chacun la liberté de croire ou de ne pas croire.",
+  chain:["((Depuis plus d'un siècle|1905 is indeed more than a century ago.)), l'État ne finance ((aucun culte|« un culte » is the legal word for a religion.)) et chacun est libre de croire ou non.","L'État est ((neutre|A good summary of « ne reconnaît et ne finance aucune religion ».)) : il ne paie aucune religion et laisse chacun libre.","L'État [[n'autorise]] aucune religion.","En France, il est interdit d'avoir une religion !"],
+  why:"Not **funding** a religion is not the same as not **allowing** it. The second half of the source, freedom of belief, has vanished on the way.",
+  fixed:"L'État **ne favorise** aucune religion.",
+  fix:[{t:"L'État **ne favorise** aucune religion",ok:1,why:"Neutrality in one verb: the State does not favour any religion, and leaves everyone free."},{t:"L'État **ne tolère** aucune religion",why:"« tolérer » = to put up with. That repeats the mistake."},{t:"L'État **ne critique** aucune religion",why:"The law says nothing about criticism."}]},
+ {title:"Presque le double", src:"Le taux de chômage des immigrés est **presque le double** de celui des personnes sans {{ascendance migratoire|family background of immigration}}.",
+  chain:["Les immigrés sont ((presque deux fois plus|« presque le double » = « presque deux fois plus ».)) touchés par le chômage que les autres.","Le chômage ((frappe|A stronger image, but the same fact.)) les immigrés presque deux fois plus que le reste de la population.","[[La moitié]] des immigrés sont au chômage.","Les immigrés ne travaillent pas !"],
+  why:"« le double » compares two rates. « la moitié » measures one group. If the rate were 6 % for some and 11 % for others, it would be nearly double, and far from half.",
+  fixed:"Les immigrés **risquent presque deux fois plus** d'être au chômage.",
+  fix:[{t:"Les immigrés **risquent presque deux fois plus** d'être au chômage",ok:1,why:"The comparison is back: twice the risk, not half the people."},{t:"Les immigrés sont **au chômage dans presque la moitié des cas**",why:"« le double » is a comparison. It does not say how many are out of work."},{t:"Les immigrés sont **deux fois moins** au chômage",why:"That is the reverse."}]},
+ {title:"Critiquer ou rejeter", src:"Selon un sondage, près de quatre musulmans sur cinq jugent la laïcité, **telle qu'elle est appliquée**, discriminatoire envers eux.",
+  chain:["Selon un sondage, ((près de 80 %|4 out of 5 = 80 %.)) des musulmans trouvent que la laïcité est appliquée de façon discriminatoire.","((Une large majorité|80 % is a large majority.)) des musulmans critique ((la manière dont|« telle qu'elle est appliquée » = the way in which it is applied. The nuance is still here.)) la laïcité est appliquée.","Une large majorité des musulmans [[rejette la laïcité]].","Les musulmans sont contre la République !"],
+  why:"Criticising **how** a rule is applied is not rejecting the rule. « telle qu'elle est appliquée » looked like a detail. It carried the whole meaning.",
+  fixed:"Une large majorité des musulmans critique **l'application** de la laïcité.",
+  fix:[{t:"critique **l'application** de la laïcité",ok:1,why:"One noun, « l'application », brings the nuance back."},{t:"**ignore** la laïcité",why:"« ignorer » = not to know. The survey does not say that."},{t:"critique **le principe même** de la laïcité",why:"That is the rumour again. The survey is about the way it is applied."}]},
+ {title:"Les voix et les gens", src:"Au second tour de la présidentielle de 2022, Marine Le Pen a obtenu 41,5 % des **{{suffrages exprimés|valid votes cast}}**.",
+  chain:["En 2022, ((plus de 40 %|41.5 % is more than 40 %.)) des suffrages exprimés sont allés à Marine Le Pen ((au second tour|The detail is still correct.)).","En 2022, environ quatre ((électeurs qui ont voté|« suffrages exprimés »: people who actually voted. Correct.)) sur dix ont choisi Marine Le Pen.","En 2022, quatre [[Français]] sur dix ont choisi Marine Le Pen.","Presque la moitié de la France vote RN !"],
+  why:"« Français » includes children, people who are not registered, and everyone who stayed at home. A percentage always needs its **of what?**",
+  fixed:"En 2022, quatre **votants** sur dix ont choisi Marine Le Pen.",
+  fix:[{t:"quatre **votants** sur dix",ok:1,why:"« un votant » is someone who voted. Always say what your percentage is a percentage of."},{t:"quatre **habitants** sur dix",why:"That is even wider than « Français »."},{t:"quatre **députés** sur dix",why:"This was a presidential election, not a vote in Parliament."}]}],
+ defi:{task:"Now you write the correction. A friend posts: « En France, la religion est interdite à l'école. » In two sentences, say what is true, what is false, and why the difference matters.", start:"« Ce n'est pas la religion qui…, mais… », « Contrairement à ce que dit cette rumeur, … »", ideas:[["what the rule really covers (les signes religieux)","signe"],["a contrast (mais, en revanche, contrairement…)","mais|en revanche|contrairement|pourtant|cependant"],["freedom or neutrality","libert|libre|neutr"]],
+  model:"Contrairement à ce que dit cette rumeur, ce n'est pas la religion qui est interdite à l'école publique, mais le port de signes religieux ostensibles par les élèves. Chacun reste libre de croire ou de ne pas croire : confondre les deux donne une fausse image de la laïcité."},
+ src:[["The first five statements are the ones used, with their sources, in FR8 · Maîtriser le contenu on this site","FR8_immigration_defis_maitrise_du_contenu.html"],["Conseil constitutionnel, résultats du second tour, 24 avril 2022","https://www.conseil-constitutionnel.fr/decision/2022/2022197PDR.htm"]]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · Le caméléon — A-Level French</title>
+<meta name="description" content="A-Level French, Vocabulary: a game. One word, three lives. A single French word fits three sentences and changes meaning in each, as a chameleon changes colour. Catch it before you have seen all three.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"fr", engine:"chameleon", section:"S2", sectionName:"Vocabulary", color:"#2F7D5B", tint:"#EAF6F0",
+ title:"Le caméléon",
+ lead:"One word, three lives. A single French word fits three sentences and changes meaning in each, as a chameleon changes colour. Catch it before you have seen all three.",
+ meta:"Vocabulary · words with several meanings · 8 chameleons · about 12 min",
+ how:["Read the first sentence and try a word. The article does not matter, and neither do accents.","Not sure? Ask for another sentence. A wrong try brings one too.","Then say what the word means each time."],
+ /* s: [sentence with ___, meaning in English] */
+ rounds:[
+ {title:"Le premier", a:["voix"], s:[["Après le concert, la chanteuse avait perdu sa ___.","her voice"],["Le candidat a obtenu 40 % des ___.","votes"],["Ce député veut être la ___ des plus pauvres.","someone who speaks for them"]], near:{votes:"« votes » is close, but the idiomatic word fits here."}, why:"From the voice to the vote: you once voted aloud. « donner sa voix à » = to vote for."},
+ {title:"Le deuxième", a:["droit"], s:[["Elle veut devenir avocate : elle étudie le ___.","law, as a subject"],["Tout le monde a le ___ de manifester.","a right"],["Allez tout ___, puis tournez à gauche.","straight ahead"]], near:{loi:"« la loi » is one law. The subject you study has another name."}, why:"**le droit** = law as a whole; **une loi** = one law. A distinction worth marks in Theme 3."},
+ {title:"Le troisième", a:["poste"], s:[["Elle a postulé pour un ___ de directrice.","a job"],["Le suspect a passé la nuit au ___ de police.","a station"],["En 1943, ils écoutaient Londres sur un vieux ___.","a radio set"]], near:{travail:"« un travail » does not fit with « de directrice ».",emploi:"« un emploi » does not fit with « de directrice »."}, why:"**un** poste is a job, a station or a set. **la** poste is the post office: the gender changes everything."},
+ {title:"Le quatrième", a:["régime"], s:[["Le ___ de Vichy a supprimé les élections.","a political system"],["Le médecin lui a conseillé un ___ sans sel.","a diet"],["L'usine tourne à plein ___.","full speed"]], why:"The common idea is a **rule**: how a country, a body or an engine is run."},
+ {title:"Le cinquième", a:["siège"], s:[["Ce petit parti a perdu son unique ___ à l'Assemblée.","a seat in Parliament"],["Le ___ de l'entreprise se trouve à Lille.","headquarters"],["La ville affamée a résisté à un long ___.","a siege"]], near:{place:"« une place » is feminine, and it will not fit the next sentences."}, why:"All three come from **sitting**: a member sits, a company is seated somewhere, an army sits down outside the walls."},
+ {title:"Le sixième", a:["titre"], s:[["Sans ___ de séjour, il ne peut pas travailler légalement.","a permit"],["Le ___ du film annonce déjà son thème.","the name of a work"],["Elle a remporté le ___ de championne de France.","a sporting honour"]], near:{permis:"« un permis de séjour » exists. In France, the official word is another one.",carte:"« une carte de séjour » exists, but « sans carte » will not fit the next sentences."}, why:"« un titre de séjour » is the official term in Theme 3. A « titre » gives you the right to be called something, or to be somewhere."},
+ {title:"Le septième", a:["cadre"], s:[["Son père est ___ dans une grande banque.","an executive"],["Dans le ___ de cette réforme, les cours commenceront plus tard.","as part of"],["Ils vivent dans un ___ magnifique, au bord d'un lac.","surroundings"]], why:"First a picture frame, then everything that surrounds or holds together. « dans le cadre de » lifts any essay."},
+ {title:"Le huitième", a:["part"], s:[["Une ___ importante des jeunes ne vote pas.","a proportion"],["Des milliers de lycéens ont pris ___ à la manifestation.","joined in"],["C'est très gentil de ta ___.","from you"]], near:{partie:"« une partie » is close, but « prendre partie » does not exist."}, why:"**une part** is a share, **une partie** a section, **un parti** a political party. Three words students mix up every year."}],
+ defi:{task:"Tame a chameleon of your own. Write two sentences with the same French word in two different meanings. Ideas: **bourse, mouvement, politique, manifestation, course, carte**.", start:"« la bourse » (a grant / the stock exchange), « la politique » (politics / a policy)", ideas:[["one word used in two sentences","\\b(\\w{5,})\\b.*\\b\\1\\b"],["two full sentences (at least 12 words)","(\\S+ +){11}"]],
+  model:"Grâce à une bourse, elle a pu étudier à Paris. — Les actions de cette entreprise ont chuté en bourse."}
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

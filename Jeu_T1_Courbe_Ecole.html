@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La courbe de l'école — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 1: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "curve",
+ "section": "T1",
+ "sectionName": "Theme 1",
+ "color": "#8A2B2B",
+ "tint": "#FAEDEA",
+ "title": "La courbe de l'école",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 1 · education · 4 graphs · about 10 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the four graphs. In two or three sentences, describe the trend and say what it shows about French schools.",
+  "start": "« La courbe montre que… », « Après avoir…, … », « Cela s'explique par… »",
+  "ideas": [
+   [
+    "a trend verb (augmenter, baisser, se stabiliser…)",
+    "augment|baiss|hausse|rebond|croit|croiss|remont|reflu|redui|diminu|stabilis|recul|chut|grimp|progress|plafonn|effondr|quadrupl|doubl|tripl|passe|bondi|explos|stagn|divis|multipli"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "explique|a cause|grace a|parce que|car |en raison|puisque|loi|crise|reforme|du a|entraine"
+   ]
+  ],
+  "model": "Depuis 2018, le score des élèves français en maths s'est effondré : il est passé de 495 à 458 points. Pourtant, 80 % des jeunes obtiennent le bac. On peut donc se demander si l'école ne réussit pas mieux à distribuer des diplômes qu'à élever le niveau, car un diplôme ne garantit pas les connaissances."
+ },
+ "src": [
+  [
+   "Insee, bacheliers dans une génération 1985-2020",
+   "https://www.insee.fr/fr/statistiques/5432451"
+  ],
+  [
+   "DEPP, baccalauréat 2025",
+   "https://www.education.gouv.fr/sites/default/files/document/Education%20nationale_DEPP_NI%2026-05-Bac.pdf-479534.pdf"
+  ],
+  [
+   "Insee, bacheliers en 2022",
+   "https://www.insee.fr/fr/statistiques/fichier/version-html/7658986/FPORSOC23-F8.pdf"
+  ],
+  [
+   "Insee, apprentis 2018-2023",
+   "https://www.insee.fr/fr/statistiques/8305506"
+  ],
+  [
+   "SIES, apprentissage dans le supérieur et aides de 2020",
+   "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-09/nf-sies-2025-21-37938.pdf"
+  ],
+  [
+   "DEPP, apprentissage en 2017",
+   "https://www.education.gouv.fr/depp/l-apprentissage-au-31-decembre-2017-11630"
+  ],
+  [
+   "DEPP, apprentissage en 2024",
+   "https://rh.newstank.fr/file/public/870e986efd82caab8310d91aedd5bc79/note-information-25-44-juillet-2025-depp.pdf"
+  ],
+  [
+   "DEPP, apprentissage en 2025",
+   "https://www.education.gouv.fr/depp/l-apprentissage-au-31-decembre-2023-452517"
+  ],
+  [
+   "DEPP, PISA 2025 : mathématiques",
+   "https://www.education.gouv.fr/sites/default/files/document/depp-ni-2026-40pisa-mathspdf-520231.pdf"
+  ],
+  [
+   "DEPP, PISA 2018 : mathématiques",
+   "https://education.gouv.fr/media/16991/download"
+  ],
+  [
+   "Fondation iFRAP, PISA 2000-2018",
+   "https://www.ifrap.org/education-et-culture/les-evolutions-du-classement-francais-au-test-pisa-depuis-25-ans"
+  ],
+  [
+   "Observatoire des inégalités, jeunes sans diplôme depuis 1978",
+   "https://www.inegalites.fr/De-moins-en-moins-de-jeunes-sans-diplome?id_theme=17"
+  ],
+  [
+   "Insee, sortants précoces depuis 2003",
+   "https://www.insee.fr/fr/statistiques/8305502"
+  ],
+  [
+   "Insee, sortants précoces en 2024",
+   "https://www.insee.fr/fr/statistiques/2407835"
+  ]
+ ],
+ "rounds": [
+ {"title":"Le bac pour tous ?","unit":"% d'une génération","x":[1985,2025],"y":[0,100],"xt":[1985,1990,1995,2000,2005,2010,2015,2020,2025],"yt":[0,20,40,60,80,100],
+  "text":"En 1985, **moins d'un jeune sur trois** obtenait le bac. En dix ans, cette part **a plus que doublé**. Elle **a ensuite stagné** jusqu'en 2010, avant de **repartir à la hausse** grâce au {{bac professionnel|vocational baccalauréat}}. Après {{un pic|a peak}} **en 2020**, l'année du Covid, elle est revenue **autour de 80 %**.",
+  "real":[[1985,29.4],[1990,43.5],[1995,62.7],[2000,62.8],[2005,61.2],[2010,65],[2012,78.4],[2015,77.8],[2018,80.6],[2020,87.1],[2022,80],[2025,80.1]],"lab":[1985,1995,2010,2020,2025],"below":[2010],"key":"steep rise to 1995, flat until 2010, second rise to 2012, peak in 2020, back to about 80 %",
+  "rules":[{"a":1985,"b":1995,"dir":"up","min":0.2,"m":"« a plus que doublé »: a steep climb in ten years."},{"a":1995,"at":62.7,"tol":12,"m":"« plus que doublé »: more than twice the height of the red dot."},{"a":1996,"b":2009,"dir":"flat","max":0.12,"m":"« a stagné »: level until 2010."},{"a":2010,"b":2013,"dir":"up","min":0.06,"m":"« repartir à la hausse »: up again after 2010."},{"a":2018,"b":2020,"dir":"up","min":0.015,"m":"« un pic en 2020 »: a small peak here."},{"a":2020,"b":2022,"dir":"down","min":0.015,"m":"« est revenue »: down again after the peak."},{"a":2025,"at":80,"tol":8,"m":"« autour de 80 % »: check where the curve ends."}],
+  "note":"In 2020 the exams were cancelled and marks came from the year's work. When a peak has a special cause, say so: it is not a trend.",
+  "say":{"t":"La part des bacheliers {0} entre 1985 et 1995, puis elle {1} pendant quinze ans.","bank":["a plus que doublé","a diminué de moitié","a stagné","s'est envolée"],"ans":["a plus que doublé","a stagné"],"why":"**un bachelier** is someone who has passed the bac, not an unmarried man (**un célibataire**)."}},
+ {"title":"Le boom de l'apprentissage","unit":"milliers d'apprentis","x":[2017,2025],"y":[0,1200],"xt":[2017,2018,2019,2020,2021,2022,2023,2024,2025],"yt":[0,300,600,900,1200],
+  "text":"Jusqu'en 2019, le nombre d'apprentis **progressait lentement**. Puis, grâce aux {{aides à l'embauche|hiring subsidies}} créées en 2020, il **a explosé** : il **a doublé en trois ans**. Depuis 2023, la hausse **s'est essoufflée**, et 2025 marque même **un léger recul**.",
+  "real":[[2017,430],[2018,448],[2019,479],[2020,630],[2021,834],[2022,954],[2023,1021],[2024,1050],[2025,1020]],"lab":[2017,2019,2022,2024,2025],"below":[2019,2025],"key":"slow rise to 2019, doubles by 2022, flattens out near a million, slight fall in 2025",
+  "rules":[{"a":2017,"b":2019,"dir":"up","min":0.012,"m":"« progressait lentement »: a gentle rise at first."},{"a":2019,"b":2022,"dir":"up","min":0.25,"m":"« a explosé »: a steep climb here."},{"a":2022,"at":954,"tol":140,"m":"« a doublé en trois ans »: compare 2022 with 2019."},{"a":2023,"b":2025,"dir":"flat","m":"« s'est essoufflée »: nearly level at the end."},{"a":2024,"b":2025,"dir":"down","min":0.006,"m":"« un léger recul »: the very end goes down a little."}],
+  "note":"Most apprentices are now in higher education, not in a bakery: a useful surprise in a Paper 3 answer on education.",
+  "say":{"t":"Le nombre d'apprentis {0} grâce aux aides de l'État, mais la hausse {1} aujourd'hui.","bank":["a doublé","a chuté","s'essouffle","s'accélère"],"ans":["a doublé","s'essouffle"],"why":"**s'essouffler** = to run out of breath: a vivid way to say that growth is slowing down."}},
+ {"title":"Les maths à 15 ans","unit":"score moyen PISA","x":[2003,2025],"y":[440,520],"xt":[2003,2006,2009,2012,2015,2018,2022,2025],"yt":[440,460,480,500,520],
+  "text":"Entre 2003 et 2006, le score des élèves français en maths **a nettement baissé**. Il est ensuite {{resté stable|has stayed level}} **pendant douze ans**. Mais depuis 2018, il **s'effondre** : en 2025, il est **au plus bas**.",
+  "real":[[2003,511],[2006,496],[2009,497],[2012,495],[2015,493],[2018,495],[2022,474],[2025,458]],"lab":[2003,2006,2018,2025],"below":[],"key":"falls from 2003 to 2006, level to 2018, then falls steeply to its lowest point in 2025",
+  "rules":[{"a":2003,"b":2006,"dir":"down","min":0.09,"m":"« a nettement baissé »: down at the start."},{"a":2006,"b":2018,"dir":"flat","m":"« resté stable »: level for twelve years."},{"a":2018,"b":2022,"dir":"down","min":0.13,"m":"« s'effondre »: a steep fall from 2018."},{"a":2022,"b":2025,"dir":"down","min":0.08,"m":"« au plus bas »: it keeps falling to 2025."}],
+  "note":"Look at the axis: it starts at 440, not at 0, so every change looks bigger. The average of the OECD countries fell too, to 463 in 2025.",
+  "say":{"t":"Après douze années de {0}, le niveau en maths {1} depuis 2018.","bank":["stabilité","croissance","s'est effondré","a rebondi"],"ans":["stabilité","s'est effondré"],"why":"Turning a verb into a noun (« rester stable » → « la stabilité ») makes a sentence denser and more formal."}},
+ {"title":"Quitter l'école trop tôt","unit":"% des 18-24 ans","x":[1978,2024],"y":[0,50],"xt":[1978,1985,1995,2005,2015,2024],"yt":[0,10,20,30,40,50],
+  "text":"En 1978, **quatre jeunes sur dix** avaient quitté l'école {{avec le brevet au mieux|with a lower-secondary certificate at best}}. En vingt-cinq ans, cette part **a été divisée par plus de trois**. Depuis 2003, elle **baisse encore, mais lentement**, et se situe aujourd'hui **sous les 10 %**.",
+  "real":[[1978,41],[2003,11.3],[2008,10.5],[2023,7.6],[2024,7.7]],"lab":[1978,2003,2024],"below":[],"key":"large fall from about 40 % to about 11 % in 2003, then a slow fall to under 10 %",
+  "rules":[{"a":1978,"b":2003,"dir":"down","min":0.4,"m":"« divisée par plus de trois »: a long fall until 2003."},{"a":2003,"at":11.3,"tol":5,"m":"« divisée par plus de trois »: a third of 40, or less."},{"a":2004,"b":2024,"dir":"flat","m":"« lentement »: nearly level after 2003."},{"a":2003,"b":2024,"dir":"down","min":0.02,"m":"« baisse encore »: slightly down, not flat."},{"a":2024,"at":7.7,"tol":2.8,"m":"« sous les 10 % »: check where the curve ends."}],
+  "note":"People often say that school « produces » more and more failure. This graph says the opposite: a strong counter-argument.",
+  "say":{"t":"La part des jeunes sans diplôme {0} par plus de trois ; depuis 2003, elle baisse {1}.","bank":["a été divisée","a été multipliée","plus lentement","de plus en plus vite"],"ans":["a été divisée","plus lentement"],"why":"« divisé par » / « multiplié par »: the two easiest ways to compare a start and an end."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La courbe de la famille — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 1: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "curve",
+ "section": "T1",
+ "sectionName": "Theme 1",
+ "color": "#8A2B2B",
+ "tint": "#FAEDEA",
+ "title": "La courbe de la famille",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 1 · family · 3 graphs · about 8 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the three graphs. In two or three sentences, describe the trend and say what it shows about French families.",
+  "start": "« La courbe montre que… », « Après avoir…, … », « Cela s'explique par… »",
+  "ideas": [
+   [
+    "a trend verb (augmenter, baisser, se stabiliser…)",
+    "augment|baiss|hausse|rebond|croit|croiss|remont|reflu|redui|diminu|stabilis|recul|chut|grimp|progress|plafonn|effondr|quadrupl|doubl|tripl|passe|bondi|explos|stagn|divis|multipli"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "explique|a cause|grace a|parce que|car |en raison|puisque|loi|crise|reforme|du a|entraine"
+   ]
+  ],
+  "model": "Depuis 1975, la part des naissances hors mariage a fortement augmenté avant de se stabiliser autour de 60 %. Cela s'explique par l'évolution des mentalités : on n'a plus besoin d'être marié pour fonder une famille."
+ },
+ "src": [
+  [
+   "Ined, naissances hors mariage de 1975 à 2015",
+   "https://www.ined.fr/fr/tout-savoir-population/chiffres-graphiques-tableaux/fecondite-en-france-en-chiffres-situation"
+  ],
+  [
+   "Insee, naissances hors mariage 1994-2025 (method changed in 2022-2023)",
+   "https://www.insee.fr/fr/statistiques/2381394"
+  ],
+  [
+   "Insee, Bilan démographique 2025",
+   "https://www.insee.fr/fr/statistiques/8719824"
+  ],
+  [
+   "Insee, fécondité 1995-2016",
+   "https://insee.fr/fr/statistiques/3675496"
+  ],
+  [
+   "Insee, mariages et Pacs 1990-2025",
+   "https://insee.fr/fr/statistiques/2381498"
+  ]
+ ],
+ "rounds": [
+ {"title":"Naître hors mariage","unit":"% des naissances","x":[1975,2024],"y":[0,80],"xt":[1975,1985,1995,2005,2015],"yt":[0,20,40,60,80],
+  "text":"En 1975, **moins d'un bébé sur dix** naissait de parents non mariés. Cette part a ensuite augmenté **sans interruption pendant quarante ans**. Depuis 2015, elle **s'est stabilisée** autour de 60 %.",
+  "real":[[1975,9],[1985,20],[1995,38],[2005,47],[2015,58],[2024,59.7]],"lab":[1975,1995,2015,2024],"key":"rises steadily from 1975 to 2015, then levels off near 60 %",
+  "rules":[{"a":1975,"b":1995,"dir":"up","min":0.2,"m":"« augmenté sans interruption »: the curve must climb here."},{"a":1995,"b":2015,"dir":"up","min":0.1,"m":"« pendant quarante ans »: it is still climbing here."},{"a":2015,"b":2024,"dir":"flat","m":"« s'est stabilisée »: from 2015 the curve is flat."},{"a":2020,"at":60,"tol":10,"m":"« autour de 60 % »: the flat part sits at the wrong height."}],
+  "note":"Being married is no longer the condition for having children: a strong Paper 3 argument about changing families.",
+  "say":{"t":"La part des naissances hors mariage {0} depuis 1975, avant de {1} autour de 60 %.","bank":["a fortement augmenté","a légèrement baissé","se stabiliser","s'effondrer"],"ans":["a fortement augmenté","se stabiliser"],"why":"« fortement » and « légèrement » go between **a** and the participle. After **avant de**, use the infinitive."}},
+ {"title":"Combien d'enfants ?","unit":"enfants par femme","x":[1995,2025],"y":[1.4,2.2],"xt":[1995,2000,2005,2010,2015,2020,2025],"yt":[1.4,1.6,1.8,2,2.2],
+  "text":"La fécondité **a progressé** de 1995 à 2006, avant d'atteindre {{un palier|a plateau: it stops rising and stays level}} autour de **deux enfants** par femme. Mais à partir de 2014, elle **recule nettement** : en 2025, elle est même {{passée sous|dropped below}} son niveau de 1995.",
+  "real":[[1995,1.73],[1999,1.81],[2006,2],[2010,2.03],[2014,2],[2017,1.89],[2020,1.82],[2023,1.66],[2025,1.56]],"lab":[1995,2010,2025],"key":"rises to 2006, plateau near 2 until 2014, clear fall below the 1995 level",
+  "rules":[{"a":1995,"b":2006,"dir":"up","min":0.15,"m":"« a progressé »: the curve rises here."},{"a":2006,"b":2014,"dir":"flat","m":"« un palier »: here the curve stays level."},{"a":2010,"at":2,"tol":0.12,"m":"« autour de deux enfants »: check the height of the plateau."},{"a":2014,"b":2025,"dir":"down","min":0.25,"m":"« recule nettement »: a clear fall here."},{"a":2025,"at":1.55,"tol":0.15,"m":"« sous son niveau de 1995 »: the end must be lower than the start."}],
+  "note":"In 2025 France recorded more deaths than births for the first time since the end of the Second World War.",
+  "say":{"t":"Après avoir atteint {0} vers 2010, la fécondité ne cesse de {1}.","bank":["un sommet","un creux","diminuer","grimper"],"ans":["un sommet","diminuer"],"why":"**Un sommet** is a peak, **un creux** is a low point. « ne cesse de » + infinitive = keeps on doing."}},
+ {"title":"L'année sans mariages","unit":"milliers de mariages","x":[2018,2025],"y":[100,300],"xt":[2018,2019,2020,2021,2022,2023,2024,2025],"yt":[100,150,200,250,300],
+  "text":"En 2020, le nombre de mariages **s'est effondré** à cause de la crise sanitaire. **Dès l'année suivante**, il a **presque retrouvé** son niveau de 2019. Depuis 2022, il est {{resté stable|has stayed level}}, **un peu au-dessus** de ce niveau.",
+  "real":[[2018,234.7],[2019,224.7],[2020,154.6],[2021,218.8],[2022,241.7],[2023,241.1],[2024,248.2],[2025,251]],"lab":[2018,2020,2022,2025],"below":[2020],"key":"collapses in 2020, recovers in 2021, stable and slightly higher from 2022",
+  "rules":[{"a":2019,"b":2020,"dir":"down","min":0.18,"m":"« s'est effondré »: 2020 needs a dramatic drop."},{"a":2020,"b":2021,"dir":"up","min":0.15,"m":"« dès l'année suivante »: the rebound comes straight away, in 2021."},{"a":2021,"at":218,"tol":26,"m":"« presque retrouvé son niveau de 2019 »: compare the height with 2019."},{"a":2022,"b":2025,"dir":"flat","m":"« resté stable »: level from 2022."},{"a":2019,"b":2024,"dir":"up","min":0.01,"m":"« un peu au-dessus »: the end must be slightly higher than 2019."}],
+  "note":"One year is not a trend: 2020 is an accident on the graph. Saying so shows the examiner you can read data.",
+  "say":{"t":"Après {0} brutale en 2020, les mariages ont connu {1} spectaculaire.","bank":["une chute","une hausse","un rebond","un recul"],"ans":["une chute","un rebond"],"why":"**Un rebond** is a recovery after a fall. « brutale » agrees with **une chute**."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

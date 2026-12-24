@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La courbe politique — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 3: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "curve",
+ "section": "T3",
+ "sectionName": "Theme 3",
+ "color": "#B3452C",
+ "tint": "#FCEEE9",
+ "title": "La courbe politique",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 3 · politics · 4 graphs · about 10 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the four graphs. In two or three sentences, describe the trend and say what it shows about politics in France.",
+  "start": "« La courbe montre que… », « Après avoir…, … », « Cela s'explique par… »",
+  "ideas": [
+   [
+    "a trend verb (augmenter, baisser, se stabiliser…)",
+    "augment|baiss|hausse|rebond|croit|croiss|remont|reflu|redui|diminu|stabilis|recul|chut|grimp|progress|plafonn|effondr|quadrupl|doubl|tripl|passe|bondi|explos|stagn|divis|multipli"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "explique|a cause|grace a|parce que|car |en raison|puisque|loi|crise|reforme|du a|entraine"
+   ]
+  ],
+  "model": "En 2022, plus d'un électeur sur deux ne s'est pas déplacé aux législatives, mais l'abstention s'est effondrée en 2024. Cela s'explique par l'enjeu : beaucoup d'électeurs voulaient soit porter le RN au pouvoir, soit lui faire barrage."
+ },
+ "src": [
+  [
+   "The Times of Israel (AFP), histoire du FN-RN",
+   "https://fr.timesofisrael.com/le-rassemblement-national-la-marche-dun-demi-siecle-vers-le-pouvoir/"
+  ],
+  [
+   "Ministère de l'Intérieur, présidentielle 2007",
+   "https://www.archives-resultats-elections.interieur.gouv.fr/resultats/presidentielle_2007/FE.php"
+  ],
+  [
+   "Public Sénat, présidentielle 2017",
+   "https://www.publicsenat.fr/actualites/non-classe/le-conseil-constitutionnel-proclame-emmanuel-macron-elu-president-de-la-republique"
+  ],
+  [
+   "Présidentielles 2002 et 2012, sièges en 2024 (the figures in the Unit 9 lessons)",
+   ""
+  ],
+  [
+   "Gouvernement, présidentielle 2022, premier tour",
+   "https://www.info.gouv.fr/actualite/election-presidentielle-2022-les-resultats-du-premier-tour"
+  ],
+  [
+   "The Connexion, députés FN-RN 1986-2022",
+   "https://www.connexionfrance.com/French-news/MAP-Which-areas-of-France-have-elected-the-89-new-far-right-MPs"
+  ],
+  [
+   "Vie publique, abstention aux législatives depuis 2002",
+   "https://www.vie-publique.fr/eclairage/294715-participation-et-abstention-aux-elections-legislatives-depuis-2002"
+  ],
+  [
+   "Revue politique et parlementaire, abstention jusqu'en 2017",
+   "https://www.revuepolitique.fr/?p=5321"
+  ],
+  [
+   "Statista (Vie publique), participation 1928-2024",
+   "https://fr.statista.com/statistiques/716531/participation-legislatives--france"
+  ],
+  [
+   "Vie publique, la parité politique",
+   "https://www.vie-publique.fr/eclairage/19618-la-parite-politique"
+  ],
+  [
+   "Europe 1, députées en 2017, 2022 et 2024",
+   "https://www.europe1.fr/node/15134"
+  ]
+ ],
+ "rounds": [
+ {"title":"Le FN-RN à la présidentielle","unit":"% des voix au premier tour","x":[1988,2022],"y":[0,30],"xt":[1988,1995,2002,2007,2012,2017,2022],"yt":[0,10,20,30],
+  "text":"Entre 1988 et 2002, le score du Front national **a progressé lentement**. En 2007, il **a nettement chuté** : Nicolas Sarkozy avait repris une partie de ses thèmes. Depuis que Marine Le Pen a succédé à son père, il **augmente à chaque élection** et **dépasse 20 %** depuis 2017.",
+  "real":[[1988,14.4],[1995,15],[2002,16.9],[2007,10.4],[2012,17.9],[2017,21.3],[2022,23.2]],"lab":[1988,2002,2007,2017,2022],"below":[2007],"key":"slow rise to 2002, sharp fall in 2007, then rises at every election to over 20 %",
+  "rules":[{"a":1988,"b":2002,"dir":"up","min":0.03,"m":"« a progressé lentement »: a gentle rise to 2002."},{"a":2002,"b":2007,"dir":"down","min":0.1,"m":"« a nettement chuté »: a clear fall in 2007."},{"a":2007,"b":2012,"dir":"up","min":0.12,"m":"« augmente à chaque élection »: up from 2007 to 2012."},{"a":2012,"b":2017,"dir":"up","min":0.03,"m":"« augmente à chaque élection »: up again in 2017."},{"a":2017,"b":2022,"dir":"up","min":0.01,"m":"« augmente à chaque élection »: and again in 2022."},{"a":2022,"at":23.2,"tol":4,"m":"« dépasse 20 % »: check where the curve ends."}],
+  "note":"In 2002, 16.9 % was enough for the second round; in 2007, 10.4 % came nowhere near. A party's score also depends on its rivals.",
+  "say":{"t":"Après {0} de 2007, le score du parti {1} à chaque présidentielle.","bank":["le recul","la percée","a augmenté","a diminué"],"ans":["le recul","a augmenté"],"why":"**une percée** = a breakthrough: the right word for 2002 or 2022, but not for 2007."}},
+ {"title":"Des sièges à l'Assemblée","unit":"députés FN-RN et alliés","x":[2002,2024],"y":[0,200],"xt":[2002,2007,2012,2017,2022,2024],"yt":[0,50,100,150,200],
+  "text":"Pendant quinze ans, le parti n'a eu **aucun ou presque aucun** député. Il en avait **moins de dix** en 2017. Puis tout s'accélère : en 2022, ils sont **près de quatre-vingt-dix**, et en 2024, avec leurs alliés, **plus de cent quarante**.",
+  "real":[[2002,0],[2007,0],[2012,2],[2017,8],[2022,89],[2024,143]],"lab":[2002,2017,2022,2024],"below":[],"key":"flat near zero until 2017, then a very steep rise to 89 and 143",
+  "rules":[{"a":2002,"b":2016,"dir":"flat","m":"« aucun ou presque aucun »: flat, close to zero."},{"a":2017,"at":8,"tol":14,"m":"« moins de dix en 2017 »: still almost at zero."},{"a":2017,"b":2022,"dir":"up","min":0.3,"m":"« tout s'accélère »: a steep climb after 2017."},{"a":2022,"at":89,"tol":22,"m":"« près de quatre-vingt-dix »: check the height in 2022."},{"a":2022,"b":2024,"dir":"up","min":0.15,"m":"« plus de cent quarante »: it keeps climbing."},{"a":2024,"at":143,"tol":24,"m":"« plus de cent quarante »: check where the curve ends."}],
+  "note":"Compare this with the first graph: 17 % of the vote in 2002, but no seats. The two-round system long kept the party out of the Assemblée.",
+  "say":{"t":"{0} il recueille des millions de voix depuis 2002, le parti n'a obtenu de nombreux sièges {1} 2022.","bank":["Dès qu'","Alors qu'","qu'en","jusqu'en"],"ans":["Alors qu'","qu'en"],"why":"« ne… que » = only: « n'a obtenu de nombreux sièges **qu'en** 2022 ». **alors que** sets two facts against each other; **dès que** (as soon as) would say that one follows the other."}},
+ {"title":"Ceux qui ne votent pas","unit":"% d'abstention (législatives, 1er tour)","x":[1997,2024],"y":[0,70],"xt":[1997,2002,2007,2012,2017,2022],"yt":[0,20,40,60],
+  "text":"De 1997 à 2022, l'abstention aux législatives **n'a cessé de progresser**, jusqu'à toucher **plus d'un électeur sur deux**. Mais en 2024, après la {{dissolution|the calling of a snap election}}, elle **s'est effondrée** et est revenue **à son niveau de 1997**.",
+  "real":[[1997,32],[2002,35.6],[2007,39.6],[2012,42.8],[2017,51.3],[2022,52.5],[2024,33.3]],"lab":[1997,2012,2022,2024],"below":[2024],"key":"rises steadily from about a third to over half in 2022, then drops back to a third in 2024",
+  "rules":[{"a":1997,"b":2007,"dir":"up","min":0.05,"m":"« n'a cessé de progresser »: rising from the start."},{"a":2007,"b":2017,"dir":"up","min":0.08,"m":"« n'a cessé de progresser »: still rising here."},{"a":2022,"at":52.5,"tol":8,"m":"« plus d'un électeur sur deux »: above 50 % in 2022."},{"a":2022,"b":2024,"dir":"down","min":0.15,"m":"« s'est effondrée »: a sudden drop in 2024."},{"a":2024,"at":33.3,"tol":7,"m":"« à son niveau de 1997 »: back to the height of the red dot."}],
+  "note":"When voters feel that a lot is at stake, they come back. This helps you to answer « Les Français s'intéressent-ils encore à la politique ? »",
+  "say":{"t":"L'abstention {0} pendant vingt-cinq ans, {1} les législatives de 2024 mobilisent à nouveau les électeurs.","bank":["a progressé","a reculé","jusqu'à ce que","depuis que"],"ans":["a progressé","jusqu'à ce que"],"why":"**jusqu'à ce que** + subjunctive (here « mobilisent » is the subjunctive): a C1 structure in a simple sentence."}},
+ {"title":"Les femmes députées","unit":"% de femmes à l'Assemblée","x":[1988,2024],"y":[0,50],"xt":[1988,1993,1997,2002,2007,2012,2017,2022],"yt":[0,10,20,30,40,50],
+  "text":"Au début des années 1990, l'Assemblée comptait **à peine 6 %** de femmes. Après la loi sur la {{parité|equal numbers of women and men}} de 2000, la part des députées **a grimpé**, d'abord lentement, puis de plus en plus vite, jusqu'à **un record en 2017**. Depuis, elle **recule légèrement**.",
+  "real":[[1988,5.7],[1993,6.1],[1997,10.9],[2002,12.3],[2007,18.5],[2012,26.9],[2017,38.8],[2022,37.3],[2024,36.1]],"lab":[1993,2002,2017,2024],"below":[2024],"key":"flat near 6 % to 1993, rises faster and faster to a record in 2017, slight fall since",
+  "rules":[{"a":1988,"b":1993,"dir":"flat","m":"« à peine 6 % »: flat at the start."},{"a":1993,"b":2007,"dir":"up","min":0.12,"m":"« a grimpé »: up from the mid-1990s."},{"a":2007,"b":2017,"dir":"up","min":0.22,"m":"« de plus en plus vite »: steeper here."},{"a":2017,"at":38.8,"tol":6,"m":"« un record en 2017 »: check the height of the peak."},{"a":2017,"b":2024,"dir":"down","min":0.02,"m":"« recule légèrement »: slightly down at the end."}],
+  "note":"Some parties still prefer to pay a fine rather than put forward enough women: a ready-made argument on whether laws are enough.",
+  "say":{"t":"La part des femmes à l'Assemblée {0} depuis 2002, mais la parité est {1} d'être atteinte.","bank":["a triplé","a été divisée par trois","loin","sur le point"],"ans":["a triplé","loin"],"why":"**loin d'être** = far from being. **sur le point d'** = about to: at 36 %, that would not be true."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

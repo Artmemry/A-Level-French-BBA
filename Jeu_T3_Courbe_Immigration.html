@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La courbe de l'immigration — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 3: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "curve",
+ "section": "T3",
+ "sectionName": "Theme 3",
+ "color": "#B3452C",
+ "tint": "#FCEEE9",
+ "title": "La courbe de l'immigration",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 3 · immigration · 3 graphs · about 8 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the three graphs. In two or three sentences, describe the trend and say what it shows about immigration in France.",
+  "start": "« La courbe montre que… », « Après avoir…, … », « Cela s'explique par… »",
+  "ideas": [
+   [
+    "a trend verb (augmenter, baisser, se stabiliser…)",
+    "augment|baiss|hausse|rebond|croit|croiss|remont|reflu|redui|diminu|stabilis|recul|chut|grimp|progress|plafonn|effondr|quadrupl|doubl|tripl|passe|bondi|explos|stagn|divis|multipli"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "explique|a cause|grace a|parce que|car |en raison|puisque|loi|crise|reforme|du a|entraine"
+   ]
+  ],
+  "model": "La part des immigrés est restée stable de 1975 à 1999, avant d'augmenter à nouveau pour dépasser 10 %. Cela montre que l'immigration n'est pas un phénomène récent : elle avait déjà plus que doublé entre 1911 et 1931, parce que la France avait besoin de main-d'œuvre."
+ },
+ "src": [
+  [
+   "Insee, immigrés depuis 1911",
+   "https://www.insee.fr/fr/statistiques/8612512"
+  ],
+  [
+   "Insee, l'essentiel sur les immigrés et les étrangers",
+   "https://insee.fr/fr/statistiques/3633212"
+  ],
+  [
+   "Insee, immigrés en 2010, 2020 et 2025",
+   "https://www.insee.fr/fr/statistiques/8996938"
+  ],
+  [
+   "Insee, note on the change of method in 2024",
+   "https://www.insee.fr/fr/statistiques/fichier/2383177/Note_methodo_rupture_serie_immigration.pdf"
+  ],
+  [
+   "Sénat, demandes d'asile 2015-2025",
+   "https://www.senat.fr/fileadmin/cru-1783325159/Commissions/Finances/2025-2026/Controles/Essentiel_post-commission_couts_de_l_asile.pdf"
+  ],
+  [
+   "Demandes d'asile en 2020 (Ofpra)",
+   "https://www.data.gouv.fr/fr/datasets/634d2c2111a06aed206d68ab/"
+  ],
+  [
+   "Demandes d'asile en 2021 (Ofpra)",
+   "https://www.data.gouv.fr/fr/datasets/634e77da273b450a86b0fced/"
+  ],
+  [
+   "Ofpra, rapport 2022",
+   "https://www.ofpra.gouv.fr/sites/default/files/2023-07/OFPRA_RA_2022_WEB%20-%20m%C3%A0j%2007.pdf"
+  ],
+  [
+   "Ofpra, rapport 2023",
+   "https://www.vie-publique.fr/files/rapport/pdf/294939.pdf"
+  ],
+  [
+   "Ofpra, rapport 2025",
+   "https://www.vie-publique.fr/files/rapport/pdf/305271.pdf"
+  ],
+  [
+   "Insee, immigrés par pays d'origine 1968-2021",
+   "https://www.insee.fr/fr/statistiques/6793226"
+  ]
+ ],
+ "rounds": [
+ {"title":"Un siècle d'immigration","unit":"% de la population","x":[1911,2025],"y":[0,14],"xt":[1911,1931,1954,1975,1999,2025],"yt":[0,2,4,6,8,10,12],
+  "text":"Entre 1911 et 1931, la part des immigrés dans la population **a plus que doublé**. Elle **a ensuite reculé** jusqu'en 1946, avant de **remonter** pendant les {{Trente Glorieuses|the thirty years of post-war growth}}. De 1975 à 1999, elle **n'a pratiquement pas bougé**. Depuis, elle **augmente à nouveau** et **dépasse 10 %**.",
+  "real":[[1911,2.8],[1921,3.7],[1926,5.7],[1931,6.6],[1936,5.6],[1946,5],[1954,5.4],[1962,6.2],[1968,6.5],[1975,7.4],[1982,7.4],[1990,7.3],[1999,7.3],[2006,8.1],[2010,8.5],[2020,10.2],[2023,10.7],[2025,11.6]],"lab":[1931,1946,1975,1999,2025],"below":[1946,1999],"key":"doubles to 1931, falls to 1946, rises to 1975, level to 1999, rises above 10 %",
+  "rules":[{"a":1911,"b":1931,"dir":"up","min":0.15,"m":"« a plus que doublé »: a clear rise to 1931."},{"a":1931,"b":1946,"dir":"down","min":0.05,"m":"« a ensuite reculé »: down between 1931 and 1946."},{"a":1946,"b":1975,"dir":"up","min":0.09,"m":"« remonter »: up again after the war."},{"a":1975,"b":1999,"dir":"flat","m":"« n'a pratiquement pas bougé »: level here."},{"a":1999,"b":2025,"dir":"up","min":0.16,"m":"« augmente à nouveau »: up from 1999."},{"a":2025,"at":11.6,"tol":1.6,"m":"« dépasse 10 % »: check where the curve ends."}],
+  "note":"The way of counting changed in 2024, so part of the last rise comes from the method. Three waves in one graph: great material for « les faits migratoires ».",
+  "say":{"t":"La part des immigrés {0} de 1975 à 1999, {1} repartir à la hausse.","bank":["est restée stable","a explosé","avant de","après avoir"],"ans":["est restée stable","avant de"],"why":"**avant de** + infinitive: « avant de repartir ». **après avoir** needs a past participle: « après avoir reculé »."}},
+ {"title":"Les demandes d'asile","unit":"milliers de demandes par an","x":[2015,2025],"y":[0,200],"xt":[2015,2017,2019,2021,2023,2025],"yt":[0,50,100,150,200],
+  "text":"Depuis 2015, les demandes d'asile **ont presque doublé**. La hausse a pourtant été interrompue **en 2020** : avec la fermeture des frontières, elles **ont chuté de plus d'un quart**. Elles **sont ensuite remontées** jusqu'à **un record en 2024**, avant un **léger recul** en 2025.",
+  "real":[[2015,80],[2019,132.8],[2020,96.4],[2021,103.2],[2022,131.3],[2023,142.6],[2024,153.7],[2025,145.3]],"lab":[2015,2019,2020,2024,2025],"below":[2020,2025],"key":"rises to 2019, drops in 2020, climbs to a record in 2024, slight fall in 2025",
+  "rules":[{"a":2015,"b":2019,"dir":"up","min":0.12,"m":"The rise comes first: up from 2015 to 2019."},{"a":2019,"b":2020,"dir":"down","min":0.09,"m":"« ont chuté de plus d'un quart »: a drop in 2020."},{"a":2020,"b":2024,"dir":"up","min":0.15,"m":"« sont ensuite remontées »: up again to 2024."},{"a":2024,"at":153.7,"tol":22,"m":"« presque doublé » since 2015, « un record »: check the height of 2024."},{"a":2024,"b":2025,"dir":"down","min":0.01,"m":"« un léger recul »: the very end goes down a little."}],
+  "note":"Un demandeur d'asile asks for protection; un réfugié has been given it. Mixing them up weakens an AO4 answer at once.",
+  "say":{"t":"Les demandes d'asile {0} en 2020, mais elles {1} un record quatre ans plus tard.","bank":["ont chuté","ont grimpé","ont atteint","ont évité"],"ans":["ont chuté","ont atteint"],"why":"**atteindre un record** = to reach a record. The past participle of « atteindre » is **atteint**."}},
+ {"title":"Venus d'Afrique","unit":"millions d'immigrés nés en Afrique","x":[1968,2023],"y":[0,4],"xt":[1968,1975,1982,1990,1999,2010,2023],"yt":[0,1,2,3,4],
+  "text":"En 1968, **moins d'un million** d'immigrés vivant en France étaient nés en Afrique. Leur nombre **a doublé en une quinzaine d'années** et n'a **jamais cessé d'augmenter** depuis. En 2023, ils étaient **trois millions et demi**.",
+  "real":[[1968,0.64],[1975,1.09],[1982,1.34],[1990,1.5],[1999,1.7],[2006,2.17],[2010,2.36],[2021,3.31],[2023,3.5]],"lab":[1968,1982,1999,2023],"below":[1982],"key":"rises all the way from about 0.6 to 3.5 million, faster after 1999",
+  "rules":[{"a":1968,"b":1982,"dir":"up","min":0.1,"m":"« a doublé en une quinzaine d'années »: up by 1982."},{"a":1982,"b":1999,"dir":"up","min":0.03,"m":"« jamais cessé d'augmenter »: still rising here."},{"a":1999,"b":2023,"dir":"up","min":0.25,"m":"It must climb a lot to reach three and a half million."},{"a":2023,"at":3.5,"tol":0.45,"m":"« trois millions et demi »: check where the curve ends."}],
+  "note":"In 1968 about one immigrant in five was born in Africa; today it is almost one in two. This change links the topic to the colonial past.",
+  "say":{"t":"Le nombre d'immigrés nés en Afrique {0} depuis 1968, {1} s'explique en partie par le passé colonial.","bank":["n'a cessé de croître","n'a cessé de baisser","ce qui","ce que"],"ans":["n'a cessé de croître","ce qui"],"why":"**ce qui** is the subject of « s'explique ». **ce que** would be an object: « ce que la carte montre »."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

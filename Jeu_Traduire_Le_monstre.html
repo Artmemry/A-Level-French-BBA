@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · Le monstre du docteur Traducteur — A-Level French</title>
+<meta name="description" content="A-Level French, Translation into English: a game. A machine has stitched together an English translation. Some parts are healthy, others are not, and it will not say how many. Operate, and the monster gets up and dances.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "monster",
+ "section": "P1TR",
+ "sectionName": "Translation into English",
+ "color": "#3F7D3A",
+ "tint": "#EDF6EA",
+ "title": "Le monstre du docteur Traducteur",
+ "lead": "A machine has stitched together an English translation. Some parts are healthy, others are not, and it will not say how many. Operate, and the monster gets up and dances.",
+ "meta": "Paper 1, Section C · French into English · 6 monsters · about 14 min · you find the errors and retype them",
+ "how": [
+  "Compare the English with the original. Tap a word in any part that is wrong.",
+  "Rewrite that part. You have three tries, and other good versions are accepted.",
+  "Press the lightning when you think it is healthy. If something is still wrong, it falls back down.",
+  "Cutting healthy parts costs you: up to two are allowed. The errors change every time you play."
+ ],
+ "rounds": [
+  {
+   "title": "Depuis trois ans",
+   "src": "« Depuis trois ans, ma sœur travaille à Lyon, mais elle compte revenir à Paris, où elle a laissé ses amis. »",
+   "ch": [
+    {
+     "s": "Depuis trois ans, ma sœur travaille à Lyon,",
+     "ok": "My sister has been working in Lyon for three years,",
+     "re": "my sister (?:has been working|has worked) in lyon for (?:three|3) years|for (?:three|3) years my sister (?:has been working|has worked) in lyon",
+     "bad": [
+      [
+       "Since three years my sister works in Lyon,",
+       "English needs « has been working » and « for »."
+      ],
+      [
+       "My sister worked in Lyon for three years,",
+       "She is still there: « depuis » + present."
+      ]
+     ]
+    },
+    {
+     "s": "mais elle compte revenir",
+     "ok": "but she intends to come back",
+     "re": "but she (?:(?:intends|plans|is planning|means|hopes|wants|is intending) to (?:come back|go back|return|move back|get back)|(?:is thinking (?:of|about)|is planning on) (?:coming back|going back|returning|moving back))",
+     "bad": [
+      [
+       "but she counts to come back",
+       "« compter » + infinitive = to intend to."
+      ],
+      [
+       "but she has come back",
+       "She plans to. It has not happened."
+      ]
+     ]
+    },
+    {
+     "s": "à Paris, où elle a laissé",
+     "ok": "to Paris, where she left",
+     "re": "(?:to|in) paris where she(?:'s| has| had)? left(?: behind)?",
+     "bad": [
+      [
+       "to Paris, which she left",
+       "« où » is « where ». She left her friends there."
+      ],
+      [
+       "at Paris, where she has let",
+       "« laisser » here = to leave behind."
+      ]
+     ]
+    },
+    {
+     "s": "ses amis.",
+     "ok": "her friends.",
+     "re": "her friends(?: behind)?",
+     "bad": [
+      [
+       "his friends.",
+       "« ses » belongs to **ma sœur**: her."
+      ],
+      [
+       "its friends.",
+       "A person, not a thing: her."
+      ]
+     ]
+    }
+   ],
+   "why": "« depuis » + present tense is the most tested structure in Section C."
+  },
+  {
+   "title": "Actuellement",
+   "src": "« Actuellement, la plupart des jeunes s'informent sur leur téléphone, ce qui inquiète les journalistes. »",
+   "ch": [
+    {
+     "s": "Actuellement,",
+     "ok": "At the moment,",
+     "re": "at the moment|currently|nowadays|these days|at present|presently|right now|today",
+     "bad": [
+      [
+       "Actually,",
+       "The most famous false friend: « actually » is « en fait »."
+      ],
+      [
+       "In the past,",
+       "« actuel » = current."
+      ]
+     ]
+    },
+    {
+     "s": "la plupart des jeunes s'informent",
+     "ok": "most young people get their news",
+     "re": "(?:most|the majority of|most of the|the vast majority of) (?:young people|youngsters|youths|young adults|teenagers)(?: today| now)? (?:(?:get|find|receive|are getting|access) (?:their|the) (?:news|information)|(?:get|keep|keep themselves|stay|are kept) informed|keep up with the news|follow the news)",
+     "bad": [
+      [
+       "the most of the youngs inform themselves",
+       "Not English. Translate the idea: get their news."
+      ],
+      [
+       "many young people are well informed",
+       "That adds a judgement. And « la plupart » is « most »."
+      ]
+     ]
+    },
+    {
+     "s": "sur leur téléphone,",
+     "ok": "on their phones,",
+     "re": "(?:on|via|using|through|from|with) their (?:phones?|mobiles?|mobile phones?|smartphones?|cell ?phones?)",
+     "bad": [
+      [
+       "by telephone,",
+       "They read it on the screen. Nobody rings them."
+      ],
+      [
+       "on her phone,",
+       "« leur » = their."
+      ]
+     ]
+    },
+    {
+     "s": "ce qui inquiète les journalistes.",
+     "ok": "which worries journalists.",
+     "re": "(?:which|something (?:that|which)|and this) (?:worries|is worrying|concerns|alarms|is a worry for|is a concern for)(?: the)? journalists",
+     "bad": [
+      [
+       "this who worries journalists.",
+       "« ce qui » after a comma = which."
+      ],
+      [
+       "because journalists are worried.",
+       "It is a consequence, not a cause."
+      ]
+     ]
+    }
+   ],
+   "why": "« ce qui » refers to the whole idea before the comma. In English: « which »."
+  },
+  {
+   "title": "Il aurait fallu",
+   "src": "« Il aurait fallu que les parents soient prévenus plus tôt, mais personne n'y a pensé. »",
+   "ch": [
+    {
+     "s": "Il aurait fallu que les parents",
+     "ok": "The parents should have",
+     "re": "(?:the )?parents (?:should|ought to) have",
+     "bad": [
+      [
+       "It would have needed that the parents",
+       "Word for word, it does not exist in English."
+      ],
+      [
+       "The parents had to",
+       "That is « il a fallu ». Here: should have."
+      ]
+     ]
+    },
+    {
+     "s": "soient prévenus",
+     "ok": "been warned",
+     "re": "been (?:warned|told|informed|notified|alerted)",
+     "bad": [
+      [
+       "been prevented",
+       "« prévenir » = to warn. « to prevent » = empêcher."
+      ],
+      [
+       "been present",
+       "That is « présents »."
+      ]
+     ]
+    },
+    {
+     "s": "plus tôt,",
+     "ok": "earlier,",
+     "re": "earlier(?: on)?|sooner|before",
+     "bad": [
+      [
+       "rather,",
+       "« plus tôt » in two words = earlier. « plutôt » = rather."
+      ],
+      [
+       "more soon,",
+       "The comparative is « sooner » or « earlier »."
+      ]
+     ]
+    },
+    {
+     "s": "mais personne n'y a pensé.",
+     "ok": "but nobody thought of it.",
+     "re": "but (?:nobody|no one|no-one) (?:thought|had thought|has thought) (?:of|about) (?:it|that|this|doing it|doing so)|but it (?:did not|didn't) occur to (?:anyone|anybody)",
+     "bad": [
+      [
+       "but nobody thinks about it.",
+       "« a pensé » is past."
+      ],
+      [
+       "but a person thought there.",
+       "« personne ne » = nobody. « y » replaces « à cela »."
+      ]
+     ]
+    }
+   ],
+   "why": "« il aurait fallu que » + subjunctive: in English, simply « should have been »."
+  },
+  {
+   "title": "Le logement refusé",
+   "src": "« On lui a refusé un logement à cause de son nom, bien qu'il ait un emploi stable. »",
+   "ch": [
+    {
+     "s": "On lui a refusé un logement",
+     "ok": "He was refused a flat",
+     "re": "(?:(?:he|she) (?:was|has been) (?:refused|denied)|they (?:refused|denied) (?:him|her)|someone refused (?:him|her)) (?:a flat|an apartment|housing|accommodation|a home|a house|a place to live|somewhere to live)",
+     "bad": [
+      [
+       "He refused a flat",
+       "The other way round: someone refused him."
+      ],
+      [
+       "One has refused him a lodgement",
+       "« on » → the English passive."
+      ]
+     ]
+    },
+    {
+     "s": "à cause de son nom,",
+     "ok": "because of his name,",
+     "re": "(?:because of|due to|on account of|owing to) (?:his|her) (?:sur|last |family )?name",
+     "bad": [
+      [
+       "thanks to his name,",
+       "That is « grâce à », for a good result."
+      ],
+      [
+       "at the cause of his name,",
+       "« à cause de » = because of."
+      ]
+     ]
+    },
+    {
+     "s": "bien qu'il ait",
+     "ok": "even though he has",
+     "re": "(?:even though|although|though|despite the fact that|in spite of the fact that) (?:he|she) (?:has|had|has got)",
+     "bad": [
+      [
+       "well that he has",
+       "« bien que » is one unit: although."
+      ],
+      [
+       "as he has",
+       "That is « comme il a ». We need a contrast."
+      ]
+     ]
+    },
+    {
+     "s": "un emploi stable.",
+     "ok": "a steady job.",
+     "re": "(?:a|an) (?:steady|stable|permanent|secure) job|(?:steady|stable|secure|permanent) (?:employment|work)",
+     "bad": [
+      [
+       "an easy job.",
+       "« stable » = steady, permanent."
+      ],
+      [
+       "an employ in a stable.",
+       "An invention. There are no horses here."
+      ]
+     ]
+    }
+   ],
+   "why": "« on » is very often a passive in English: « on lui a refusé » → « he was refused »."
+  },
+  {
+   "title": "Le silence de Jean Moulin",
+   "src": "« Arrêté en juin 1943, il mourut quelques semaines plus tard sans avoir parlé. »",
+   "ch": [
+    {
+     "s": "Arrêté en juin 1943,",
+     "ok": "Arrested in June 1943,",
+     "re": "(?:having been |after being )?arrested in june 1943",
+     "bad": [
+      [
+       "Stopped in June 1943,",
+       "By the police: arrested."
+      ],
+      [
+       "Arrested in July 1943,",
+       "Check the month: **juin**."
+      ]
+     ]
+    },
+    {
+     "s": "il mourut",
+     "ok": "he died",
+     "re": "he (?:died|passed away)",
+     "bad": [
+      [
+       "he is dying",
+       "A completed past action."
+      ],
+      [
+       "he was murdered",
+       "The French only says « died ». Do not add."
+      ]
+     ]
+    },
+    {
+     "s": "quelques semaines plus tard",
+     "ok": "a few weeks later",
+     "re": "(?:a few|some|several) weeks (?:later|after|afterwards)",
+     "bad": [
+      [
+       "several months later",
+       "« semaines » = weeks."
+      ],
+      [
+       "some weeks more late",
+       "The comparative of « late » is « later »."
+      ]
+     ]
+    },
+    {
+     "s": "sans avoir parlé.",
+     "ok": "without having talked.",
+     "re": "without (?:having )?(?:talked|spoken|talking|speaking|saying a word|said a word|said anything|saying anything)|having said nothing",
+     "bad": [
+      [
+       "without to have talked.",
+       "After « without », English uses -ing."
+      ],
+      [
+       "unable to speak.",
+       "He refused to talk. The meaning is lost."
+      ]
+     ]
+    }
+   ],
+   "why": "« il mourut » is the **passé simple** of mourir: the past tense of history books and novels. You need to recognise it, not to use it."
+  },
+  {
+   "title": "Du roman au film",
+   "src": "« Le roman que j'ai fini par aimer vient d'être adapté au cinéma, malgré les critiques. »",
+   "ch": [
+    {
+     "s": "Le roman que j'ai fini par aimer",
+     "ok": "The novel I ended up loving",
+     "re": "(?:the )?(?:novel|book)(?: that| which)? i (?:ended up|finished up) (?:loving|liking|adoring|enjoying)|the (?:novel|book)(?: that| which)? i (?:eventually|finally) (?:loved|liked|adored|came to love|came to like|grew to love)|the (?:novel|book)(?: that| which)? i came to (?:love|like|adore)(?: in the end)?",
+     "bad": [
+      [
+       "The novel I finished with love",
+       "« finir par » + infinitive = to end up doing."
+      ],
+      [
+       "The Roman I have finished to love",
+       "« un roman » is a novel."
+      ]
+     ]
+    },
+    {
+     "s": "vient d'être",
+     "ok": "has just been",
+     "re": "has (?:just|only just|recently) been",
+     "bad": [
+      [
+       "comes to be",
+       "« venir de » + infinitive = to have just done."
+      ],
+      [
+       "is about to be",
+       "That is « va être ». Here it has already happened."
+      ]
+     ]
+    },
+    {
+     "s": "adapté au cinéma,",
+     "ok": "made into a film,",
+     "re": "(?:made|turned|adapted) into a (?:film|movie)|adapted (?:for|to) (?:the )?(?:cinema|screen|big screen)|adapted as a film",
+     "bad": [
+      [
+       "adapted at the cinema,",
+       "The place is not the point: it became a film."
+      ],
+      [
+       "shown at the cinema,",
+       "« adapté » = turned into."
+      ]
+     ]
+    },
+    {
+     "s": "malgré les critiques.",
+     "ok": "in spite of the criticism.",
+     "re": "(?:in spite of|despite)(?: the| its| all the)? (?:(?:bad |negative |poor )?reviews|criticisms?|critics)",
+     "bad": [
+      [
+       "thanks to the reviews.",
+       "« malgré » = in spite of."
+      ],
+      [
+       "according to the critics.",
+       "That is « selon »."
+      ]
+     ]
+    }
+   ],
+   "why": "Two verbs that hide a meaning: **finir par** (end up) and **venir de** (have just)."
+  }
+ ],
+ "defi": {
+  "task": "Your turn, with no machine. Translate into English: « Cela fait dix ans qu'il habite ici, mais on lui demande encore d'où il vient, ce qui finit par le blesser. »",
+  "start": "Three traps: « cela fait dix ans que » + present, « on » → passive, « finir par »",
+  "ideas": [
+   [
+    "has lived / has been living",
+    "has (been living|lived)"
+   ],
+   [
+    "for ten years",
+    "ten years"
+   ],
+   [
+    "a passive: he is (still) asked",
+    "(is|he's)( still)?( being)? asked|people (still )?ask"
+   ],
+   [
+    "ends up / eventually",
+    "end|eventually"
+   ]
+  ],
+  "model": "He has been living here for ten years, but he is still asked where he comes from, which ends up hurting him."
+ }
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

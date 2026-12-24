@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La courbe des médias — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 2: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "curve",
+ "section": "T2",
+ "sectionName": "Theme 2",
+ "color": "#8E3B6E",
+ "tint": "#F8ECF3",
+ "title": "La courbe des médias",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 2 · media · 3 graphs · about 8 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the three graphs. In two or three sentences, describe the trend and say what it shows about the French media.",
+  "start": "« La courbe montre que… », « Après avoir…, … », « Cela s'explique par… »",
+  "ideas": [
+   [
+    "a trend verb (augmenter, baisser, se stabiliser…)",
+    "augment|baiss|hausse|rebond|croit|croiss|remont|reflu|redui|diminu|stabilis|recul|chut|grimp|progress|plafonn|effondr|quadrupl|doubl|tripl|passe|bondi|explos|stagn|divis|multipli"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "explique|a cause|grace a|parce que|car |en raison|puisque|loi|crise|reforme|du a|entraine"
+   ]
+  ],
+  "model": "Entre 2014 et 2022, le temps que les jeunes passent devant la télévision a presque diminué de moitié, tandis que celui des plus de 50 ans a augmenté. Cela s'explique par les réseaux sociaux et les plateformes. On peut craindre que les générations ne partagent plus les mêmes informations."
+ },
+ "src": [
+  [
+   "Univers Freebox (CSA, Médiamétrie), la télévision en 2012",
+   "https://www.universfreebox.com/article/20353/Les-francais-passent-de-plus-en-plus-de-temps-devant-la-tele/amp"
+  ],
+  [
+   "CB News (Médiamétrie), la télévision en 2018 et 2019",
+   "https://www.cbnews.fr/node/49002"
+  ],
+  [
+   "Ministère de la Culture, Chiffres clés 2022 : télévision",
+   "https://www.culture.gouv.fr/Media/Medias-creation-rapide/Chiffres-cles-2022-Television-Fiche.pdf"
+  ],
+  [
+   "Ministère de la Culture, Chiffres clés 2023 : télévision",
+   "https://www.culture.gouv.fr/Media/Medias-creation-rapide-Ne-pas-supprimer/Chiffres-cles-2023_DEPS_Te-le-vision_Fiche.pdf"
+  ],
+  [
+   "Médiamétrie, Médiamat annuel 2023",
+   "https://www.mediametrie.fr/system/files/2024-01/2024%2001%2002%20M%C3%A9diamat%20annuel%202023.pdf"
+  ],
+  [
+   "Ministère de la Culture, Chiffres clés 2024 : presse écrite",
+   "https://www.culture.gouv.fr/fr/Media/medias-creation-rapide/chiffres-cles-2024_deps_presse-ecrite_fiche.pdf"
+  ]
+ ],
+ "rounds": [
+ {"title":"La télé perd du terrain","unit":"minutes de télévision par jour","x":[2012,2023],"y":[120,260],"xt":[2012,2014,2016,2018,2020,2022],"yt":[120,160,200,240],
+  "text":"En 2012, les Français regardaient la télévision **près de quatre heures** par jour. Cette durée **a légèrement diminué** jusqu'en 2019. En 2020, les confinements ont provoqué **un rebond**, mais **de courte durée** : elle **a reculé chaque année** ensuite et est passée **sous son niveau de 2019**.",
+  "real":[[2012,230],[2018,226],[2019,220],[2020,238],[2021,221],[2022,206],[2023,199]],"lab":[2012,2019,2020,2023],"below":[2019],"key":"slight fall to 2019, short jump in 2020, clear fall below the 2019 level",
+  "rules":[{"a":2012,"b":2019,"dir":"down","min":0.02,"m":"« a légèrement diminué »: a little lower in 2019."},{"a":2019,"b":2020,"dir":"up","min":0.06,"m":"« un rebond »: 2020 goes up."},{"a":2020,"b":2021,"dir":"down","min":0.05,"m":"« de courte durée »: down again straight after 2020."},{"a":2021,"b":2023,"dir":"down","min":0.07,"m":"« a reculé chaque année »: still falling here."},{"a":2019,"b":2023,"dir":"down","min":0.06,"m":"« sous son niveau de 2019 »: the end must be lower than 2019."}],
+  "note":"The series stops in 2023: in 2024 the way of measuring changed, so the new figures cannot be compared. Examiners like students who notice that.",
+  "say":{"t":"La durée d'écoute {0} en 2020 à cause des confinements, avant de {1} sous son niveau de 2019.","bank":["a rebondi","a plongé","redescendre","remonter"],"ans":["a rebondi","redescendre"],"why":"The prefix **re-** shows a movement coming back: descendre → **redescendre**."}},
+ {"title":"Les jeunes éteignent la télé","unit":"minutes de télévision par jour","x":[2014,2022],"y":[0,150],"xt":[2014,2016,2018,2020,2022],"yt":[0,30,60,90,120,150],
+  "text":"En 2014, les jeunes passaient encore **près de deux heures** par jour devant la télévision. En huit ans, cette durée **a presque diminué de moitié**.",
+  "real":[[2014,118],[2022,61]],"lab":[2014,2022],"below":[],"key":"falls from almost two hours to about one hour",
+  "rules":[{"a":2014,"b":2018,"dir":"down","min":0.05,"m":"« a presque diminué de moitié »: the curve goes down."},{"a":2018,"b":2022,"dir":"down","min":0.05,"m":"« a presque diminué de moitié »: it keeps going down."},{"a":2022,"at":61,"tol":15,"m":"« de moitié »: half of the red dot."}],
+  "note":"Over the same years, people aged 50 and over watched 21 minutes MORE a day. Two age groups, two opposite curves: that contrast is your argument.",
+  "say":{"t":"Les jeunes regardent {0} la télévision, {1} les plus de 50 ans la regardent davantage.","bank":["de moins en moins","de plus en plus","tandis que","parce que"],"ans":["de moins en moins","tandis que"],"why":"**tandis que** sets two facts against each other; **parce que** would claim that one causes the other."}},
+ {"title":"La chute du papier","unit":"milliers d'exemplaires par jour","x":[2013,2023],"y":[0,2000],"xt":[2013,2015,2017,2019,2021,2023],"yt":[0,500,1000,1500,2000],
+  "text":"En 2013, on imprimait chaque jour **un million et demi** de quotidiens nationaux. Dix ans plus tard, {{le tirage|the print run: copies printed}} **avait été divisé par trois** : il **dépassait à peine** le demi-million.",
+  "real":[[2013,1500],[2023,523]],"lab":[2013,2023],"below":[],"key":"falls to a third: from 1.5 million to just over half a million",
+  "rules":[{"a":2013,"b":2018,"dir":"down","min":0.1,"m":"« divisé par trois »: a clear fall."},{"a":2018,"b":2023,"dir":"down","min":0.1,"m":"« divisé par trois »: it keeps falling."},{"a":2023,"at":523,"tol":180,"m":"« à peine le demi-million »: just above 500."}],
+  "note":"Paper is dying, not reading: in 2025 the circulation of national dailies grew by 3.4 %, and 79 % of it was digital.",
+  "say":{"t":"Le tirage {0} par trois en dix ans, {1} la presse n'est pas morte pour autant : elle se lit en ligne.","bank":["a été divisé","a été multiplié","mais","donc"],"ans":["a été divisé","mais"],"why":"« pour autant » after a negative = for all that. It introduces a nuance in very few words."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

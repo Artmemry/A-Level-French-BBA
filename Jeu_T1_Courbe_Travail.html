@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · La courbe du travail — A-Level French</title>
+<meta name="description" content="A-Level French, Theme 1: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "curve",
+ "section": "T1",
+ "sectionName": "Theme 1",
+ "color": "#8A2B2B",
+ "tint": "#FAEDEA",
+ "title": "La courbe du travail",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 1 · the world of work · 5 graphs · about 12 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the five graphs. In two or three sentences, describe the trend and say what it shows about work in France.",
+  "start": "« La courbe montre que… », « Après avoir…, … », « Cela s'explique par… »",
+  "ideas": [
+   [
+    "a trend verb (augmenter, baisser, se stabiliser…)",
+    "augment|baiss|hausse|rebond|croit|croiss|remont|reflu|redui|diminu|stabilis|recul|chut|grimp|progress|plafonn|effondr|quadrupl|doubl|tripl|passe|bondi|explos|stagn|divis|multipli"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "explique|a cause|grace a|parce que|car |en raison|puisque|loi|crise|reforme|du a|entraine"
+   ]
+  ],
+  "model": "Le télétravail a plus que triplé entre 2019 et 2021, à cause de la crise sanitaire. Il a ensuite légèrement reculé, mais un salarié sur quatre le pratique encore. Cela montre que la crise a changé durablement les habitudes, même si les ouvriers n'en profitent presque pas."
+ },
+ "src": [
+  [
+   "Insee, le marché du travail en 2025",
+   "https://www.insee.fr/fr/statistiques/8901327"
+  ],
+  [
+   "Observatoire Skema de la féminisation des entreprises 2024 (CAC 40)",
+   "https://skema.edu/sites/default/files/2024-07/observatoire-skema-de-la-feminisation-des-entreprises2024.pdf"
+  ],
+  [
+   "Insee, le télétravail 2019-2023",
+   "https://www.insee.fr/fr/statistiques/8616841"
+  ],
+  [
+   "Insee, emploi des 60-64 ans en 2025",
+   "https://www.insee.fr/fr/statistiques/8733041"
+  ],
+  [
+   "Conseil d'orientation des retraites, juin 2026",
+   "https://www.cor-retraites.fr/sites/default/files/2026-06/RA_Part4_Chap1.pdf"
+  ],
+  [
+   "Insee, écart de salaire en 2024",
+   "https://insee.fr/fr/statistiques/8743657"
+  ],
+  [
+   "Insee, écart de salaire en 2021",
+   "https://www.insee.fr/fr/statistiques/6960132"
+  ]
+ ],
+ "rounds": [
+ {"title":"Le chômage","unit":"% de la population active","x":[2008,2025],"y":[4,13],"xt":[2008,2011,2015,2019,2022,2025],"yt":[4,6,8,10,12],
+  "text":"Après la crise de 2008, le chômage **a augmenté** jusqu'à {{un pic|a peak}} de **plus de 10 %** en 2015. Il **a ensuite baissé pendant sept ans**, pour **revenir à son niveau de 2008**. Mais en 2025, il est {{reparti à la hausse|started rising again}}.",
+  "real":[[2008,7.4],[2015,10.3],[2019,8.4],[2020,8],[2022,7.3],[2024,7.4],[2025,7.7]],"lab":[2008,2015,2022,2025],"below":[2022],"key":"rises to a peak in 2015, falls back to the 2008 level in 2022, small rise in 2025",
+  "rules":[{"a":2008,"b":2015,"dir":"up","min":0.15,"m":"« a augmenté jusqu'à un pic »: the curve climbs to 2015."},{"a":2015,"at":10.4,"tol":1.1,"m":"« plus de 10 % en 2015 »: check the height of the peak."},{"a":2015,"b":2022,"dir":"down","min":0.15,"m":"« a baissé pendant sept ans »: down from 2015 to 2022."},{"a":2022,"at":7.4,"tol":1,"m":"« revenir à son niveau de 2008 »: back to the height of the red dot."},{"a":2023,"b":2025,"dir":"up","min":0.015,"m":"« reparti à la hausse »: the very end must go up a little."}],
+  "note":"A curve can end where it began and still tell a story: ten hard years lie between those two points.",
+  "say":{"t":"Le chômage a atteint son {0} en 2015 avant de {1} à son niveau d'avant la crise.","bank":["niveau le plus élevé","niveau le plus bas","revenir","dépasser"],"ans":["niveau le plus élevé","revenir"],"why":"**revenir à** = go back to. **dépasser** takes no preposition, so « dépasser à » is impossible."}},
+ {"title":"Les femmes au conseil","unit":"% de femmes","x":[2008,2023],"y":[0,60],"xt":[2008,2011,2014,2017,2020,2023],"yt":[0,20,40,60],
+  "text":"Jusqu'en 2010, la part des femmes dans les {{conseils d'administration|boards of directors}} du CAC 40 **stagnait** autour de 10 %. En 2011, une loi impose des quotas : la courbe **grimpe en flèche** et la part **quadruple presque** en sept ans. Depuis 2018, elle **plafonne** un peu au-dessus de 40 %.",
+  "real":[[2008,8.5],[2009,10.2],[2010,10.3],[2011,15.3],[2012,20.8],[2013,22.9],[2014,28.1],[2015,30],[2016,34.2],[2017,39.9],[2018,42],[2019,42.7],[2020,43.2],[2021,44.1],[2022,45.3],[2023,44.6]],"lab":[2010,2014,2018,2023],"key":"flat near 10 % to 2010, steep rise to 2017, levels off above 40 %",
+  "rules":[{"a":2008,"b":2010,"dir":"flat","max":0.12,"m":"« stagnait »: nothing moves before 2010."},{"a":2011,"b":2017,"dir":"up","min":0.3,"m":"« grimpe en flèche »: a steep climb here."},{"a":2018,"b":2023,"dir":"flat","m":"« plafonne »: it reaches its ceiling and stays there."},{"a":2020,"at":43,"tol":8,"m":"« un peu au-dessus de 40 % »: check the height."}],
+  "note":"This law is called the loi Copé-Zimmermann (2011). The bend in the curve is the law at work: excellent evidence that legislation can speed up equality.",
+  "say":{"t":"Grâce à la loi, la part des femmes a {0} en sept ans, alors qu'elle {1} auparavant.","bank":["presque quadruplé","presque doublé","stagnait","explosait"],"ans":["presque quadruplé","stagnait"],"why":"From 10 % to 40 % is ×4: **quadrupler**. The imparfait describes how things were before the change."}},
+ {"title":"Le télétravail","unit":"% des salariés","x":[2019,2023],"y":[0,40],"xt":[2019,2020,2021,2022,2023],"yt":[0,10,20,30,40],
+  "text":"Avant la crise sanitaire, **moins d'un salarié sur dix** faisait du télétravail. En deux ans, cette part **a plus que triplé**. Depuis 2021, elle **a légèrement reflué** : en 2023, le télétravail concernait encore **un salarié sur quatre**.",
+  "real":[[2019,9],[2021,31],[2023,26]],"lab":[2019,2021,2023],"below":[],"key":"climbs from 9 % to over 30 % in 2021, then falls back a little to about a quarter",
+  "rules":[{"a":2019,"b":2021,"dir":"up","min":0.35,"m":"« a plus que triplé »: a steep climb up to 2021."},{"a":2021,"at":31,"tol":6,"m":"« plus que triplé »: three times the height of the red dot, or a little more."},{"a":2021,"b":2023,"dir":"down","min":0.04,"m":"« a légèrement reflué »: a small fall after 2021."},{"a":2023,"at":26,"tol":5,"m":"« un salarié sur quatre » is 25 %: check where the curve ends."}],
+  "note":"The average hides a divide: in 2023, 65 % of cadres teleworked, but only 1 % of ouvriers. A figure like this turns a description into analysis.",
+  "say":{"t":"Le télétravail {0} pendant la crise sanitaire, puis il {1} sans disparaître.","bank":["a bondi","a stagné","a reculé","a doublé"],"ans":["a bondi","a reculé"],"why":"**bondir** = to leap up. « sans disparaître » tells you the second verb is a fall, but not a collapse."}},
+ {"title":"Travailler après 60 ans","unit":"% des 60-64 ans en emploi","x":[2000,2025],"y":[0,60],"xt":[2000,2005,2010,2015,2020,2025],"yt":[0,20,40,60],
+  "text":"En 2000, **à peine plus d'une personne sur dix** travaillait encore entre 60 et 64 ans. Avec les {{réformes des retraites|pension reforms}}, ce taux **n'a cessé d'augmenter**. Il **s'est même envolé** après la réforme de 2023 et **a quadruplé** en vingt-cinq ans.",
+  "real":[[2000,11.2],[2023,39],[2024,42.4],[2025,44.4]],"lab":[2000,2023,2025],"below":[],"key":"rises all the way from about 11 % to about 44 %, faster at the end",
+  "rules":[{"a":2000,"b":2012,"dir":"up","min":0.08,"m":"« n'a cessé d'augmenter »: it is already climbing here."},{"a":2012,"b":2023,"dir":"up","min":0.12,"m":"« n'a cessé d'augmenter »: it is still climbing here."},{"a":2023,"b":2025,"dir":"up","min":0.03,"m":"« s'est même envolé »: still up at the end."},{"a":2025,"at":44.4,"tol":8,"m":"« a quadruplé »: the end is four times as high as the red dot."}],
+  "note":"The green line joins the official figures for 2000, 2023, 2024 and 2025. In between, the rise was slow at first and faster after 2011.",
+  "say":{"t":"Le taux d'emploi des 60-64 ans {0} d'augmenter depuis 2002, ce qui montre {1} des réformes.","bank":["n'a cessé","a cessé","l'effet","l'échec"],"ans":["n'a cessé","l'effet"],"why":"« ne cesser de » can drop **pas**: « il n'a cessé d'augmenter » = it has never stopped rising."}},
+ {"title":"L'écart de salaire","unit":"% de moins pour les femmes","x":[1995,2024],"y":[0,30],"xt":[1995,2000,2005,2010,2015,2020],"yt":[0,10,20,30],
+  "text":"En 1995, à temps de travail égal, les femmes gagnaient **plus de 20 % de moins** que les hommes. Depuis, l'écart **se réduit lentement**, **sans jamais se combler** : en 2024, il était encore de **14 %**.",
+  "real":[[1995,22.1],[2021,14.8],[2023,14.2],[2024,14]],"lab":[1995,2024],"below":[],"key":"slow, steady fall from about 22 % to 14 %, never reaching zero",
+  "rules":[{"a":1995,"b":2010,"dir":"down","min":0.05,"m":"« se réduit lentement »: slowly down here."},{"a":2010,"b":2024,"dir":"down","min":0.05,"m":"« se réduit lentement »: still going down here."},{"a":2024,"at":14,"tol":3.5,"m":"« encore de 14 % »: check where the curve ends."}],
+  "note":"This is private-sector pay for the same hours. Counting part-time work, the gap in 2024 was 21.8 %. Always say which gap you mean.",
+  "say":{"t":"L'écart de salaire {0} depuis 1995, mais il est loin d'avoir {1}.","bank":["se réduit","se creuse","disparu","augmenté"],"ans":["se réduit","disparu"],"why":"**se creuser** (to widen) is the opposite of **se réduire**. « loin de » + past infinitive: « loin d'avoir disparu »."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>
