@@ -1,9 +1,9 @@
-Interactive intial study and revision activities for Edexcel A-Level French (9FR0), built as self-contained web pages.
+Interactive initial study and revision activities for Edexcel A-Level French (9FR0), built as self-contained web pages.
 Built by artmemry for the curriculum of Bolingbroke Academy Sixth Form, French and Spanish. Set works: La Haine (Kassovitz) and L’Étranger (Camus), Edexcel 9FR0.
 
 Live site → https://artmemry.github.io/A-Level-French-BBA/
 
-74 activities covering Themes 1–4, the two Paper 2 set works (La Haine and L’Étranger), and the grammar, vocabulary and translation skills that decide AO3 marks. Everything runs in the browser: no login, no server, no accounts, no data leaving the student’s device.
+171 activities covering Themes 1–4, the two Paper 2 set works (La Haine and L’Étranger), and the grammar, vocabulary and translation skills that decide AO3 marks. Everything runs in the browser: no login, no server, no accounts, no data leaving the student’s device.
 
 Open the site, put your name in the box at the top, and work through whatever your teacher has set.
 
