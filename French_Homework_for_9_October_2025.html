@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Devoir A-Level Français — Éducation & Harcèlement (avec timer)</title>
+<title>Devoir A-Level Français — Éducation & Harcèlement</title>
 <style>
   :root{--bg:#f4f7fb;--card:#fff;--accent:#1f7ae0;--muted:#556;}
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:var(--bg); margin:0;padding:18px;color:#073066;}
   .wrap{max-width:980px;margin:0 auto;}
   header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;}
   h1{font-size:1.25rem;margin:0;}
-  .timer{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 20px rgba(3,12,50,0.06);display:flex;align-items:center;gap:12px;}
+  .timer[hidden]{display:none!important} .timer{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 20px rgba(3,12,50,0.06);display:flex;align-items:center;gap:12px;}
   .time-display{font-family:monospace;font-weight:700;font-size:1.1rem;padding:6px 10px;border-radius:8px;border:1px solid #e6eefb;background:#f7fbff;}
   .btn{background:var(--accent);color:white;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600;}
   .btn.ghost{background:transparent;color:var(--accent);border:1px solid #cfe3ff;}
@@ -35,27 +35,13 @@
   <div class="wrap">
     <header>
       <h1>Devoir — L’éducation &amp; le harcèlement scolaire (A-Level)</h1>
-      <div class="timer" aria-live="polite">
-        <div style="display:flex;flex-direction:column">
-          <div class="small">Temps total recommandé</div>
-          <div class="time-display" id="timeDisplay">01:45:00</div>
-        </div>
-        <div style="margin-left:8px" class="row">
-          <button id="startBtn" class="btn">Start</button>
-          <button id="pauseBtn" class="btn ghost">Pause</button>
-          <button id="resetBtn" class="btn ghost">Reset</button>
-        </div>
-      </div>
+      <div class="timer" hidden><div class="time-display" id="timeDisplay"></div><button id="startBtn"></button><button id="pauseBtn"></button><button id="resetBtn"></button></div>
     </header>
-
-    <section class="meta small">
-      <strong>Répartition du temps (≈ 1 h 45 min)</strong> — Gap-fill 20', Compréhension 25', Accuracy fixes 15', Vocab/Traduction 15', Rédaction 25', Oral prep 5'.
-    </section>
 
     <main class="layout">
       <!-- GAP-FILL -->
       <section class="card" id="gapSection">
-        <h2>1) Texte à trous — Conjugaisons (20 min)</h2>
+        <h2>1) Texte à trous — Conjugaisons</h2>
         <p class="small">Complétez les verbes entre parenthèses. Utilisez la forme qui vous semble la plus cohérente (imparfait / passé composé / présent selon le récit).</p>
 
         <form id="gapForm" onsubmit="return false;">
@@ -133,7 +119,7 @@
 
       <!-- READING & COMPREHENSION -->
       <section class="card" id="compSection">
-        <h2>2) Compréhension écrite — Texte & Questions (25 min)</h2>
+        <h2>2) Compréhension écrite — Texte & Questions</h2>
         <p class="small">Lisez le texte ci-dessous puis répondez en français.</p>
 
         <div class="reading-box" id="readingText">
@@ -182,7 +168,7 @@ Le système éducatif français est également au cœur de plusieurs débats :
 
       <!-- ACCURACY FIXES -->
       <section class="card" id="accSection">
-        <h2>3) Accuracy fixes — Corrigez & expliquez (15 min)</h2>
+        <h2>3) Accuracy fixes — Corrigez & expliquez</h2>
         <p class="small">Corrigez chaque phrase et écrivez une courte explication (conjugaison / accord / expression).</p>
 
         <label>Phrase 1 : « Les élèves doivent obéir aux règles mais ils ne respectent pas toujours. »</label>
@@ -265,17 +251,13 @@ Le système éducatif français est également au cœur de plusieurs débats :
       <section class="card center" style="text-align:left;">
         <h2>Utilitaires</h2>
         <div class="row">
-          <button class="btn" id="downloadBtn">Télécharger mes réponses (JSON)</button>
-          <button class="btn ghost" id="enableEditing">Réactiver si temps dépassé</button>
+          <button class="btn" id="downloadBtn">Télécharger mes réponses (JSON)</button><button id="enableEditing" hidden></button>
         </div>
-        <p class="small" style="margin-top:10px;">Quand le chronomètre atteint zéro, toutes les zones de saisie seront désactivées pour simuler une remise. Le bouton "Réactiver" permet au professeur de rouvrir si nécessaire.</p>
       </section>
     </main>
-
-    <footer>Besoin d'une version imprimable / PDF ? Dites-le et je vous fournis une mise en page prête à imprimer.</footer>
   </div>
 
-  <div id="timeUpOverlay" class="disabled-overlay">Le temps est écoulé — travail bloqué. Demandez au professeur de réactiver si nécessaire.</div>
+  <div id="timeUpOverlay" class="disabled-overlay"></div>
 
 <script>
 /* ----------------------------
@@ -318,10 +300,7 @@ function resetTimer(){
   enableAllInputs(true);
   overlay.style.display = 'none';
 }
-function timeUp(){
-  overlay.style.display = 'flex';
-  disableAllInputs();
-}
+function timeUp(){ /* the page never locks (Dec 2026) */ }
 /* Hook buttons */
 startBtn.addEventListener('click',()=>startTimer());
 pauseBtn.addEventListener('click',()=>pauseTimer());
