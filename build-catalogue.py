@@ -19,9 +19,10 @@ for lang, repo in REPOS.items():
     data = json.loads(re.search(r"^var DATA = (\[.*\]);$", html, re.M).group(1))
     items = [{"id": it["id"], "f": it["file"], "t": it["title"], "s": sec["label"], "sn": sec["name"], "u": u["u"]}
              for sec in data for u in sec["units"] for it in u["items"]]
-    # the game of each section sits in sec["games"]; index.html lists them after everything else
+    # the game of each section sits in sec["games"]; index.html lists them after everything else,
+    # and the ones marked "late" (added after 26 Dec 2026) after all the others, so that no position moves
     items += [{"id": it["id"], "f": it["file"], "t": it["title"], "s": sec["label"], "sn": sec["name"], "u": "Game"}
-              for sec in data for it in sec.get("games", [])]
+              for late in (False, True) for sec in data for it in sec.get("games", []) if bool(it.get("late")) == late]
     cat = {"lang": lang, "fingerprint": fingerprint([i["id"] for i in items]), "items": items}
     js = ("/* The activity catalogue, generated from index.html by build-catalogue.py.\n"
           "   A code carries activity positions, not names; this is how the\n"

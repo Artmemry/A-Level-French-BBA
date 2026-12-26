@@ -5,7 +5,7 @@ Built by artmemry for the curriculum of Bolingbroke Academy Sixth Form, French a
 
 Live site → https://artmemry.github.io/A-Level-French-BBA/
 
-175 activities covering Themes 1–4, the set works La Haine (Kassovitz) and L’Étranger (Camus), other set works, and the grammar, vocabulary, translation and speaking skills needed for the exam.
+174 activities covering Themes 1–4, the set works La Haine (Kassovitz) and L’Étranger (Camus), other set works, and the grammar, vocabulary, translation and speaking skills needed for the exam.
 
 Everything runs in the browser: no login and no accounts. Work stays on the student’s device until the student chooses to send it.
 

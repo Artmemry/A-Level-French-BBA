@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu · En ligne : l'essai — A-Level French</title>
+<meta name="description" content="A-Level French, Paper 2: build an essay sentence with sliders and send it to an invented online coach.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences and explanations here; the engine is in bba-games.js.
+     q: 2 = strong, 1 = correct but plain, 0 = to change. "clash" lists parts that are good alone and bad together. -->
+<script>
+window.GAME = {
+ "lang": "fr",
+ "engine": "coach",
+ "section": "P2",
+ "sectionName": "Set works",
+ "color": "#2B5C8A",
+ "tint": "#EEF4FA",
+ "title": "En ligne : l'essai",
+ "lead": "An online session with a coach who has marked too many essays. Build one good sentence with the sliders, send it, and see what comes back in the chat.",
+ "meta": "Paper 2 essays · L'Étranger and La Haine · 4 sentences · about 15 min",
+ "how": [
+  "Each part of the sentence has a slider. On the left it is plain ; on the right it is often too much. The end of the slider is not always the best place.",
+  "The **connector** matters most. It asks a question, and only a real answer to that question is analysis.",
+  "Send it. Your coach answers in the chat with the words of the mark scheme. The messages take a moment: tap the chat to get them all at once.",
+  "You have three messages to get it right, then you write the key words from memory.",
+  "You can search the internet during the call. It finds three answers and does not say which is right. Your coach notices, and the round has to be played again to count.",
+  "**The score:** each round counts twice, once for the sentence and once for the words from memory. The voice message and the Défi do not count."
+ ],
+ "rounds": [
+  {
+   "title": "L'Étranger : l'honnêteté",
+   "q": "Dans quelle mesure Meursault est-il honnête ?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "Dans le livre,",
+       "q": 1,
+       "k": "str",
+       "w": "It gives a place, not an opinion.",
+       "en": "in the book"
+      },
+      {
+       "t": "Je pense que",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and everybody writes it.",
+       "en": "I think that"
+      },
+      {
+       "t": "Il est frappant que",
+       "q": 2,
+       "en": "it is striking that (+ subjunctive)",
+       "g": [
+        "Il est frappant que",
+        "it is striking that"
+       ],
+       "m": "subj"
+      },
+      {
+       "t": "On pourrait soutenir que",
+       "q": 2,
+       "en": "one could argue that",
+       "g": [
+        "On pourrait soutenir que",
+        "one could argue that"
+       ]
+      },
+      {
+       "t": "Il est évident pour tout le monde que",
+       "q": 0,
+       "k": "over",
+       "w": "Nothing in an essay is obvious to everybody. Your examiner now wants to disagree.",
+       "en": "it is obvious to everybody that"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "réelle",
+       "q": 1,
+       "k": "str",
+       "w": "It adds almost nothing.",
+       "en": "real"
+      },
+      {
+       "t": "totale",
+       "q": 1,
+       "k": "str",
+       "w": "Strong, but it does not say what kind of honesty.",
+       "en": "total"
+      },
+      {
+       "t": "déconcertante",
+       "q": 2,
+       "en": "disconcerting",
+       "g": [
+        "déconcertante",
+        "disconcerting"
+       ]
+      },
+      {
+       "t": "intransigeante",
+       "q": 2,
+       "en": "uncompromising",
+       "g": [
+        "intransigeante",
+        "uncompromising"
+       ]
+      },
+      {
+       "t": "hypocrite",
+       "q": 0,
+       "k": "con",
+       "w": "A hypocritical honesty? Your sentence is having an argument with itself.",
+       "en": "hypocritical"
+      }
+     ],
+     "ao": "3",
+     "pre": {
+      "ind": "Meursault fait preuve d'une honnêteté",
+      "subj": "Meursault fasse preuve d'une honnêteté"
+     }
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "et",
+       "asks": "nothing. « et » only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", et il se baigne avec Marie",
+         "q": 0,
+         "k": "desc",
+         "w": "True, and it is only the story."
+        },
+        {
+         "t": ", et il est franc avec tout le monde",
+         "q": 0,
+         "k": "rep",
+         "w": "Honest, frank: one idea, two words."
+        },
+        {
+         "t": ", et il travaille dans un bureau à Alger",
+         "q": 0,
+         "k": "off",
+         "w": "What has the office to do with honesty?"
+        }
+       ],
+       "q": 1,
+       "w": "« et » asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "parce que",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": " parce qu'il avoue à Marie qu'il ne l'aime sans doute pas",
+         "q": 2
+        },
+        {
+         "t": " parce qu'il dit toujours la vérité",
+         "q": 0,
+         "k": "rep",
+         "w": "He is honest because he is honest: that goes round in a circle."
+        },
+        {
+         "t": " parce qu'il a tué un homme",
+         "q": 0,
+         "k": "con",
+         "w": "How does the killing prove his honesty?"
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "au point de",
+       "asks": "how far does it go? You need an extreme case.",
+       "ends": [
+        {
+         "t": " au point de refuser le mensonge que son avocat attend de lui",
+         "q": 2
+        },
+        {
+         "t": " au point d'aller à la plage",
+         "q": 0,
+         "k": "con",
+         "w": "The beach is not an extreme case of honesty."
+        },
+        {
+         "t": " au point d'être honnête",
+         "q": 0,
+         "k": "rep",
+         "w": "Honest to the point of being honest?"
+        }
+       ],
+       "q": 2,
+       "g": [
+        "au point de",
+        "to the point of"
+       ]
+      },
+      {
+       "t": "alors que",
+       "asks": "what does it clash with? You need a contrast.",
+       "ends": [
+        {
+         "t": ", alors qu'un mensonge pourrait l'aider",
+         "q": 2
+        },
+        {
+         "t": ", alors qu'il est honnête avec Marie",
+         "q": 0,
+         "k": "rep",
+         "w": "« alors que » needs a contrast. This says the same thing."
+        },
+        {
+         "t": ", alors qu'il boit du café au lait",
+         "q": 0,
+         "k": "off",
+         "w": "A drink is not a contrast."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "alors qu'",
+        "whereas ; even though"
+       ]
+      },
+      {
+       "t": "loin de",
+       "asks": "which expected view are you rejecting?",
+       "ends": [
+        {
+         "t": ", loin de jouer le fils {{éploré|in tears ; grieving}} que l'on attend",
+         "q": 2
+        },
+        {
+         "t": ", loin de la plage",
+         "q": 0,
+         "k": "con",
+         "w": "Here « loin de » measures kilometres. You need an idea to reject: loin de + infinitive."
+        },
+        {
+         "t": ", loin de dire la vérité",
+         "q": 0,
+         "k": "con",
+         "w": "Honest, and far from telling the truth?"
+        }
+       ],
+       "q": 2,
+       "g": [
+        "loin de",
+        "far from"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "C'est très intéressant.",
+       "q": 0,
+       "k": "vag",
+       "w": "Interesting how? This fits any book ever written."
+      },
+      {
+       "t": "Cela montre qu'il est honnête.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "Cette franchise révèle un homme qui refuse de jouer la comédie.",
+       "q": 2,
+       "en": "jouer la comédie = to put on an act",
+       "g": [
+        "révèle",
+        "reveals"
+       ]
+      },
+      {
+       "t": "Camus dénonce ainsi une société qui préfère le mensonge à la vérité.",
+       "q": 2,
+       "g": [
+        "dénonce",
+        "denounces"
+       ]
+      },
+      {
+       "t": "Cela prouve que Meursault est un héros parfait.",
+       "q": 0,
+       "k": "over",
+       "w": "He has killed a man. « Parfait » claims too much."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [
+    {
+     "w": [
+      [
+       3,
+       ", loin de jouer le fils {{éploré|in tears ; grieving}} que l'on attend"
+      ],
+      [
+       4,
+       "Cette franchise révèle un homme qui refuse de jouer la comédie."
+      ]
+     ],
+     "k": "rep",
+     "why": "« jouer » twice in two lines. Change one of them."
+    }
+   ],
+   "why": "The connector asked a question (why? how far? against what?) and you answered it. That is analysis. The last sentence says what it means."
+  },
+  {
+   "title": "L'Étranger : la justice",
+   "q": "Le procès de Meursault est-il juste ?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "Moi, je trouve que",
+       "q": 1,
+       "k": "str",
+       "w": "Fine in a conversation. An essay needs less « moi ».",
+       "en": "me, I find that"
+      },
+      {
+       "t": "À mon avis,",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and worn out.",
+       "en": "in my opinion"
+      },
+      {
+       "t": "Force est de constater que",
+       "q": 2,
+       "en": "one has to admit that",
+       "g": [
+        "Force est de constater que",
+        "one has to admit that"
+       ]
+      },
+      {
+       "t": "Il semble que",
+       "q": 2,
+       "en": "it seems that (+ subjunctive)",
+       "g": [
+        "Il semble que",
+        "it seems that"
+       ],
+       "m": "subj"
+      },
+      {
+       "t": "Comme chacun le sait,",
+       "q": 0,
+       "k": "over",
+       "w": "If everybody knows it, why write the essay?",
+       "en": "as everybody knows"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "bizarre",
+       "q": 1,
+       "k": "str",
+       "w": "Strange how? It judges nothing.",
+       "en": "strange"
+      },
+      {
+       "t": "injuste",
+       "q": 1,
+       "k": "str",
+       "w": "This only answers yes or no.",
+       "en": "unfair"
+      },
+      {
+       "t": "faussé",
+       "q": 2,
+       "en": "distorted ; skewed",
+       "g": [
+        "faussé",
+        "distorted"
+       ]
+      },
+      {
+       "t": "théâtral",
+       "q": 2,
+       "en": "theatrical",
+       "g": [
+        "théâtral",
+        "theatrical"
+       ]
+      },
+      {
+       "t": "interminable",
+       "q": 0,
+       "k": "off",
+       "w": "The question is about justice, not about length.",
+       "en": "never-ending"
+      }
+     ],
+     "ao": "3",
+     "pre": {
+      "ind": "le procès est",
+      "subj": "le procès soit"
+     }
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "et",
+       "asks": "nothing. « et » only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", et il fait très chaud dans la salle",
+         "q": 0,
+         "k": "desc",
+         "w": "True, and it is only the setting."
+        },
+        {
+         "t": ", et ce n'est pas juste",
+         "q": 0,
+         "k": "rep",
+         "w": "You have already said so."
+        },
+        {
+         "t": ", et il y a beaucoup de journalistes",
+         "q": 0,
+         "k": "desc",
+         "w": "True. What does it prove about justice?"
+        }
+       ],
+       "q": 1,
+       "w": "« et » asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "car",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": ", car on y juge un fils indifférent plutôt qu'un meurtrier",
+         "q": 2
+        },
+        {
+         "t": ", car la justice n'est pas juste",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": ", car Meursault n'a tué personne",
+         "q": 0,
+         "k": "con",
+         "w": "He has. Check your facts."
+        }
+       ],
+       "q": 1,
+       "w": "A solid reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "dans la mesure où",
+       "asks": "in what precise way is it true?",
+       "ends": [
+        {
+         "t": " dans la mesure où l'on juge le caractère de l'accusé plus que son crime",
+         "q": 2
+        },
+        {
+         "t": " dans la mesure où il y a un procureur et un avocat",
+         "q": 0,
+         "k": "desc",
+         "w": "Every trial has those. What is wrong with this one?"
+        },
+        {
+         "t": " dans la mesure où il n'est pas juste",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "dans la mesure où",
+        "insofar as ; to the extent that"
+       ]
+      },
+      {
+       "t": "si bien que",
+       "asks": "what is the consequence?",
+       "ends": [
+        {
+         "t": ", si bien que l'accusé se sent exclu de sa propre affaire",
+         "q": 2
+        },
+        {
+         "t": ", si bien que Meursault a tué un homme",
+         "q": 0,
+         "k": "con",
+         "w": "The trial did not cause the killing. Look at the order of events."
+        },
+        {
+         "t": ", si bien que Marie porte un chapeau",
+         "q": 0,
+         "k": "off",
+         "w": "A hat is not a consequence."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "si bien que",
+        "with the result that ; so much so that"
+       ]
+      },
+      {
+       "t": "non parce que… mais parce que",
+       "asks": "which obvious reason is wrong, and what is the real one?",
+       "ends": [
+        {
+         "t": ", non parce que Meursault est innocent, mais parce qu'on lui reproche surtout de ne pas avoir pleuré",
+         "q": 2
+        },
+        {
+         "t": ", non parce qu'il fait chaud, mais parce que la salle est pleine",
+         "q": 0,
+         "k": "off",
+         "w": "Two reasons, and neither is about justice."
+        },
+        {
+         "t": ", non parce qu'il est injuste, mais parce qu'il n'est pas juste",
+         "q": 0,
+         "k": "rep",
+         "w": "That is the same reason twice."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "non parce que",
+        "not because"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "C'est triste pour lui.",
+       "q": 0,
+       "k": "vag",
+       "w": "A feeling, not an interpretation."
+      },
+      {
+       "t": "Cela montre que le procès n'est pas juste.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "Le tribunal symbolise une société qui exige le respect de ses codes.",
+       "q": 2,
+       "en": "exiger = to demand",
+       "g": [
+        "symbolise",
+        "symbolises"
+       ]
+      },
+      {
+       "t": "Camus met ainsi en cause une justice qui condamne la différence.",
+       "q": 2,
+       "en": "mettre en cause = to call into question",
+       "g": [
+        "met ainsi en cause",
+        "thus calls into question"
+       ]
+      },
+      {
+       "t": "Camus veut donc supprimer tous les tribunaux.",
+       "q": 0,
+       "k": "over",
+       "w": "Where does he say so? You have gone further than the book."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [],
+   "why": "« dans la mesure où », « si bien que » and « non parce que… mais parce que » each force a different kind of thinking: precision, consequence, correction."
+  },
+  {
+   "title": "La Haine : la chute",
+   "q": "La Haine est-elle un film pessimiste ?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "Dans ce film,",
+       "q": 1,
+       "k": "str",
+       "w": "It gives a place, not an opinion.",
+       "en": "in this film"
+      },
+      {
+       "t": "Je dirais que",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, a little shy.",
+       "en": "I would say that"
+      },
+      {
+       "t": "Il est indéniable que",
+       "q": 2,
+       "en": "it is undeniable that",
+       "g": [
+        "Il est indéniable que",
+        "it is undeniable that"
+       ]
+      },
+      {
+       "t": "Il n'est pas exagéré de dire que",
+       "q": 2,
+       "en": "it is no exaggeration to say that",
+       "g": [
+        "Il n'est pas exagéré de dire que",
+        "it is no exaggeration to say that"
+       ]
+      },
+      {
+       "t": "Tous les critiques disent que",
+       "q": 0,
+       "k": "over",
+       "w": "All of them? Name one.",
+       "en": "all the critics say that"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "négatif",
+       "q": 1,
+       "k": "str",
+       "w": "This only answers yes or no.",
+       "en": "negative"
+      },
+      {
+       "t": "triste",
+       "q": 1,
+       "k": "str",
+       "w": "Sad is a feeling. What does he see?",
+       "en": "sad"
+      },
+      {
+       "t": "désabusé",
+       "q": 2,
+       "en": "disillusioned",
+       "g": [
+        "désabusé",
+        "disillusioned"
+       ]
+      },
+      {
+       "t": "lucide",
+       "q": 2,
+       "en": "clear-sighted",
+       "g": [
+        "lucide",
+        "clear-sighted"
+       ]
+      },
+      {
+       "t": "optimiste",
+       "q": 0,
+       "k": "con",
+       "w": "The film ends on a gunshot. You would need a lot of proof.",
+       "en": "optimistic"
+      }
+     ],
+     "ao": "3",
+     "pre": "Kassovitz porte sur la société un regard"
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "et",
+       "asks": "nothing. « et » only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", et le film est en noir et blanc",
+         "q": 0,
+         "k": "desc",
+         "w": "True. What is the effect?"
+        },
+        {
+         "t": ", et c'est pessimiste",
+         "q": 0,
+         "k": "rep",
+         "w": "You have already said so."
+        },
+        {
+         "t": ", et il y a trois amis",
+         "q": 0,
+         "k": "desc",
+         "w": "True, and it is only the story."
+        }
+       ],
+       "q": 1,
+       "w": "« et » asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "puisque",
+       "asks": "for a reason that nobody can deny.",
+       "ends": [
+        {
+         "t": ", puisque la chute annoncée au début finit par se produire",
+         "q": 2
+        },
+        {
+         "t": ", puisque c'est un film pessimiste",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": ", puisque Vinz voit une vache",
+         "q": 0,
+         "k": "off",
+         "w": "He does see a cow. It proves nothing here."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but quite plain.",
+       "k": "str"
+      },
+      {
+       "t": "comme en témoigne",
+       "asks": "for evidence. Name a precise element of the film.",
+       "ends": [
+        {
+         "t": ", comme en témoigne l'horloge qui rythme la journée",
+         "q": 2
+        },
+        {
+         "t": ", comme en témoigne la banlieue",
+         "q": 0,
+         "k": "vag",
+         "w": "Which shot, which moment? The whole estate is not a piece of evidence."
+        },
+        {
+         "t": ", comme en témoigne sa tristesse",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea is not evidence."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "comme en témoigne",
+        "as can be seen from ; as shown by"
+       ]
+      },
+      {
+       "t": "jusqu'à",
+       "asks": "how far does it go? You need the extreme point.",
+       "ends": [
+        {
+         "t": ", jusqu'à faire une victime de Vinz, qui a pourtant renoncé à tuer",
+         "q": 2
+        },
+        {
+         "t": ", jusqu'à Paris en train",
+         "q": 0,
+         "k": "con",
+         "w": "Here « jusqu'à » is a train ticket. You need an idea."
+        },
+        {
+         "t": ", jusqu'à être négatif",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "jusqu'à",
+        "to the point of ; as far as"
+       ]
+      },
+      {
+       "t": "même si",
+       "asks": "what does not fit your idea?",
+       "ends": [
+        {
+         "t": ", même si l'humour des trois amis laisse entrevoir une autre vie",
+         "q": 2,
+         "en": "laisser entrevoir = to give a glimpse of"
+        },
+        {
+         "t": ", même si le film est pessimiste",
+         "q": 0,
+         "k": "con",
+         "w": "« même si » needs something that goes against your idea."
+        },
+        {
+         "t": ", même si Hubert fait de la boxe",
+         "q": 0,
+         "k": "off",
+         "w": "Boxing does not go against anything here."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "même si",
+        "even if ; even though"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "C'est un très bon film.",
+       "q": 0,
+       "k": "off",
+       "w": "A film review, not an answer."
+      },
+      {
+       "t": "Cela montre que c'est pessimiste.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "La chute devient alors une métaphore de la société tout entière.",
+       "q": 2,
+       "g": [
+        "métaphore",
+        "metaphor"
+       ]
+      },
+      {
+       "t": "Le montage crée ainsi un sentiment d'urgence auquel personne n'échappe.",
+       "q": 2,
+       "en": "le montage = the editing",
+       "g": [
+        "montage",
+        "editing"
+       ]
+      },
+      {
+       "t": "Il n'y a donc aucun espoir pour la France.",
+       "q": 0,
+       "k": "over",
+       "w": "The film shows one day and one estate. That is a big jump."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [],
+   "why": "A film essay needs a film word: « le montage », « la métaphore ». And the connector tells your examiner what kind of thinking is coming."
+  },
+  {
+   "title": "La Haine : la police",
+   "q": "Comment Kassovitz présente-t-il les rapports entre les jeunes et la police ?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "On voit que",
+       "q": 1,
+       "k": "str",
+       "w": "Seeing is not yet explaining.",
+       "en": "we see that"
+      },
+      {
+       "t": "Je crois que",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and everybody writes it.",
+       "en": "I believe that"
+      },
+      {
+       "t": "Il convient de souligner que",
+       "q": 2,
+       "en": "it should be stressed that",
+       "g": [
+        "Il convient de souligner que",
+        "it should be stressed that"
+       ]
+      },
+      {
+       "t": "Il est révélateur que",
+       "q": 2,
+       "en": "it is telling that (+ subjunctive)",
+       "g": [
+        "Il est révélateur que",
+        "it is telling that"
+       ],
+       "m": "subj"
+      },
+      {
+       "t": "La science a prouvé que",
+       "q": 0,
+       "k": "over",
+       "w": "Which science?",
+       "en": "science has proved that"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "mauvais",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and very plain.",
+       "en": "bad"
+      },
+      {
+       "t": "difficiles",
+       "q": 1,
+       "k": "str",
+       "w": "Difficult how?",
+       "en": "difficult"
+      },
+      {
+       "t": "conflictuels",
+       "q": 2,
+       "en": "full of conflict",
+       "g": [
+        "conflictuels",
+        "full of conflict"
+       ]
+      },
+      {
+       "t": "{{empreints|marked by}} de méfiance",
+       "q": 2,
+       "en": "marked by mistrust",
+       "g": [
+        "empreints de méfiance",
+        "marked by mistrust"
+       ]
+      },
+      {
+       "t": "cordiaux",
+       "q": 0,
+       "k": "con",
+       "w": "Friendly? Have you seen the film?",
+       "en": "friendly"
+      }
+     ],
+     "ao": "3",
+     "pre": {
+      "ind": "les rapports entre les jeunes et la police sont",
+      "subj": "les rapports entre les jeunes et la police soient"
+     }
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "et",
+       "asks": "nothing. « et » only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", et la police porte un uniforme",
+         "q": 0,
+         "k": "desc",
+         "w": "So does the postman."
+        },
+        {
+         "t": ", et ils ne s'entendent pas",
+         "q": 0,
+         "k": "rep",
+         "w": "You have already said so."
+        },
+        {
+         "t": ", et Vinz habite avec sa grand-mère",
+         "q": 0,
+         "k": "off",
+         "w": "True. And the police?"
+        }
+       ],
+       "q": 1,
+       "w": "« et » asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "à tel point que",
+       "asks": "how far does it go? You need the extreme case.",
+       "ends": [
+        {
+         "t": ", à tel point que Vinz rêve de venger Abdel en tuant un policier",
+         "q": 2
+        },
+        {
+         "t": ", à tel point qu'ils sont mauvais",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        },
+        {
+         "t": ", à tel point que Saïd prend le train",
+         "q": 0,
+         "k": "off",
+         "w": "The train is not an extreme case of conflict."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "à tel point que",
+        "to such an extent that"
+       ]
+      },
+      {
+       "t": "d'autant plus que",
+       "asks": "what makes it even worse?",
+       "ends": [
+        {
+         "t": ", d'autant plus qu'Abdel, gravement blessé en garde à vue, finit par mourir",
+         "q": 2,
+         "en": "la garde à vue = police custody"
+        },
+        {
+         "t": ", d'autant plus qu'ils ne sont pas bons",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        },
+        {
+         "t": ", d'autant plus qu'Astérix a un appartement",
+         "q": 0,
+         "k": "off",
+         "w": "A flat does not make it worse."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "d'autant plus qu'",
+        "all the more so because"
+       ]
+      },
+      {
+       "t": "bien que",
+       "asks": "what does not fit your idea? (+ subjunctive)",
+       "ends": [
+        {
+         "t": ", bien que certains policiers, comme Samir, cherchent le dialogue",
+         "q": 2
+        },
+        {
+         "t": ", bien que certains policiers sont gentils",
+         "q": 0,
+         "k": "gram",
+         "w": "The idea is right. After « bien que » the verb is in the subjunctive: soient."
+        },
+        {
+         "t": ", bien que les policiers soient violents",
+         "q": 0,
+         "k": "con",
+         "w": "« bien que » needs something that goes against your idea."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "bien que",
+        "although"
+       ]
+      },
+      {
+       "t": "non seulement… mais aussi",
+       "asks": "two causes, and the second goes deeper than the first.",
+       "ends": [
+        {
+         "t": ", non seulement à cause d'une {{bavure|police blunder ; act of police brutality}}, mais aussi parce que chacun voit l'autre comme un ennemi",
+         "q": 2
+        },
+        {
+         "t": ", non seulement le jour, mais aussi la nuit",
+         "q": 0,
+         "k": "desc",
+         "w": "That is a timetable, not a cause."
+        },
+        {
+         "t": ", non seulement en France, mais aussi à Paris",
+         "q": 0,
+         "k": "con",
+         "w": "Look at a map."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "non seulement",
+        "not only"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "La violence, c'est mal.",
+       "q": 0,
+       "k": "off",
+       "w": "A moral lesson, not an analysis of the film."
+      },
+      {
+       "t": "Cela montre qu'ils se détestent.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "Le réalisateur dénonce ainsi un {{engrenage|a spiral ; something that cannot be stopped}} où la violence répond à la violence.",
+       "q": 2,
+       "g": [
+        "dénonce",
+        "denounces"
+       ]
+      },
+      {
+       "t": "Chacun semble alors prisonnier du rôle que l'autre lui donne.",
+       "q": 2,
+       "g": [
+        "prisonnier",
+        "trapped ; a prisoner"
+       ]
+      },
+      {
+       "t": "Tous les policiers français sont donc violents.",
+       "q": 0,
+       "k": "over",
+       "w": "The film itself shows you Samir. « Tous » is too much."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [],
+   "why": "Kassovitz does not say « good » or « bad »: he shows a mechanism. Your connector has to show it too."
+  }
+ ],
+ "defi": {
+  "task": "Write two sentences of your own on another character or scene. Use one connector from the session, and let it do the analysis.",
+  "start": "« Force est de constater que… », « … au point de… », « … dans la mesure où… », « … dénonce ainsi… »",
+  "ideas": [
+   [
+    "a connector that asks for analysis",
+    "au point d|dans la mesure ou|si bien que|alors qu|loin de|meme s|bien qu|d'autant|a tel point|comme en temoigne|ce qui |preuve qu|signe qu|autrement dit|de sorte que|en revanche|non parce|non pas|non seulement|a condition|afin "
+   ],
+   [
+    "a word of interpretation (révéler, dénoncer, symboliser, souligner…)",
+    "revel|denonc|symbolis|soulign|sugger|tradui|incarn|met .{0,12}en (cause|lumiere)|metaphore"
+   ]
+  ],
+  "model": "Force est de constater que Marie accepte Meursault tel qu'il est, au point de vouloir l'épouser alors qu'il ne lui promet aucun amour. Cette scène révèle deux façons opposées de comprendre les mots."
+ },
+ "srcTitle": "Where the words and facts come from",
+ "src": [
+  [
+   "Pearson Edexcel, A-Level French 9FR0, mark schemes and marking principles",
+   ""
+  ],
+  [
+   "L'Étranger (Albert Camus, 1942) and La Haine (Mathieu Kassovitz, 1995). The sentences are about the works; none of them is a quotation.",
+   ""
+  ]
+ ]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-fr.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>
