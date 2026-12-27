@@ -40,8 +40,7 @@ All 110 recordings are computer-generated speech.
   © Kyutai, CC BY 4.0 ; voice « estelle », recorded by Kyutai, CC0.
 - 75 recordings: Piper TTS (Rhasspy) with these voices:
   « siwis » — SIWIS French Speech Synthesis Database, University of Edinburgh, CC BY 4.0 ;
-  « upmc » (Jessica, Pierre) — UPMC data, MaryTTS project, CC BY-SA 4.0 ;
-  « tom » — French-tts-model-piper, AGPL-3.0 ;
+  « upmc » (Pierre) — UPMC data, MaryTTS project, CC BY-SA 4.0 ;
   « cori » (English announcer) — LibriVox recordings, public domain.
 Licences: creativecommons.org/licenses/by/4.0 ; creativecommons.org/licenses/by-sa/4.0
 Changes: the generated speech was edited, levelled and saved as MP3. The voices
