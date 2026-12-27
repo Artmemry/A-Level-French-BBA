@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<!-- Version log
+     26 Oct 2026 — mise à jour : sondage Ifop-Fiducial 17–19 oct. 2026 (simulateur, portraits) ;
+       Lisnard hors LR ; victoire de Glucksmann à la primaire (11 oct.) ; Dilemme 4 (second tour,
+       étude Cluster17 / Terra Nova) ; exercices A–D et lexique adaptés ; libellé « La réaction politique ».
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Présidentielle 2027 : qui ira au second tour ? · A-Level French BBA</title>
+<meta name="description" content="Thème 3 · La réaction politique. Dossier B2 : les trois dilemmes de la présidentielle française de 2027, avec simulateur de premier tour.">
+<style>
+:root{
+  --paper:#FBFAF6;--card:#FFF;--ink:#1A2440;--ink-soft:#4A5570;--muted:#8A8F9E;
+  --rouge:#C0142E;--bleu:#2B4C9B;--bleu-pale:#EDF1FA;--vert:#2E7D52;--vert-pale:#EAF4EE;
+  --or:#B8860B;--rouge-pale:#FBEDEE;--ambre-pale:#FFF7E6;--line:#E5E2D8;--line-strong:#CFCBBD;
+  --radius:12px;--shadow:0 1px 2px rgba(26,36,64,.06),0 4px 16px rgba(26,36,64,.05);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:2px;border-radius:4px}
+header.site{border-bottom:3px solid var(--ink);background:var(--card);padding:0 20px}
+.site-inner{max-width:940px;margin:0 auto;padding:17px 0 13px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.35rem}.brand span{color:var(--bleu)}
+.brand-sub{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+.tag{margin-left:auto;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--bleu);color:#fff;padding:4px 10px;border-radius:99px}
+main{max-width:940px;margin:0 auto;padding:24px 20px 120px}
+h1{font-family:var(--serif);font-size:1.85rem;line-height:1.18;margin:0 0 8px}
+.lede{color:var(--ink-soft);margin:0 0 6px;max-width:66ch;font-size:1.02rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.section-label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:var(--rouge);
+  font-weight:700;margin:34px 0 10px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 12px}
+.uk{background:var(--ambre-pale);border:1px solid var(--or);border-radius:var(--radius);padding:15px 18px;margin:18px 0}
+.uk p{margin:0;font-size:.95rem;color:#5C4506}
+.uk b{color:#7A5B08}
+.dilemme{background:var(--card);border:1px solid var(--line-strong);border-left:5px solid var(--rouge);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+.dilemme h2{font-family:var(--serif);font-size:1.22rem;margin:0 0 3px}
+.dilemme .sous{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--rouge);margin-bottom:11px}
+.dilemme p{font-family:var(--serif);font-size:1.05rem;line-height:1.7;margin:0 0 10px}
+.dilemme p:last-of-type{margin-bottom:0}
+.gloss{border-bottom:1px dotted var(--rouge);cursor:help}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lire{flex:0 0 auto;border:1.5px solid var(--line-strong);background:var(--card);border-radius:20px;padding:5px 13px;font:600 .82rem/1.2 inherit;cursor:pointer;color:var(--bleu)}
+.lire:hover{border-color:var(--bleu)}
+.lire.on{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.dilemme .s{cursor:pointer;border-radius:4px;transition:background .2s}
+.dilemme .s:hover{background:var(--bleu-pale)}
+.dilemme .s.now{background:#FFE9A8}
+.tension{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.tension div{flex:1;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:.9rem}
+.tension b{display:block;font-family:var(--mono);font-size:.63rem;text-transform:uppercase;letter-spacing:.07em;color:var(--bleu);margin-bottom:3px}
+.who{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));margin:14px 0 6px}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.p-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;background:var(--bleu-pale)}
+.p-ph{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--bleu-pale);
+  font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--bleu)}
+.p-body{padding:9px 11px}
+.p-name{font-weight:700;font-size:.95rem;line-height:1.25}
+.p-role{font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+.p-score{font-family:var(--mono);font-size:.72rem;margin-top:5px;display:inline-block;padding:2px 7px;border-radius:4px}
+.s-rn{background:#EFE7EA;color:#7A0A18}.s-c{background:var(--bleu-pale);color:var(--bleu)}
+.s-g{background:#F0EAF6;color:#5B3A87}.s-d{background:#E9EEF7;color:#26417F}
+.credits{font-family:var(--mono);font-size:.64rem;color:var(--muted);line-height:1.7}
+.credits b{color:var(--ink-soft)}
+.sim{background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.sim-row{display:flex;align-items:center;gap:11px;margin-bottom:9px;flex-wrap:wrap}
+.sim-tete{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center top;flex:0 0 28px;background:var(--bleu-pale)}
+.sim-tete.ini{display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:var(--bleu)}
+.sim-name{display:flex;align-items:center;gap:8px;flex:0 0 206px;font-size:.9rem;font-weight:600}
+.sim-track{flex:1;min-width:170px;height:26px;background:var(--paper);border-radius:6px;overflow:hidden}
+.sim-fill{white-space:nowrap;min-width:3.8em;height:100%;border-radius:6px;transition:width .45s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;
+  justify-content:flex-end;padding-right:8px;color:#fff;font-family:var(--mono);font-size:.75rem;font-weight:700}
+.sim-q{font-family:var(--mono);font-size:.7rem;min-width:76px;text-align:right}
+.sim-q.in{color:var(--vert);font-weight:700}
+.sim-q.out{color:var(--muted)}
+.toggles{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 18px}
+.tog{border:1.5px solid var(--line-strong);background:var(--card);border-radius:9px;padding:9px 14px;cursor:pointer;
+  font-family:var(--sans);font-size:.88rem;text-align:left;line-height:1.3}
+.tog:hover{border-color:var(--bleu)}
+.tog.on{border-color:var(--vert);background:var(--vert-pale)}
+.tog small{display:block;font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:2px}
+.tog.on small{color:#1D5A3A}
+.verdict{margin-top:15px;padding:13px 16px;border-radius:9px;background:var(--bleu-pale);border:1px solid var(--bleu);
+  font-size:1rem;color:#1E3A75}
+.verdict b{color:var(--ink)}
+.btn{font-family:var(--sans);font-size:.92rem;font-weight:600;border-radius:9px;border:1.5px solid var(--ink);
+  background:var(--card);color:var(--ink);padding:9px 16px;cursor:pointer}
+.btn:hover{background:var(--bleu-pale)}
+.btn.primary{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.primary:hover{background:#233F82}
+.btn.ghost{border-color:var(--line-strong);font-weight:500}
+.btn.small{padding:5px 11px;font-size:.83rem}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}.q:last-child{border-bottom:none}
+.q-num{font-family:var(--mono);font-size:.72rem;color:var(--rouge);font-weight:700}
+.q-text{font-weight:600;margin:2px 0 8px}
+input.typed,textarea.typed{font-family:var(--sans);font-size:1rem;width:100%;border:1.5px solid var(--line-strong);
+  border-radius:9px;padding:10px 13px;background:var(--card);color:var(--ink)}
+textarea.typed{min-height:110px;line-height:1.6;resize:vertical}
+input.typed:focus,textarea.typed:focus{border-color:var(--bleu)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.opt{font-size:.9rem;border:1.5px solid var(--line-strong);border-radius:99px;background:var(--card);
+  color:var(--ink);padding:7px 15px;cursor:pointer;font-family:var(--sans)}
+.opt:hover{border-color:var(--bleu)}
+.opt.good{border-color:var(--vert);background:var(--vert-pale);color:#1D5A3A}
+.opt.bad{border-color:var(--rouge);background:var(--rouge-pale);color:#8A1020}
+.fb{margin-top:9px;padding:10px 13px;border-radius:9px;font-size:.92rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--vert-pale);border:1px solid var(--vert);color:#1D5A3A}
+.fb.bad{background:var(--rouge-pale);border:1px solid var(--rouge);color:#8A1020}
+.fb.info{background:var(--ambre-pale);border:1px solid var(--or);color:#7A5B08}
+select.typed{font-size:1rem;border:1.5px solid var(--line-strong);border-radius:9px;padding:9px 12px;
+  background:var(--card);color:var(--ink);max-width:100%;font-family:var(--sans)}
+.lex{display:grid;gap:10px}
+@media(min-width:640px){.lex{grid-template-columns:1fr 1fr}}
+.lex-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);
+  border-radius:9px;background:var(--card)}
+.lex-row .def{flex:1;min-width:160px;font-size:.93rem}
+.lex-row select{min-width:150px}
+.kpi-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;text-align:center}
+.kpi .n{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1}
+.kpi .l{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--vert);transition:width .3s}
+.bar i.warn{background:var(--or)}.bar i.low{background:var(--rouge)}
+.wc{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px}
+.wc.ok{color:var(--vert);font-weight:700}
+.check-list{list-style:none;padding:0;margin:10px 0 0}
+.check-list li{padding:6px 0;display:flex;gap:9px;align-items:flex-start;font-size:.93rem;border-bottom:1px solid var(--line)}
+.check-list li:last-child{border-bottom:none}
+.check-list input{margin-top:4px;accent-color:var(--bleu);flex-shrink:0}
+.accent-pad{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;gap:5px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1.5px solid var(--ink);
+  border-radius:13px;box-shadow:0 6px 26px rgba(26,36,64,.2);padding:9px 11px;z-index:60;max-width:min(96vw,560px)}
+.accent-pad button{font-family:var(--serif);font-size:1.2rem;line-height:1;min-width:38px;padding:9px 6px;
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer}
+.accent-pad .fermer{font-family:var(--sans);font-size:.9rem;min-width:34px;color:var(--muted)}
+body.pad-on{padding-bottom:120px}
+.hidden{display:none!important}
+footer.site{max-width:940px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.68rem;color:var(--muted);line-height:1.7}
+@media print{.accent-pad,.btn,.no-print{display:none!important}body{background:#fff}
+  .card,.dilemme,.sim{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <div>
+      <div class="brand">Dossier <span>·</span> A-Level French</div>
+      <div class="brand-sub">Edexcel 9FR0 · BBA Sixth Form</div>
+    </div>
+    <div class="tag">Thème 3 · La réaction politique</div>
+  </div>
+</header>
+
+<main>
+  <h1>Présidentielle 2027 : qui ira au second tour ?</h1>
+  <p class="lede">Marine Le Pen est en tête avec 31,5 à 35,5 % : elle ira presque sûrement au second tour. Qui va l'y rejoindre ? Et peut-on encore la battre ?</p>
+
+  <div class="uk">
+    <p><b>Pour un élève britannique :</b> au Royaume-Uni, on vote une fois (<i>first past the post</i>). En France, il y a deux tours. Seuls les deux premiers vont au second tour : si un camp a trop de candidats, ses voix se divisent et <b>aucun</b> n'y arrive.</p>
+  </div>
+
+  <div class="card no-print">
+    <label for="nom" style="font-weight:600;font-size:.9rem">Ton nom</label>
+    <input id="nom" class="typed" style="margin-top:7px" placeholder="Prénom + initiale, ex. Sophie K." autocomplete="off">
+  </div>
+
+  <div class="section-label">Qui est qui ?</div>
+  <div class="who" id="who"></div>
+  <p class="credits" id="credits"></p>
+
+  <div class="section-label">Dilemme 1 · La droite et le centre</div>
+  <div class="dilemme">
+    <div class="d-head"><div><h2>Trop de candidats pour une place</h2>
+    <div class="sous">Se rallier, ou perdre ensemble ?</div></div>
+    <button class="lire no-print" type="button" title="Écouter et lire">▶ Écouter</button></div>
+    <p><span class="s">En octobre, <b>David Lisnard</b> avait environ 6 % ; en décembre, il a entre 17 et 23 % : c'est la surprise de la campagne.</span> <span class="s">Il a quitté Les Républicains en mars et il dépasse maintenant <b>Édouard Philippe</b>, qui tombe à 6 % quand tous les candidats sont présents.</span> <span class="s"><b>Bruno Retailleau</b>, le candidat des Républicains, n'a qu'environ 2 % : il pourrait <span class="gloss" title="rejoindre le camp d'un autre candidat et le soutenir">se rallier</span> à Lisnard, fin janvier ou en février.</span> <span class="s">Au centre, l'accord entre Philippe et <b>Gabriel Attal</b> ne tient plus : il n'y aura pas de primaire, et Attal reste candidat.</span> <span class="s">Résultat : seul candidat de la droite et du centre, Lisnard aurait 23 % et passerait devant Mélenchon.</span></p>
+  </div>
+
+  <div class="section-label">Dilemme 2 · La gauche</div>
+  <div class="dilemme">
+    <div class="d-head"><div><h2>Un ralliement, mais toujours deux gauches</h2>
+    <div class="sous">Unité ou identité ?</div></div>
+    <button class="lire no-print" type="button" title="Écouter et lire">▶ Écouter</button></div>
+    <p><span class="s"><b>Jean-Luc Mélenchon</b> (LFI, 19 à 21,5 %) se croit le seul à gauche à pouvoir gagner : pour lui, les autres doivent <span class="gloss" title="ne pas se présenter">s'effacer</span>.</span> <span class="s">Le 13 décembre, les Écologistes l'ont suivi : <b>Marine Tondelier</b> a retiré sa candidature pour le soutenir, avec l'accord de 67 % des militants.</span> <span class="s">Mais la gauche modérée résiste : <b>Raphaël Glucksmann</b>, vainqueur de la <span class="gloss" title="vote pour choisir le candidat d'un camp">primaire</span> d'octobre, a 11,5 à 15,5 %.</span> <span class="s">Pour la première fois, le Parti socialiste n'aura pas de candidat.</span> <span class="s">Et <b>François Hollande</b> dit qu'il n'est « pas candidat » aujourd'hui, mais il décidera fin janvier.</span></p>
+  </div>
+
+  <div class="section-label">Dilemme 3 · Le Rassemblement national</div>
+  <div class="dilemme">
+    <div class="d-head"><div><h2>Coupable, mais candidate</h2>
+    <div class="sous">Le Pen ou Bardella ?</div></div>
+    <button class="lire no-print" type="button" title="Écouter et lire">▶ Écouter</button></div>
+    <p><span class="s">Le 7 juillet 2026, la justice a déclaré <b>Marine Le Pen</b> coupable de <span class="gloss" title="utilisation illégale d'argent public">détournement de fonds publics</span>.</span> <span class="s">Mais son <span class="gloss" title="interdiction de se présenter à une élection">inéligibilité</span> est en grande partie avec <span class="gloss" title="la peine ne s'applique pas tout de suite">sursis</span> : elle peut donc se présenter.</span> <span class="s">La Cour de cassation examinera son <span class="gloss" title="recours devant la plus haute juridiction">pourvoi</span> le 4 mars et décidera environ un mois plus tard, juste avant le premier tour du 18 avril 2027.</span> <span class="s"><b>Jordan Bardella</b>, préparé depuis deux ans, attend sur le banc de touche, au cas où la décision tournerait mal pour elle.</span> <span class="s">Pendant ce temps, Marine Le Pen reste en tête, avec 31,5 à 35,5 %.</span></p>
+  </div>
+
+  <div class="section-label">Dilemme 4 · Le second tour</div>
+  <div class="dilemme">
+    <div class="d-head"><div><h2>La fin du barrage ?</h2>
+    <div class="sous">Le « front républicain » existe-t-il encore ?</div></div>
+    <button class="lire no-print" type="button" title="Écouter et lire">▶ Écouter</button></div>
+    <p><span class="s">Avant, contre l'extrême droite, la gauche et la droite votaient ensemble au second tour : c'était le <b>front républicain</b>.</span> <span class="s">Selon l'institut Cluster17, les électeurs hésitent seulement entre deux partis proches : personne n'hésite entre le RN et LFI.</span> <span class="s">Et chaque camp refuse de voter pour l'autre : le <span class="gloss" title="au second tour, les voix d'un candidat éliminé passent à un autre">report de voix</span> ne marche plus.</span> <span class="s">Seulement 57 % des électeurs du centre refusent de voter Le Pen.</span> <span class="s">Selon Ifop (14–16 décembre), elle gagne encore tous ses duels, mais face à Lisnard c'est très serré : 51 % contre 49 %.</span> <span class="s">Et pour Odoxa (8 décembre), Lisnard la battrait avec 53 % : c'est le premier sondage depuis mars où le RN perd.</span> <span class="s">Attention : un sondage n'est pas un résultat, et l'opinion peut changer d'ici avril.</span></p>
+  </div>
+
+  <div class="section-label">À toi de jouer · le simulateur du premier tour</div>
+  <p class="hint">Clique sur le bouton pour changer les candidats de la droite et du centre, puis regarde qui va au second tour. Chiffres : sondage Ifop-Fiducial, 14–16 décembre 2026, 1 605 inscrits (marge d'erreur : environ 2 points). Ifop a testé ces quatre scénarios. Les petits candidats ne sont pas affichés.</p>
+  <div class="sim">
+    <div class="toggles" id="toggles"></div>
+    <div id="bars"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <div class="btn-row no-print" style="margin-bottom:8px">
+    <button class="btn small ghost" id="btnImprimer">Imprimer</button>
+  </div>
+
+  <div class="section-label">A · Vrai, faux ou non mentionné ?</div>
+  <div class="card" id="secA"></div>
+
+  <div class="section-label">B · Comprendre les enjeux</div>
+  <p class="hint">Réponds en français, par des phrases complètes.</p>
+  <div class="card" id="secB"></div>
+
+  <div class="section-label">C · Lexique politique</div>
+  <div class="card"><div class="lex" id="secC"></div>
+    <div class="btn-row"><button class="btn primary" id="btnC">Vérifier le lexique</button></div>
+    <div class="fb" id="fbC"></div></div>
+
+  <div class="section-label">D · Production écrite</div>
+  <div class="card">
+    <p class="q-text">Le 13 décembre, Marine Tondelier a retiré sa candidature pour soutenir Jean-Luc Mélenchon, et Bruno Retailleau pourrait se rallier à David Lisnard. Un candidat doit-il se retirer pour aider son camp à aller au second tour ?</p>
+    <p class="hint">Écris entre 90 et 120 mots. Emploie un subjonctif, deux connecteurs et une donnée chiffrée du dossier.</p>
+    <textarea class="typed" id="redaction" placeholder="Écris ta réponse ici…"></textarea>
+    <div class="wc" id="wc">0 mot</div>
+    <p style="font-weight:600;font-size:.9rem;margin:14px 0 0">Auto-évaluation</p>
+    <ul class="check-list" id="checklist"></ul>
+  </div>
+
+  <div class="section-label">Résultats</div>
+  <div class="card">
+    <div class="kpi-row">
+      <div class="kpi"><div class="n" id="kA">–</div><div class="l">Section A</div></div>
+      <div class="kpi"><div class="n" id="kB">–</div><div class="l">Section B</div></div>
+      <div class="kpi"><div class="n" id="kC">–</div><div class="l">Section C</div></div>
+      <div class="kpi"><div class="n" id="kT">–</div><div class="l">Total</div></div>
+    </div>
+    <div class="bar"><i id="barT" style="width:0%"></i></div>
+    <div class="btn-row">
+      <button class="btn primary" id="btnTelecharger">⬇ Télécharger mes réponses</button>
+      <button class="btn ghost" id="btnReinit">Recommencer</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  Thème 3 · La réaction politique. Textes originaux rédigés pour cette activité à partir des faits publiés par Les Echos
+  (juillet–septembre 2026), de l'étude Cluster17 pour Terra Nova (septembre 2026), du baromètre Ifop-Fiducial pour LCI, Le Figaro et Sud Radio
+  (14–16 décembre 2026), du sondage Odoxa pour Public Sénat (8 décembre 2026), de l'AFP, de LCP et de franceinfo (décembre 2026).
+  Les intentions de vote ne sont pas une prévision du résultat : elles indiquent un rapport de force au moment du sondage.
+  Mis à jour le 19 décembre 2026. Fonctionne sans connexion.
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+function el(tag,attrs){
+  var n=document.createElement(tag),k;
+  if(attrs) for(k in attrs){
+    if(k==="class")n.className=attrs[k];
+    else if(k==="html")n.innerHTML=attrs[k];
+    else if(k.indexOf("on")===0)n.addEventListener(k.slice(2),attrs[k]);
+    else n.setAttribute(k,attrs[k]);
+  }
+  for(var i=2;i<arguments.length;i++){var c=arguments[i]; if(c==null)continue;
+    n.appendChild(c.nodeType?c:document.createTextNode(c));}
+  return n;
+}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[«»!?.,;:"']/g," ").replace(/\s+/g," ").trim();}
+
+/* ───── portraits : fichiers locaux img/, repli élégant si absents ───── */
+/* PORTRAITS : seulement des images dont l'auteur et la licence ont été vérifiés
+   sur leur page Wikimedia Commons (27 décembre 2026). Sans image, les initiales s'affichent. */
+var PORTRAITS={
+ "Marine Le Pen":{img:"img/le-pen.jpg",auteur:"Vox España",modif:"photo de 2024, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_VIVA_24_(cropped).jpg",lic:"CC0 1.0",licUrl:"https://creativecommons.org/publicdomain/zero/1.0/deed.fr"},
+ "Jean-Luc Mélenchon":{img:"img/melenchon.jpg",auteur:"AntoineIDE",modif:"photo de 2021, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Jean-Luc_M%C3%A9lenchon_en_2021.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"},
+ "Bruno Retailleau":{img:"img/retailleau.jpg",auteur:"Anthony Montardy",modif:"photo de 2025, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg",lic:"CC BY 4.0",licUrl:"https://creativecommons.org/licenses/by/4.0/deed.fr"},
+ "Édouard Philippe":{img:"img/philippe.jpg",auteur:"Ksiamon",modif:"photo de 2023, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:%C3%89douard_Philippe_%C3%A0_Ch%C3%A2lons-en-Champagne_en_2023._(cropped).jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"},
+ "Raphaël Glucksmann":{img:"img/Glucksmann.jpg",auteur:"Port!mimi!able",modif:"photo de 2026, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Glucksmann_2026_cropped.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"},
+ "Gabriel Attal":{img:"img/attal.jpg",auteur:"Ismail Aissoub",modif:"photo recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg",lic:"CC BY 4.0",licUrl:"https://creativecommons.org/licenses/by/4.0/deed.fr"},
+ "David Lisnard":{img:"img/Lisnard.png",auteur:"Gilles Traverso",modif:"photo de 2013, recadrée à l'affichage",
+   page:"https://commons.wikimedia.org/wiki/File:David_Lisnard.png",lic:"CC BY-SA 3.0",licUrl:"https://creativecommons.org/licenses/by-sa/3.0/deed.fr"},
+ "François Hollande":{img:"img/Hollande.jpg",auteur:"Stéphane Lemarchand",modif:"caricature de 2012, recadrée à l'affichage",
+   page:"https://commons.wikimedia.org/wiki/File:Caricature_Fran%C3%A7ois_Hollande.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"}
+};
+function initiales(n){return n.split(" ").map(function(w){return w.charAt(0);}).join("").slice(0,3);}
+function tete(n,cls,repli){
+  var P=PORTRAITS[n];
+  if(!P) return el("div",{class:repli},initiales(n));
+  var im=el("img",{class:cls,src:P.img,alt:"Portrait de "+n,loading:"lazy"});
+  im.addEventListener("error",function(){ if(im.parentNode) im.parentNode.replaceChild(el("div",{class:repli},initiales(n)),im); });
+  return im;
+}
+var GENS=[
+ {n:"Marine Le Pen",r:"Rassemblement national",s:"31,5 à 35,5 %",c:"s-rn"},
+ {n:"Jean-Luc Mélenchon",r:"La France insoumise · soutenu par les Écologistes",s:"19 à 21,5 %",c:"s-g"},
+ {n:"David Lisnard",r:"Nouvelle Énergie · ex-LR",s:"17 à 23 %",c:"s-d"},
+ {n:"Raphaël Glucksmann",r:"Place publique · vainqueur de la primaire",s:"11,5 à 15,5 %",c:"s-g"},
+ {n:"Édouard Philippe",r:"Horizons · ancien PM",s:"6 à 16,5 %",c:"s-c"},
+ {n:"Gabriel Attal",r:"Renaissance · ancien PM",s:"environ 3 %",c:"s-c"},
+ {n:"Bruno Retailleau",r:"Les Républicains",s:"environ 2 %",c:"s-d"},
+ {n:"François Hollande",r:"Parti socialiste · ancien président",s:"décision fin janvier",c:"s-g"}
+];
+var who=$("#who");
+GENS.forEach(function(g){
+  var card=el("div",{class:"p-card"});
+  card.appendChild(tete(g.n,"p-photo","p-ph"));
+  card.appendChild(el("div",{class:"p-body"},
+    el("div",{class:"p-name"},g.n),
+    el("div",{class:"p-role"},g.r),
+    el("span",{class:"p-score "+g.c},g.s)));
+  who.appendChild(card);
+});
+$("#credits").innerHTML = "<b>Images : Wikimedia Commons.</b> "
+ + Object.keys(PORTRAITS).map(function(n){ var p=PORTRAITS[n];
+     return n+" : "+p.auteur+" ("+p.modif+"), <a href=\""+p.page+"\" target=\"_blank\" rel=\"noopener\">source</a>, "
+       +"<a href=\""+p.licUrl+"\" target=\"_blank\" rel=\"noopener\">"+p.lic+"</a>.";
+   }).join(" ");
+
+/* ───── simulateur du premier tour ─────
+   Chiffres : Ifop-Fiducial pour LCI, Le Figaro et Sud Radio, 14–16 décembre 2026 (vague 9).
+   Les quatre hypothèses de premier tour testées par Ifop ; un clic passe à la suivante. */
+var C_RN="#7A0A18", C_CEN="#2B4C9B", C_DR="#26417F", C_GS="#5B3A87", C_LFI="#8E2B5E";
+var CAMPS=[
+ {nom:"La droite et le centre", etat:0, sc:[
+   {lib:"tous candidats (Lisnard, Philippe, Attal, Retailleau…)", l:[{n:"Marine Le Pen",v:31.5,coul:C_RN},{n:"Jean-Luc Mélenchon",v:19,coul:C_LFI},{n:"David Lisnard",v:17,coul:C_DR},{n:"Raphaël Glucksmann",v:11.5,coul:C_GS},{n:"Édouard Philippe",v:6,coul:C_CEN}]},
+   {lib:"Lisnard et Philippe (Attal et Retailleau se retirent)", l:[{n:"Marine Le Pen",v:33,coul:C_RN},{n:"Jean-Luc Mélenchon",v:20,coul:C_LFI},{n:"David Lisnard",v:18.5,coul:C_DR},{n:"Raphaël Glucksmann",v:12,coul:C_GS},{n:"Édouard Philippe",v:8,coul:C_CEN}]},
+   {lib:"Lisnard seul", l:[{n:"Marine Le Pen",v:33,coul:C_RN},{n:"David Lisnard",v:23,coul:C_DR},{n:"Jean-Luc Mélenchon",v:21.5,coul:C_LFI},{n:"Raphaël Glucksmann",v:15,coul:C_GS}]},
+   {lib:"Philippe seul", l:[{n:"Marine Le Pen",v:35.5,coul:C_RN},{n:"Jean-Luc Mélenchon",v:21.5,coul:C_LFI},{n:"Édouard Philippe",v:16.5,coul:C_CEN},{n:"Raphaël Glucksmann",v:15.5,coul:C_GS}]}
+ ]}
+];
+/* Second tour (Ifop, 14–16 décembre 2026) : score de Marine Le Pen face à chaque adversaire */
+var DUEL={"David Lisnard":51,"Raphaël Glucksmann":55,"Édouard Philippe":57,"Jean-Luc Mélenchon":66};
+function fr(v){return String(v).replace(".",",");}
+var togWrap=$("#toggles");
+CAMPS.forEach(function(c){
+  var t=el("button",{class:"tog",type:"button"});
+  function paint(){
+    t.className="tog"+(c.etat>0?" on":"");
+    t.innerHTML="<span>"+c.nom+" ▸</span><small>"+c.sc[c.etat].lib+"</small>";
+  }
+  t.addEventListener("click",function(){ c.etat=(c.etat+1)%c.sc.length; paint(); dessiner(); });
+  paint(); togWrap.appendChild(t);
+});
+function calculer(){
+  var l=[];
+  CAMPS.forEach(function(c){ c.sc[c.etat].l.forEach(function(x){l.push(x);}); });
+  l.sort(function(a,b){return b.v-a.v;});
+  return l;
+}
+function dessiner(){
+  var liste=calculer();
+  var bars=$("#bars"); bars.innerHTML="";
+  var max=liste[0].v;
+  liste.forEach(function(c,i){
+    var ok=(i<2);
+    bars.appendChild(el("div",{class:"sim-row"},
+      el("div",{class:"sim-name"},tete(c.n,"sim-tete","sim-tete ini"),el("span",null,c.n+(c.est?" *":""))),
+      el("div",{class:"sim-track"},
+        el("div",{class:"sim-fill",style:"width:"+(100*c.v/max)+"%;background:"+c.coul+";opacity:"+(ok?1:.4)},fr(c.v)+" %")),
+      el("div",{class:"sim-q "+(ok?"in":"out")},ok?"2ᵈ tour ✓":"éliminé")));
+  });
+  var a=liste[0],b=liste[1],c3=liste[2];
+  var txt="<b>Second tour :</b> "+a.n+" ("+fr(a.v)+" %) contre "+b.n+" ("+fr(b.v)+" %).";
+  var ecart=Math.round((b.v-c3.v)*10)/10;
+  if(ecart<=2.2) txt+="<br>Entre la 2ᵉ et la 3ᵉ place ("+c3.n+"), il y a seulement "+fr(ecart)+" point"+(ecart>=2?"s":"")+" de différence : c'est dans la marge d'erreur. Rien n'est décidé.";
+  else txt+="<br>"+b.n+" devance "+c3.n+" de "+fr(ecart)+" points.";
+  if(a.n.indexOf("Le Pen")>=0 && DUEL[b.n]) txt+="<br><b>Et ensuite ?</b> Face à "+b.n+", Ifop donne Marine Le Pen gagnante avec "+DUEL[b.n]+" % (voir le Dilemme 4)."+(b.n==="David Lisnard"?" Mais 51 % contre 49 %, c'est dans la marge d'erreur.":"");
+  $("#verdict").innerHTML=txt;
+}
+dessiner();
+
+/* ───── clavier d'accents ───── */
+var ACCENTS=["é","è","à","ê","ç","ô","î","œ","ï","â","û","ë","ù","«","»"];
+var padTarget=null;
+var pad=(function(){
+  var p=el("div",{class:"accent-pad hidden",role:"toolbar","aria-label":"Accents français"});
+  ACCENTS.forEach(function(ch){
+    var b=el("button",{type:"button",tabindex:"-1"},ch);
+    b.addEventListener("mousedown",function(ev){ev.preventDefault();});
+    b.addEventListener("click",function(){
+      if(!padTarget)return;
+      var st=padTarget.selectionStart,en=padTarget.selectionEnd;
+      if(st==null){padTarget.value+=ch;}
+      else{padTarget.value=padTarget.value.slice(0,st)+ch+padTarget.value.slice(en);
+        padTarget.selectionStart=padTarget.selectionEnd=st+ch.length;}
+      padTarget.dispatchEvent(new Event("input",{bubbles:true}));
+      padTarget.focus();
+    });
+    p.appendChild(b);
+  });
+  var x=el("button",{class:"fermer",type:"button",tabindex:"-1",title:"Masquer"},"✕");
+  x.addEventListener("mousedown",function(ev){ev.preventDefault();});
+  x.addEventListener("click",function(){hidePad();});
+  p.appendChild(x); document.body.appendChild(p); return p;
+})();
+function showPad(i){padTarget=i;pad.classList.remove("hidden");document.body.classList.add("pad-on");}
+function hidePad(){padTarget=null;pad.classList.add("hidden");document.body.classList.remove("pad-on");}
+function attachPad(i){i.addEventListener("focus",function(){showPad(i);});}
+
+/* ───── exercices ───── */
+var A=[
+ {t:"L'accord entre Philippe et Attal tient toujours.",r:"F",
+  x:"Il ne tient plus : il n'y aura pas de primaire, et Attal reste candidat."},
+ {t:"David Lisnard fait campagne au nom des Républicains.",r:"F",
+  x:"Il a quitté Les Républicains en mars ; c'est Bruno Retailleau, le candidat LR."},
+ {t:"Bruno Retailleau pourrait soutenir David Lisnard.",r:"V",
+  x:"Avec environ 2 %, il pourrait se rallier à Lisnard fin janvier ou en février."},
+ {t:"La cour d'appel de Paris a déclaré Marine Le Pen innocente.",r:"F",
+  x:"Elle a été déclarée coupable, mais le sursis lui permet de se présenter."},
+ {t:"Jean-Luc Mélenchon demande aux autres candidats de gauche de s'effacer.",r:"V",
+  x:"Selon lui, il est le seul à gauche à pouvoir gagner."},
+ {t:"Marine Tondelier est toujours la candidate des Écologistes.",r:"F",
+  x:"Le 13 décembre, elle a retiré sa candidature pour soutenir Mélenchon."},
+ {t:"Pour la première fois, le Parti socialiste n'aura pas de candidat issu de ses rangs.",r:"V",
+  x:"C'est Raphaël Glucksmann, qui n'est pas au PS, qui a gagné la primaire."},
+ {t:"La Cour de cassation doit se prononcer peu avant le premier tour.",r:"V",
+  x:"Elle examine le pourvoi le 4 mars et décidera environ un mois plus tard."},
+ {t:"Le dossier précise le montant des fonds européens détournés.",r:"NM",
+  x:"L'affaire est nommée, mais aucun montant n'est donné."},
+ {t:"Selon Cluster17, beaucoup d'électeurs hésitent entre le RN et LFI.",r:"F",
+  x:"C'est le contraire : on hésite entre deux partis proches. Personne n'hésite entre le RN et LFI."},
+ {t:"Un sondage récent donne Marine Le Pen battue au second tour.",r:"V",
+  x:"Selon Odoxa (8 décembre), Lisnard la battrait avec 53 % des voix."},
+ {t:"Le dossier indique combien d'électeurs de Mélenchon voteraient Le Pen au second tour.",r:"NM",
+  x:"Le dossier parle du report de voix, mais il ne donne pas ce chiffre."}
+];
+var B=[
+ {q:"Pourquoi Bruno Retailleau pourrait-il se rallier à David Lisnard ?",
+  cles:[["2 %","2%","faible","peu","bas","loin"],["divis","seul","23","second tour","meme camp","proche"]],
+  modele:"Retailleau n'a que 2 % ; si la droite garde deux candidats, ses voix se divisent. Seul candidat de la droite et du centre, Lisnard aurait 23 % et pourrait aller au second tour."},
+ {q:"Pourquoi la décision du 7 juillet 2026 a-t-elle été décisive pour le Rassemblement national ?",
+  cles:[["coupable","condamnee","detournement"],["peut se presenter","eligible","sursis","candidature","candidate"]],
+  modele:"Le Pen a été déclarée coupable, mais une grande partie de son inéligibilité est avec sursis : elle peut donc être candidate, et pas Bardella."},
+ {q:"Pourquoi le retrait de Marine Tondelier ne règle-t-il pas tous les problèmes de la gauche ?",
+  cles:[["glucksmann","gauche moderee","primaire"],["hollande","divis","deux gauches","plusieurs candidats"]],
+  modele:"La gauche reste divisée : Glucksmann reste candidat pour la gauche modérée, et Hollande peut encore se présenter."},
+ {q:"Sers-toi du simulateur : que se passe-t-il quand tous les candidats de la droite et du centre se présentent ? Et quand Lisnard est seul ?",
+  cles:[["divis","separe","partage","plusieurs"],["melenchon","elimine","troisieme","3e"],["23","deuxieme","2e","devant","seul"]],
+  modele:"Quand ils sont tous candidats, leurs voix se divisent : Lisnard a 17 % et finit troisième, derrière Mélenchon (19 %). Seul, il a 23 % et passe devant Mélenchon (21,5 %) : il irait au second tour contre Le Pen."},
+ {q:"D'après le Dilemme 4, pourquoi le « front républicain » ne fonctionne-t-il plus ?",
+  cles:[["rejet","refus","ne vote","ne voterait","l autre camp","camp d en face"],["report","passent","proche","voisin","hesit","22","57","accept"]],
+  modele:"Parce que chaque camp refuse de voter pour l'autre : le report de voix ne marche plus, et seulement 57 % des électeurs du centre refusent de voter Le Pen."}
+];
+var C=[
+ {def:"interdiction de se présenter à une élection",r:"l'inéligibilité"},
+ {def:"peine qui ne s'applique pas immédiatement",r:"le sursis"},
+ {def:"rejoindre le camp d'un autre candidat et le soutenir",r:"se rallier"},
+ {def:"ne pas se présenter, laisser la place à un autre",r:"s'effacer"},
+ {def:"vote interne pour désigner le candidat d'un camp",r:"une primaire"},
+ {def:"usage illégal de l'argent public",r:"le détournement de fonds"},
+ {def:"au second tour, les voix d'un candidat éliminé passent à un autre",r:"le report de voix"},
+ {def:"quand la gauche et la droite votent ensemble contre l'extrême droite",r:"le front républicain"}
+];
+var C_OPC=["l'inéligibilité","le report de voix","le sursis","se rallier","jeter l'éponge","les intentions de vote","s'effacer","une primaire","le front républicain","le détournement de fonds","le scrutin","le bulletin de vote"];
+var CHECK=[
+ "J'ai écrit entre 90 et 120 mots.",
+ "J'ai employé au moins un subjonctif (bien que, pour que, il faut que…).",
+ "J'ai utilisé deux connecteurs logiques (cependant, en revanche, par conséquent…).",
+ "J'ai cité une donnée chiffrée du dossier (23 %, 67 %, 53 %…).",
+ "J'ai donné un avis clair, pas seulement un résumé."
+];
+var etat={A:{},B:{},C:{},pointsA:0,pointsB:0,pointsC:0};
+
+var wrapA=$("#secA");
+A.forEach(function(item,i){
+  var fb=el("div",{class:"fb"}),opts=el("div",{class:"opts"});
+  var et=[["V","Vrai"],["F","Faux"],["NM","Non mentionné"]],bs=[];
+  et.forEach(function(p){
+    var b=el("button",{class:"opt",type:"button"},p[1]);
+    b.addEventListener("click",function(){
+      if(etat.A[i]!=null)return;
+      etat.A[i]=p[0];
+      var bon=(p[0]===item.r);
+      bs.forEach(function(x,k){x.disabled=true; if(et[k][0]===item.r)x.className="opt good";});
+      if(!bon)b.className="opt bad";
+      fb.className="fb show "+(bon?"good":"bad");
+      fb.innerHTML=(bon?"<b>Exact.</b> ":"<b>Non.</b> La réponse est « "+
+        (item.r==="V"?"vrai":item.r==="F"?"faux":"non mentionné")+" ». ")+item.x;
+      if(bon)etat.pointsA++;
+      peindre();
+    });
+    bs.push(b);opts.appendChild(b);
+  });
+  wrapA.appendChild(el("div",{class:"q"},el("div",{class:"q-num"},"A"+(i+1)),
+    el("div",{class:"q-text"},item.t),opts,fb));
+});
+
+var wrapB=$("#secB");
+B.forEach(function(item,i){
+  var inp=el("textarea",{class:"typed",style:"min-height:70px",placeholder:"Ta réponse en français…"});
+  attachPad(inp);
+  var fb=el("div",{class:"fb"});
+  var btn=el("button",{class:"btn small primary",type:"button"},"Vérifier");
+  var moi=el("button",{class:"btn small ghost hidden",type:"button"},"Ma réponse est aussi valable");
+  btn.addEventListener("click",function(){
+    var txt=norm(inp.value); if(!txt)return;
+    var n=0;
+    item.cles.forEach(function(g){
+      for(var k=0;k<g.length;k++){ if(txt.indexOf(norm(g[k]))>=0){n++;return;} }
+    });
+    var note=(n===item.cles.length)?2:(n>0?1:0);
+    etat.B[i]=note; btn.disabled=true; inp.readOnly=true;
+    fb.className="fb show "+(note===2?"good":note===1?"info":"bad");
+    fb.innerHTML=(note===2?"<b>Très bien.</b> ":note===1?"<b>Sur la bonne voie</b>, mais il manque une idée. ":"<b>Relis le dilemme concerné.</b> ")
+      +"<br><b>Réponse modèle :</b> "+item.modele;
+    if(note<2)moi.classList.remove("hidden");
+    etat.pointsB+=note; peindre();
+  });
+  moi.addEventListener("click",function(){
+    etat.pointsB+=2-etat.B[i]; etat.B[i]=2;
+    moi.disabled=true; moi.textContent="Acceptée ✓"; fb.className="fb show good"; peindre();
+  });
+  wrapB.appendChild(el("div",{class:"q"},el("div",{class:"q-num"},"B"+(i+1)),
+    el("div",{class:"q-text"},item.q),inp,el("div",{class:"btn-row"},btn,moi),fb));
+  item._inp=inp;
+});
+
+var wrapC=$("#secC");
+C.forEach(function(item,i){
+  var sel=el("select",{class:"typed"});
+  sel.appendChild(el("option",{value:""},"— choisis —"));
+  C_OPC.forEach(function(o){sel.appendChild(el("option",{value:o},o));});
+  item._sel=sel;
+  wrapC.appendChild(el("div",{class:"lex-row"},
+    el("div",{class:"def"},el("b",null,"C"+(i+1)+". "),item.def),sel));
+});
+$("#btnC").addEventListener("click",function(){
+  var bons=0;
+  C.forEach(function(item,i){
+    var v=item._sel.value; etat.C[i]=v; item._sel.disabled=true;
+    var l=item._sel.parentNode;
+    if(v===item.r){bons++;l.style.borderColor="var(--vert)";l.style.background="var(--vert-pale)";}
+    else{l.style.borderColor="var(--rouge)";l.style.background="var(--rouge-pale)";
+      l.appendChild(el("div",{style:"font-size:.8rem;color:#8A1020;width:100%"},"→ "+item.r));}
+  });
+  etat.pointsC=bons; $("#btnC").disabled=true;
+  var fb=$("#fbC");
+  fb.className="fb show "+(bons===C.length?"good":(bons>=C.length/2?"info":"bad"));
+  fb.innerHTML="<b>"+bons+" sur "+C.length+"</b> bonnes réponses.";
+  peindre();
+});
+
+var redaction=$("#redaction");
+attachPad(redaction);
+redaction.addEventListener("input",function(){
+  var n=redaction.value.trim().split(/\s+/).filter(function(w){return w.length;}).length;
+  var wc=$("#wc");
+  wc.textContent=n+" mot"+(n===1?"":"s")+(n<90?" · il en manque "+(90-n):(n>120?" · "+(n-120)+" de trop":" ✓"));
+  wc.className="wc"+((n>=90&&n<=120)?" ok":"");
+});
+var liste=$("#checklist");
+CHECK.forEach(function(t,i){
+  var cb=el("input",{type:"checkbox",id:"chk"+i});
+  liste.appendChild(el("li",null,cb,el("label",{for:"chk"+i},t)));
+});
+function peindre(){
+  var mA=A.length,mB=B.length*2,mC=C.length;
+  $("#kA").textContent=etat.pointsA+"/"+mA;
+  $("#kB").textContent=etat.pointsB+"/"+mB;
+  $("#kC").textContent=etat.pointsC+"/"+mC;
+  var t=etat.pointsA+etat.pointsB+etat.pointsC,max=mA+mB+mC;
+  var pc=Math.round(100*t/max);
+  $("#kT").textContent=pc+" %";
+  var b=$("#barT"); b.style.width=pc+"%";
+  b.className=(pc<50?"low":(pc<75?"warn":""));
+}
+peindre();
+
+/* ───── lecture audio + surlignage : un bouton par texte, clic sur une phrase = lecture à partir d'elle ───── */
+function voixFr(){
+  var vs=speechSynthesis.getVoices()||[],best=null,bp=-1;
+  vs.forEach(function(v){
+    if(!v.lang||v.lang.toLowerCase().indexOf("fr")!==0)return;
+    var p=0,n=(v.name||"").toLowerCase();
+    if(v.lang.replace("_","-")==="fr-FR")p+=40;
+    if(/natural|neural|premium|enhanced|siri/.test(n))p+=45;
+    if(/google/.test(n))p+=30;
+    if(v.localService===false)p+=20;
+    if(/espeak|compact/.test(n))p-=60;
+    if(p>bp){bp=p;best=v;}
+  });
+  return best;
+}
+var lecture={jeton:0,btn:null};
+function arreter(){ bbaJ++; if(bbaMp3){try{bbaMp3.pause();}catch(e){}}
+  lecture.jeton++;
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  document.querySelectorAll(".dilemme .s.now").forEach(function(x){x.classList.remove("now");});
+  if(lecture.btn){lecture.btn.classList.remove("on");lecture.btn.textContent="▶ Écouter";lecture.btn=null;}
+}
+var BBA_MP3=[{"src": "presidentielle_2027_dossier_B2_audio_1.mp3", "t": [0.0, 9.02, 16.43, 24.64, 32.41]}, {"src": "presidentielle_2027_dossier_B2_audio_2.mp3", "t": [0.0, 8.55, 19.04, 27.61, 31.68]}, {"src": "presidentielle_2027_dossier_B2_audio_3.mp3", "t": [0.0, 6.69, 11.65, 20.81, 27.94]}, {"src": "presidentielle_2027_dossier_B2_audio_4.mp3", "t": [0.0, 7.23, 14.6, 19.28, 23.84, 33.03, 41.24]}];
+var bbaMp3=null, bbaJ=0;
+function bbaListe(){return Array.prototype.filter.call(document.querySelectorAll(".dilemme"),function(b){return b.querySelector(".lire");});}
+function lire(bloc,k0){
+  var d=BBA_MP3[bbaListe().indexOf(bloc)];
+  if(!d||!window.Audio){ lireTts(bloc,k0); return; }
+  arreter();
+  var j=++bbaJ, ph=bloc.querySelectorAll(".s"), btn=bloc.querySelector(".lire"), cur=-1;
+  lecture.btn=btn; btn.classList.add("on"); btn.textContent="■ Arrêter";
+  if(!bbaMp3) bbaMp3=new Audio();
+  var a=bbaMp3;
+  function repli(){ if(j===bbaJ){ arreter(); lireTts(bloc,k0); } }
+  a.ontimeupdate=function(){ if(j!==bbaJ)return; var t=a.currentTime,k=0; for(var q=0;q<d.t.length;q++){ if(t>=d.t[q]-0.05)k=q; } if(k!==cur){ if(cur>=0&&ph[cur])ph[cur].classList.remove("now"); cur=k; if(ph[k])ph[k].classList.add("now"); } };
+  a.onended=function(){ if(j===bbaJ) arreter(); };
+  a.onerror=repli;
+  function go(){ if(j!==bbaJ)return; try{ a.currentTime=d.t[k0||0]||0; }catch(e){} var p=a.play(); if(p&&p.catch)p.catch(function(err){ if(err&&err.name==="NotAllowedError"){ if(j===bbaJ) arreter(); } else repli(); }); }
+  if(a.getAttribute("src")!==d.src){ a.src=d.src; a.addEventListener("loadedmetadata",function h(){ a.removeEventListener("loadedmetadata",h); go(); }); a.load(); } else go();
+}
+(function(){ var l=bbaListe(); if(l.length) l[l.length-1].insertAdjacentHTML("afterend",'<p class="note" style="font-size:.8em;opacity:.75">Audio : voix de synthèse Piper « siwis » (base SIWIS French Speech Synthesis Database, licence CC BY 4.0).</p>'); })();
+function lireTts(bloc,depuis){
+  if(!("speechSynthesis" in window)){alert("Ton navigateur ne propose pas de voix.");return;}
+  arreter();
+  var jeton=lecture.jeton, phr=bloc.querySelectorAll(".s"), btn=bloc.querySelector(".lire");
+  lecture.btn=btn; btn.classList.add("on"); btn.textContent="■ Arrêter";
+  var v=voixFr();
+  (function suivante(k){
+    if(jeton!==lecture.jeton)return;
+    if(k>0)phr[k-1].classList.remove("now");
+    if(k>=phr.length){arreter();return;}
+    phr[k].classList.add("now");
+    var u=new SpeechSynthesisUtterance(phr[k].textContent);
+    if(v)u.voice=v; u.lang="fr-FR"; u.rate=0.9;
+    u.onend=function(){suivante(k+1);};
+    u.onerror=function(){if(jeton===lecture.jeton)arreter();};
+    speechSynthesis.speak(u);
+  })(depuis||0);
+}
+document.querySelectorAll(".dilemme").forEach(function(bloc){
+  var btn=bloc.querySelector(".lire");
+  btn.addEventListener("click",function(){ if(lecture.btn===btn)arreter(); else lire(bloc,0); });
+  bloc.querySelectorAll(".s").forEach(function(ph,k){
+    ph.addEventListener("click",function(){ lire(bloc,k); });
+  });
+});
+$("#btnImprimer").addEventListener("click",function(){window.print();});
+
+$("#btnTelecharger").addEventListener("click",function(){
+  var nom=$("#nom").value.trim()||"(sans nom)",d=new Date(),L=[];
+  L.push("A-LEVEL FRENCH · BBA — Thème 3 · La réaction politique");
+  L.push("Présidentielle 2027 : qui ira au second tour ? — dossier B2");
+  L.push("Élève : "+nom);
+  L.push("Date : "+d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR"));
+  L.push("");
+  L.push("NOTES");
+  L.push("  Section A : "+etat.pointsA+"/"+A.length);
+  L.push("  Section B : "+etat.pointsB+"/"+(B.length*2));
+  L.push("  Section C : "+etat.pointsC+"/"+C.length);
+  var tot=etat.pointsA+etat.pointsB+etat.pointsC,max=A.length+B.length*2+C.length;
+  L.push("  TOTAL : "+tot+"/"+max+" ("+Math.round(100*tot/max)+" %)");
+  L.push("");
+  L.push("SECTION A");
+  A.forEach(function(item,i){
+    var r=etat.A[i];
+    L.push("  A"+(i+1)+". "+item.t);
+    L.push("      réponse : "+(r?(r==="V"?"vrai":(r==="F"?"faux":"non mentionné")):"(sans réponse)")
+      +"  ·  correcte : "+(item.r==="V"?"vrai":(item.r==="F"?"faux":"non mentionné")));
+  });
+  L.push("");
+  L.push("SECTION B");
+  B.forEach(function(item,i){
+    L.push("  B"+(i+1)+". "+item.q);
+    L.push("      réponse : "+(item._inp.value.trim()||"(sans réponse)"));
+    L.push("      note : "+(etat.B[i]!=null?etat.B[i]:0)+"/2");
+  });
+  L.push("");
+  L.push("SECTION C");
+  C.forEach(function(item,i){
+    L.push("  C"+(i+1)+". "+item.def+" → "+(etat.C[i]||"(sans réponse)")+"  ·  correcte : "+item.r);
+  });
+  L.push("");
+  L.push("SECTION D · PRODUCTION ÉCRITE");
+  var mots=redaction.value.trim().split(/\s+/).filter(function(w){return w.length;}).length;
+  L.push("  ("+mots+" mots)");
+  L.push("  "+(redaction.value.trim()||"(sans réponse)"));
+  L.push("");
+  L.push("  Auto-évaluation :");
+  CHECK.forEach(function(t,i){
+    var c=document.getElementById("chk"+i);
+    L.push("    ["+((c&&c.checked)?"x":" ")+"] "+t);
+  });
+  var blob=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;
+  a.download="Presidentielle2027_"+nom.replace(/[^\wàâçéèêëîïôûùüœ]+/g,"_")+".txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1500);
+});
+$("#btnReinit").addEventListener("click",function(){
+  if(confirm("Effacer toutes tes réponses et recommencer ?"))location.reload();
+});
+})();
+</script>
+<script>
+/* === Fiabilité de la lecture audio (maintenance 2026) ===
+   1. Sélectionne explicitement une voix française si le navigateur en propose une.
+   2. Prévient l'élève, à l'écran, quand aucune voix n'est installée sur le poste
+      (auparavant le bouton semblait simplement « ne rien faire »). */
+(function () {
+  if (!('speechSynthesis' in window)) return;
+
+  function frenchVoice() {
+    var vs = window.speechSynthesis.getVoices() || [];
+    return vs.filter(function (v) { return /^fr(-|_|$)/i.test(v.lang || ''); })[0] || null;
+  }
+
+  function notice(msg) {
+    var box = document.getElementById('tts-notice');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'tts-notice';
+      box.style.cssText = 'position:fixed;left:12px;bottom:12px;max-width:340px;z-index:99999;' +
+        'background:#fff3cd;color:#856404;border:2px solid #ffc107;border-radius:8px;' +
+        'padding:10px 12px;font:600 14px/1.4 Calibri,Segoe UI,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)';
+      box.onclick = function () { box.remove(); };
+      document.body.appendChild(box);
+    }
+    box.textContent = msg + ' (cliquez pour fermer)';
+  }
+
+  var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+  window.speechSynthesis.speak = function (u) {
+    try {
+      if (u && !u.voice) {
+        var v = frenchVoice();
+        if (v) u.voice = v;
+        else if ((window.speechSynthesis.getVoices() || []).length === 0) {
+          notice("Aucune voix n'est installée sur cet ordinateur : la lecture audio est indisponible. Utilisez le texte écrit, ou installez une voix française dans les paramètres de Windows.");
+        } else {
+          notice("Aucune voix française n'est installée : la lecture se fera avec un accent étranger.");
+        }
+      }
+      if (u) u.onerror = u.onerror || function () {
+        if (!document.getElementById('tts-notice')) notice("La lecture audio a été interrompue par le navigateur.");
+      };
+    } catch (e) {}
+    return origSpeak(u);
+  };
+
+  window.speechSynthesis.onvoiceschanged = window.speechSynthesis.onvoiceschanged || function () {};
+})();
+  </script>
+  <script src="bba-kit-fr.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+window.BBA_HOOKED=true;
+window.addEventListener("load",function(){
+  if(!window.BBAMeter)return;
+  var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
+  function bbaFields(scope){
+    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
+    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
+      var t=(e.type||"").toLowerCase();
+      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
+      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
+      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
+      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
+      else list.push([e]);
+    });
+    return list;
+  }
+  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
+    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
+    if(e.tagName==="SELECT") return e.selectedIndex>0;
+    return !!String(e.value||"").trim(); }
+
+  var OKC=/(^|[\s_-])(correct|right|ok|bien|is-correct|success|good|acierto|juste|valid)([\s_-]|$)/i,
+      BADC=/(^|[\s_-])(incorrect|wrong|bad|error|mal|is-wrong|fallo|faux|invalid|almost|near|partial)([\s_-]|$)/i;
+  function green(el){ var cs=getComputedStyle(el), c=(cs.borderTopColor||"")+" "+(cs.backgroundColor||"");
+    var m=(cs.borderTopColor||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if(!m) return false;
+    var r=+m[1],g=+m[2],b=+m[3]; return g>120&&g>r+40&&g>b+10; }
+  function verdict(g){ var e=g[0], t=(e.type||"").toLowerCase(), nodes=[];
+    if(t==="radio"||t==="checkbox"){ var ch=g.filter(function(x){return x.checked;})[0]; if(!ch) return 0; nodes=[ch, ch.parentElement, ch.closest("label")]; }
+    else nodes=[e];
+    var ok=false,bad=false; nodes.forEach(function(n){ if(!n) return; var cl=n.className&&typeof n.className==="string"?n.className:""; if(BADC.test(cl)) bad=true; else if(OKC.test(cl)) ok=true; });
+    if(!ok&&!bad&&t!=="radio"&&t!=="checkbox"&&e.tagName!=="TEXTAREA"&&green(e)) ok=true;
+    return bad?-1:(ok?1:0); }
+  var marked=false, lastSig="", INIT=new Map(), CHECKED=false;
+  document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("button,input[type=button],input[type=submit],a.btn,.btn");
+    if(b&&!b.closest("#bba-kit")&&/v[ée]rifi|verifica|check|corrig|correg|comprob|valid|submit|soumet|[ée]valu|score|puntuaci|r[ée]sultat|resultado|terminer|finish/i.test(b.textContent||b.value||"")){ CHECKED=true; setTimeout(calc,400); } },true);
+  var RSEL="#kT"||'[id*="score" i],[class*="score" i],[id*="result" i],[class*="result" i],[id*="puntu" i],[class*="puntu" i],[id*="acierto" i],[id*="total" i]';
+  function resultEls(){ return Array.prototype.filter.call(document.querySelectorAll(RSEL),function(e){ return !e.closest("#bba-kit,.bba-meter,.bba-strip,#bba-howto")&&!/(^|\s)bba-/.test(e.className||""); }); }
+  resultEls().forEach(function(e){ INIT.set(e,(e.textContent||"").replace(/\s+/g," ")); });
+  function pageMark(){ var best=null; resultEls().forEach(function(e){ if(best) return; var tx=(e.textContent||"").replace(/\s+/g," ");
+      if(tx.length>160||(tx===INIT.get(e)&&!CHECKED)) return; if(e.offsetParent===null&&getComputedStyle(e).position!=="fixed") return;
+      var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/); if(!m) return; var x=parseFloat(m[1].replace(",",".")), y=parseFloat(m[2].replace(",","."));
+      if(y>0&&x<=y) best={s:x,m:y}; }); return best; }
+  function calc(){ var L=bbaFields(null); if(!L.length) return;
+    var a=0,c=0,anyMark=false; L.forEach(function(g){ if(bbaFilled(g)) a++; var v=verdict(g); if(v){ anyMark=true; if(v>0) c++; } });
+    if(anyMark) marked=true;
+    var pm=pageMark(), sig=a+"/"+c+"/"+L.length+"/"+(pm?pm.s+"/"+pm.m:""); var rec=(sig!==lastSig); lastSig=sig;
+    if(pm){ BBAMeter.points(a, L.length, pm.s, pm.m, {record:rec&&a>0}); return; }
+    BBAMeter.set(a, marked?c:null, L.length, {record:rec&&a>0}); }
+  var t=null, sched=function(){ clearTimeout(t); t=setTimeout(calc,120); };
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var n=ms[i].target; if(n.closest&&n.closest("#bba-kit,.bba-meter")) continue; sched(); return; } })
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"],childList:true,characterData:true});
+  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) sched(); }); });
+  calc();
+});
+</script>
+</body>
+</html>
