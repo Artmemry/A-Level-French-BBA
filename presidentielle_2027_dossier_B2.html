@@ -291,17 +291,25 @@ function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\
   .replace(/[«»!?.,;:"']/g," ").replace(/\s+/g," ").trim();}
 
 /* ───── portraits : fichiers locaux img/, repli élégant si absents ───── */
-/* PORTRAITS : un fichier dans img/ (+ son crédit Wikimedia Commons s'il y en a un).
-   Si le fichier manque, les initiales s'affichent. Ajouter lisnard.jpg / hollande.jpg dans img/ suffit. */
+/* PORTRAITS : seulement des images dont l'auteur et la licence ont été vérifiés
+   sur leur page Wikimedia Commons (27 décembre 2026). Sans image, les initiales s'affichent. */
 var PORTRAITS={
- "Marine Le Pen":{img:"img/le-pen.jpg",credit:"« Marine Le Pen VIVA 24 (cropped).jpg »"},
- "Jean-Luc Mélenchon":{img:"img/melenchon.jpg",credit:"« Jean-Luc Mélenchon en 2021.jpg »"},
- "Gabriel Attal":{img:"img/attal.jpg",credit:"« Gabriel Attal 2025 (close crop).jpg »"},
- "Bruno Retailleau":{img:"img/retailleau.jpg",credit:"« Bruno Retailleau - Ministre de l'Intérieur français (cropped).jpg », CC BY 4.0"},
- "Édouard Philippe":{img:"img/philippe.jpg",credit:""},
- "Raphaël Glucksmann":{img:"img/Glucksmann.jpg",credit:""},
- "David Lisnard":{img:"img/Lisnard.png",credit:""},
- "François Hollande":{img:"img/Hollande.jpg",credit:""}
+ "Marine Le Pen":{img:"img/le-pen.jpg",auteur:"Vox España",modif:"photo de 2024, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_VIVA_24_(cropped).jpg",lic:"CC0 1.0",licUrl:"https://creativecommons.org/publicdomain/zero/1.0/deed.fr"},
+ "Jean-Luc Mélenchon":{img:"img/melenchon.jpg",auteur:"AntoineIDE",modif:"photo de 2021, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Jean-Luc_M%C3%A9lenchon_en_2021.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"},
+ "Bruno Retailleau":{img:"img/retailleau.jpg",auteur:"Anthony Montardy",modif:"photo de 2025, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg",lic:"CC BY 4.0",licUrl:"https://creativecommons.org/licenses/by/4.0/deed.fr"},
+ "Édouard Philippe":{img:"img/philippe.jpg",auteur:"Ksiamon",modif:"photo de 2023, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:%C3%89douard_Philippe_%C3%A0_Ch%C3%A2lons-en-Champagne_en_2023._(cropped).jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"},
+ "Raphaël Glucksmann":{img:"img/Glucksmann.jpg",auteur:"Port!mimi!able",modif:"photo de 2026, recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Glucksmann_2026_cropped.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"},
+ "Gabriel Attal":{img:"img/attal.jpg",auteur:"Ismail Aissoub",modif:"photo recadrée",
+   page:"https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg",lic:"CC BY 4.0",licUrl:"https://creativecommons.org/licenses/by/4.0/deed.fr"},
+ "David Lisnard":{img:"img/Lisnard.png",auteur:"Gilles Traverso",modif:"photo de 2013, recadrée à l'affichage",
+   page:"https://commons.wikimedia.org/wiki/File:David_Lisnard.png",lic:"CC BY-SA 3.0",licUrl:"https://creativecommons.org/licenses/by-sa/3.0/deed.fr"},
+ "François Hollande":{img:"img/Hollande.jpg",auteur:"Stéphane Lemarchand",modif:"caricature de 2012, recadrée à l'affichage",
+   page:"https://commons.wikimedia.org/wiki/File:Caricature_Fran%C3%A7ois_Hollande.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"}
 };
 function initiales(n){return n.split(" ").map(function(w){return w.charAt(0);}).join("").slice(0,3);}
 function tete(n,cls,repli){
@@ -331,10 +339,11 @@ GENS.forEach(function(g){
     el("span",{class:"p-score "+g.c},g.s)));
   who.appendChild(card);
 });
-$("#credits").innerHTML = "<b>Portraits — Wikimedia Commons.</b> "
- + Object.keys(PORTRAITS).filter(function(n){return PORTRAITS[n].credit;})
-     .map(function(n){return n+" : "+PORTRAITS[n].credit+".";}).join(" ")
- + " Auteur et licence de chaque fichier : voir sa page sur Wikimedia Commons.";
+$("#credits").innerHTML = "<b>Images : Wikimedia Commons.</b> "
+ + Object.keys(PORTRAITS).map(function(n){ var p=PORTRAITS[n];
+     return n+" : "+p.auteur+" ("+p.modif+"), <a href=\""+p.page+"\" target=\"_blank\" rel=\"noopener\">source</a>, "
+       +"<a href=\""+p.licUrl+"\" target=\"_blank\" rel=\"noopener\">"+p.lic+"</a>.";
+   }).join(" ");
 
 /* ───── simulateur du premier tour ─────
    Chiffres : Ifop-Fiducial pour LCI, Le Figaro et Sud Radio, 14–16 décembre 2026 (vague 9).
