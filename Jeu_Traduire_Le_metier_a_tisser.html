@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jeu · Le métier à tisser — A-Level French</title>
-<meta name="description" content="A-Level French, Translation into French: a game. A translation is a piece of weaving. Tie each English thread to its French partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.">
+<meta name="description" content="A-Level French, Paper 2, translation into French. One exam-style passage, woven sentence by sentence. Each row holds the knots that cost marks in Paper 2: choose the right threads, write the sentence, then use the same knots in a new one.">
 <link rel="stylesheet" href="bba-games.css">
 <link rel="stylesheet" href="bba-mobile.css">
 </head>
@@ -14,33 +14,662 @@
      **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
 <script>
 window.GAME = {
- lang:"fr", engine:"loom", section:"P2TR", sectionName:"Translation into French", color:"#A03060", tint:"#FBEDF2",
- title:"Le métier à tisser",
- lead:"A translation is a piece of weaving. Tie each English thread to its French partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.",
- meta:"Paper 2, Section A · English into French · 6 sentences · about 14 min",
- how:["Tap an English piece, then its French partner. A wrong thread snaps: you may break two.","Some pieces have no partner. Tap them, then the knot.","When the row is woven, the French disappears and you write it yourself."],
- /* [piece, thread, note]: the same letter ties two pieces; no letter = no partner */
- rounds:[
- {title:"Le pronom saute", en:[["She","a"],["gives","b"],["them","c"],["advice","d"],["every week","e"]], tl:[["Elle","a"],["leur","c"],["donne","b"],["des",0,"French needs an article where English has none."],["conseils","d"],["toutes les semaines","e"]],
-  ans:["Elle leur donne des conseils toutes les semaines","Elle leur donne des conseils chaque semaine","Chaque semaine, elle leur donne des conseils","Toutes les semaines, elle leur donne des conseils"],
-  why:"Look at the crossing: « them » jumps **in front of** the verb. And « advice » is a plural in French: des conseils."},
- {title:"La radio", en:[["Do","q"],["young people","a"],["still","b"],["listen","c"],["to",0,"« écouter » takes no preposition: écouter la radio."],["the radio?","d"]], tl:[["Est-ce que","q"],["les jeunes","a"],["écoutent","c"],["encore","b"],["la radio ?","d"]],
-  ans:["Est-ce que les jeunes écoutent encore la radio","Est-ce que les jeunes écoutent toujours la radio","Les jeunes écoutent-ils encore la radio","Les jeunes écoutent-ils toujours la radio","Les jeunes écoutent encore la radio"],
-  why:"« still » and the verb cross: the adverb goes **after** the verb in French. And « to » is left hanging."},
- {title:"Le fil caché", en:[["The policies","a"],["we","b"],["are",0,"English builds « are talking » with two words. French uses one."],["talking","c"],["about","d"],["have failed.","e"]], tl:[["Les politiques","a"],["dont","d"],["nous","b"],["parlons","c"],["ont échoué.","e"]],
-  ans:["Les politiques dont nous parlons ont échoué","Les politiques dont on parle ont échoué"],
-  why:"The long thread is the lesson: « about », at the end in English, becomes **dont**, at the front in French. parler **de** → **dont**."},
- {title:"Depuis des années", en:[["Many","a"],["immigrants","b"],["have been living","c"],["here","d"],["for","e"],["years.","f"]], tl:[["Beaucoup d'","a"],["immigrés","b"],["vivent","c"],["ici","d"],["depuis","e"],["des",0,"depuis **des** années: the article English leaves out."],["années.","f"]],
-  ans:["Beaucoup d'immigrés vivent ici depuis des années","Beaucoup d'immigrés habitent ici depuis des années","De nombreux immigrés vivent ici depuis des années","De nombreux immigrés habitent ici depuis des années"],
-  why:"The threads hardly cross. The trap is the tense: three English words, « have been living », tied to one French **present**: vivent."},
- {title:"Leur obéir", en:[["He","a"],["refused","b"],["to","e"],["obey","c"],["them.","d"]], tl:[["Il","a"],["a refusé","b"],["de","e"],["leur","d"],["obéir.","c"]],
-  ans:["Il a refusé de leur obéir"],
-  why:"refuser **de**, obéir **à**: so « them » is **leur**, not « les », and it stands before the infinitive."},
- {title:"À ta place", en:[["If I","a"],["were","c"],["you,","d"],["I","h"],["would tell","e"],["him","f"],["the truth.","g"]], tl:[["Si j'","a"],["étais","c"],["toi,","d"],["je","h"],["lui","f"],["dirais","e"],["la vérité.","g"]],
-  ans:["Si j'étais toi, je lui dirais la vérité","Si j'étais vous, je lui dirais la vérité","À ta place, je lui dirais la vérité","À votre place, je lui dirais la vérité"],
-  why:"**si** + imparfait, then the conditional. « him » crosses once more: je **lui** dirais."}],
- defi:{task:"Weave this one alone: « The film my teacher told us about has just come out. »", start:"Three crossings: « about » → **dont**, « us » before the verb, « has just » → **venir de**", ideas:[["dont","dont"],["nous before the verb","nous a (parle|dit)"],["vient de sortir","vient de sortir"]],
-  model:"Le film dont mon professeur nous a parlé vient de sortir."}
+ "lang": "fr",
+ "engine": "loom",
+ "section": "P2TR",
+ "sectionName": "Translation into French",
+ "color": "#A03060",
+ "tint": "#FBEDF2",
+ "title": "Le métier à tisser",
+ "lead": "One exam-style passage, woven sentence by sentence. Each row holds the knots that cost marks in Paper 2: choose the right threads, write the sentence, then use the same knots in a new one.",
+ "meta": "Paper 2, Section A · English into French · one passage of 6 long sentences and 6 new ones · about 20 min",
+ "how": [
+  "**Weave.** Tap the French threads in the right order. Some threads are false: each one is a mistake that students really make. You may break two.",
+  "**Write.** The cloth is covered. Write the whole sentence yourself. You have three tries: after each one you see which words do not fit and where something is missing.",
+  "**New sentence.** Same structures, other words, from the English only.",
+  "If your version is right but different from the one shown, say so: it counts."
+ ],
+ "rounds": [
+  {
+   "title": "Les habitudes",
+   "en": [
+    [
+     "Young people,",
+     "a"
+    ],
+    [
+     "whose",
+     "b"
+    ],
+    [
+     "habits",
+     "c"
+    ],
+    [
+     "have changed,",
+     "d"
+    ],
+    [
+     "hardly",
+     "e"
+    ],
+    [
+     "buy",
+     "f"
+    ],
+    [
+     "newspapers",
+     "g"
+    ],
+    [
+     "any more.",
+     "e"
+    ]
+   ],
+   "tl": [
+    [
+     "Les jeunes,",
+     "a"
+    ],
+    [
+     "dont",
+     "b"
+    ],
+    [
+     "les",
+     0,
+     "the article stays after « dont »: dont **les** habitudes."
+    ],
+    [
+     "habitudes",
+     "c"
+    ],
+    [
+     "ont changé,",
+     "d"
+    ],
+    [
+     "n'achètent",
+     "f"
+    ],
+    [
+     "presque plus",
+     "e"
+    ],
+    [
+     "de",
+     0,
+     "after a negative, « des » becomes **de**."
+    ],
+    [
+     "journaux.",
+     "g"
+    ]
+   ],
+   "no": [
+    [
+     "que",
+     "« whose » is never « que »."
+    ],
+    [
+     "leurs",
+     "« whose habits » is not « their habits »."
+    ],
+    [
+     "des",
+     "After a negative, « des » changes."
+    ]
+   ],
+   "ans": [
+    "{Les jeunes|Les jeunes gens} dont les habitudes ont changé {n'achètent presque plus de journaux|n'achètent plus guère de journaux|n'achètent guère plus de journaux}"
+   ],
+   "why": "« whose » = **dont** + le, la, les. « hardly… any more » closes round the verb: **ne… presque plus de**.",
+   "twin": {
+    "en": "Some singers, whose songs are heard everywhere, hardly give concerts any more.",
+    "help": "to give a concert: donner un concert ; everywhere: partout",
+    "ans": [
+     "{Certains|Quelques} {chanteurs|chanteuses et chanteurs} dont {les chansons sont entendues partout|les chansons s'entendent partout|on entend les chansons partout|on entend partout les chansons|on écoute les chansons partout|les chansons sont écoutées partout} {ne donnent presque plus de concerts|ne donnent plus guère de concerts|ne donnent guère plus de concerts}",
+     "Certains chanteurs dont on entend les chansons partout ne font presque plus de concerts"
+    ],
+    "why": "**dont les** chansons ; ne donnent **presque plus de** concerts."
+   }
+  },
+  {
+   "title": "La plainte",
+   "en": [
+    [
+     "What",
+     "b"
+    ],
+    [
+     "journalists",
+     "a"
+    ],
+    [
+     "complain",
+     "c"
+    ],
+    [
+     "about",
+     "b"
+    ],
+    [
+     "is",
+     "d"
+    ],
+    [
+     "the lack of time",
+     "e"
+    ],
+    [
+     "to check",
+     "f"
+    ],
+    [
+     "their sources.",
+     "g"
+    ]
+   ],
+   "tl": [
+    [
+     "Ce dont",
+     "b",
+     "se plaindre **de** quelque chose: so « what » is **ce dont**."
+    ],
+    [
+     "les journalistes",
+     "a"
+    ],
+    [
+     "se plaignent,",
+     "c"
+    ],
+    [
+     "c'est",
+     "d"
+    ],
+    [
+     "du manque de temps",
+     "e"
+    ],
+    [
+     "pour vérifier",
+     "f"
+    ],
+    [
+     "leurs sources.",
+     "g"
+    ]
+   ],
+   "no": [
+    [
+     "Ce que",
+     "« se plaindre » needs **de**. « Ce que » has no « de » in it."
+    ],
+    [
+     "plaignent,",
+     "The verb is reflexive: **se** plaindre."
+    ]
+   ],
+   "ans": [
+    "Ce dont {les journalistes se plaignent|se plaignent les journalistes} c'est {du|le} manque de temps pour {vérifier|contrôler} leurs sources"
+   ],
+   "why": "« What… about » is one knot in French: **ce dont**. It is tied by the verb: se plaindre **de**.",
+   "twin": {
+    "en": "What students need is a quiet place to work.",
+    "help": "to need: avoir besoin de ; quiet: calme",
+    "ans": [
+     "Ce dont {les élèves|les étudiants|les lycéens} ont besoin c'est {d'un|un} {endroit|lieu} {calme|tranquille} {pour|où} travailler"
+    ],
+    "why": "avoir besoin **de** → **ce dont** les élèves ont besoin."
+   }
+  },
+  {
+   "title": "La prudence",
+   "en": [
+    [
+     "Although",
+     "a"
+    ],
+    [
+     "social media",
+     "b"
+    ],
+    [
+     "are",
+     "c"
+    ],
+    [
+     "useful to everyone,",
+     "d"
+    ],
+    [
+     "they",
+     "e"
+    ],
+    [
+     "must be",
+     "f"
+    ],
+    [
+     "used",
+     "g"
+    ],
+    [
+     "with care.",
+     "h"
+    ]
+   ],
+   "tl": [
+    [
+     "Bien que",
+     "a"
+    ],
+    [
+     "les réseaux sociaux",
+     "b"
+    ],
+    [
+     "soient",
+     "c",
+     "**bien que** asks for the subjunctive."
+    ],
+    [
+     "utiles à tout le monde,",
+     "d"
+    ],
+    [
+     "il faut",
+     "f"
+    ],
+    [
+     "les",
+     "e"
+    ],
+    [
+     "utiliser",
+     "g"
+    ],
+    [
+     "avec prudence.",
+     "h"
+    ]
+   ],
+   "no": [
+    [
+     "sont",
+     "After « bien que » the verb is not in the indicative."
+    ],
+    [
+     "leur",
+     "utiliser **quelque chose**: a direct object, so not « leur »."
+    ]
+   ],
+   "ans": [
+    "{Bien que|Quoique} les {réseaux sociaux|médias sociaux} soient utiles {à|pour} {tout le monde|tous} {il faut les utiliser|on doit les utiliser|ils doivent être utilisés|il faut qu'on les utilise} {avec prudence|avec précaution|avec soin|prudemment}"
+   ],
+   "why": "Two knots: **bien que** + subjunctive ; and the English passive « must be used », which French prefers to turn round: **il faut les** utiliser.",
+   "twin": {
+    "en": "Although this law is necessary, it must be explained clearly.",
+    "ans": [
+     "{Bien que|Quoique} cette loi soit nécessaire {il faut l'expliquer|on doit l'expliquer|elle doit être expliquée} {clairement|avec clarté|de façon claire|de manière claire}"
+    ],
+    "why": "bien que cette loi **soit** ; **il faut l'**expliquer."
+   }
+  },
+  {
+   "title": "La fidélité",
+   "en": [
+    [
+     "My father",
+     "a"
+    ],
+    [
+     "has been reading",
+     "b"
+    ],
+    [
+     "the same newspaper",
+     "c"
+    ],
+    [
+     "for",
+     "d"
+    ],
+    [
+     "thirty years",
+     "e"
+    ],
+    [
+     "and",
+     "f"
+    ],
+    [
+     "would never",
+     "g"
+    ],
+    [
+     "give",
+     "h"
+    ],
+    [
+     "it",
+     "i"
+    ],
+    [
+     "up.",
+     "h"
+    ]
+   ],
+   "tl": [
+    [
+     "Mon père",
+     "a"
+    ],
+    [
+     "lit",
+     "b",
+     "he still reads it: French uses the **present**."
+    ],
+    [
+     "le même journal",
+     "c"
+    ],
+    [
+     "depuis",
+     "d"
+    ],
+    [
+     "trente ans",
+     "e"
+    ],
+    [
+     "et",
+     "f"
+    ],
+    [
+     "n'",
+     0,
+     "one half of ne… jamais."
+    ],
+    [
+     "y",
+     "i",
+     "renoncer **à** quelque chose: « it » becomes **y**."
+    ],
+    [
+     "renoncerait",
+     "h"
+    ],
+    [
+     "jamais.",
+     "g"
+    ]
+   ],
+   "no": [
+    [
+     "a lu",
+     "He has not finished: he still reads it."
+    ],
+    [
+     "pour",
+     "« pour » is for a time still to come."
+    ],
+    [
+     "le",
+     "renoncer **à**: « it » is not a direct object here."
+    ]
+   ],
+   "ans": [
+    "{Mon père lit le même journal depuis trente ans|Cela fait trente ans que mon père lit le même journal|Ça fait trente ans que mon père lit le même journal|Il y a trente ans que mon père lit le même journal} et {il |}{n'y renoncerait jamais|ne l'abandonnerait jamais|ne le laisserait jamais tomber}"
+   ],
+   "why": "« has been reading… for » = **present + depuis**. « give it up » = renoncer **à** → il n'**y** renoncerait jamais.",
+   "twin": {
+    "en": "My sister has been learning Arabic for two years and devotes all her evenings to it.",
+    "help": "to devote something to: consacrer quelque chose à",
+    "ans": [
+     "{Ma sœur|Ma soeur} apprend l'arabe depuis deux ans et {elle |}y consacre {toutes ses soirées|tous ses soirs}",
+     "{Cela|Ça} fait deux ans que {ma sœur|ma soeur} apprend l'arabe et {qu'elle|elle} y consacre toutes ses soirées"
+    ],
+    "why": "**apprend… depuis** ; consacrer… **à** → elle **y** consacre."
+   }
+  },
+  {
+   "title": "La question",
+   "en": [
+    [
+     "When",
+     "a"
+    ],
+    [
+     "I was asked",
+     "b"
+    ],
+    [
+     "where",
+     "c"
+    ],
+    [
+     "I had read",
+     "d"
+    ],
+    [
+     "this story,",
+     "e"
+    ],
+    [
+     "I",
+     "f"
+    ],
+    [
+     "did not know",
+     "g"
+    ],
+    [
+     "what to answer.",
+     "h"
+    ]
+   ],
+   "tl": [
+    [
+     "Quand",
+     "a"
+    ],
+    [
+     "on m'a demandé",
+     "b",
+     "demander **à** quelqu'un: French cannot make « I was asked » passive. It uses **on**."
+    ],
+    [
+     "où",
+     "c"
+    ],
+    [
+     "j'avais lu",
+     "d"
+    ],
+    [
+     "cette histoire,",
+     "e"
+    ],
+    [
+     "je",
+     "f"
+    ],
+    [
+     "n'ai pas su",
+     "g"
+    ],
+    [
+     "quoi répondre.",
+     "h"
+    ]
+   ],
+   "no": [
+    [
+     "j'ai été demandé",
+     "The classic trap: you ask something **to** someone in French, so this passive does not exist."
+    ],
+    [
+     "j'ai lu",
+     "The reading came before the question: one step further back in the past."
+    ]
+   ],
+   "ans": [
+    "{Quand on|Lorsqu'on} m'a demandé où j'avais lu {cette histoire|ce récit} je {n'ai pas su|ne savais pas|n'ai su} {quoi|que} répondre"
+   ],
+   "why": "« I was asked » = **on m'a demandé**. The reading happened first: **j'avais lu**.",
+   "twin": {
+    "en": "When I was told that the shop had already closed, I did not know what to do.",
+    "ans": [
+     "{Quand on|Lorsqu'on} m'a dit que {le magasin avait déjà fermé|le magasin était déjà fermé|la boutique avait déjà fermé|la boutique était déjà fermée} je {n'ai pas su|ne savais pas|n'ai su} {quoi|que} faire"
+    ],
+    "why": "**on m'a dit** ; le magasin **avait** déjà **fermé** ; quoi faire."
+   }
+  },
+  {
+   "title": "L'école",
+   "en": [
+    [
+     "If",
+     "a"
+    ],
+    [
+     "schools",
+     "b"
+    ],
+    [
+     "taught",
+     "c"
+    ],
+    [
+     "pupils",
+     "d"
+    ],
+    [
+     "to check",
+     "e"
+    ],
+    [
+     "what",
+     "f"
+    ],
+    [
+     "they read,",
+     "g"
+    ],
+    [
+     "they",
+     "h"
+    ],
+    [
+     "would be",
+     "i"
+    ],
+    [
+     "less easily",
+     "j"
+    ],
+    [
+     "deceived.",
+     "k"
+    ]
+   ],
+   "tl": [
+    [
+     "Si",
+     "a"
+    ],
+    [
+     "les écoles",
+     "b"
+    ],
+    [
+     "apprenaient",
+     "c",
+     "si + **imparfait**."
+    ],
+    [
+     "aux élèves",
+     "d",
+     "apprendre quelque chose **à** quelqu'un."
+    ],
+    [
+     "à vérifier",
+     "e"
+    ],
+    [
+     "ce qu'",
+     "f"
+    ],
+    [
+     "ils lisent,",
+     "g"
+    ],
+    [
+     "ils",
+     "h"
+    ],
+    [
+     "seraient",
+     "i"
+    ],
+    [
+     "moins facilement",
+     "j"
+    ],
+    [
+     "trompés.",
+     "k"
+    ]
+   ],
+   "no": [
+    [
+     "apprendraient",
+     "No conditional straight after « si »."
+    ],
+    [
+     "les élèves",
+     "You teach something **to** someone."
+    ],
+    [
+     "trompé.",
+     "Who is deceived? More than one person."
+    ]
+   ],
+   "ans": [
+    "Si {les écoles apprenaient|l'école apprenait|les écoles enseignaient} aux élèves à vérifier ce qu'ils lisent {ils seraient moins facilement trompés|on les tromperait moins facilement|ils se laisseraient moins facilement tromper}"
+   ],
+   "why": "**si** + imparfait, then the conditional. « to teach someone to » = apprendre **à** quelqu'un **à** faire.",
+   "twin": {
+    "en": "If we taught tourists to respect what they visit, these places would be better protected.",
+    "ans": [
+     "Si {on apprenait|nous apprenions|l'on apprenait} {aux touristes|aux visiteurs} à respecter ce qu'ils visitent ces {lieux|endroits|sites} seraient mieux protégés"
+    ],
+    "why": "si on **apprenait aux** touristes **à** respecter **ce qu'**ils visitent ; ces lieux **seraient** mieux protégé**s**."
+   }
+  }
+ ],
+ "defi": {
+  "task": "One more knot on your own: « The newspaper my grandmother used to talk about has just disappeared. »",
+  "start": "Three knots: « about » → **dont**, « used to » → **imparfait**, « has just » → **venir de**",
+  "ideas": [
+   [
+    "dont",
+    "dont"
+   ],
+   [
+    "the imparfait",
+    "parlait"
+   ],
+   [
+    "vient de disparaître",
+    "vient de (disparaitre|fermer)"
+   ]
+  ],
+  "model": "Le journal dont ma grand-mère parlait vient de disparaître."
+ },
+ "rev": 2
 };
 </script>
 <script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
