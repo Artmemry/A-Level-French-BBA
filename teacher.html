@@ -460,7 +460,7 @@ body.pmeasure table.ov th{position:static}
   <div class="card">
     <h2>Paste codes</h2>
     <p class="hint">Accepts <code>LEXFR2.</code> <code>LEXFR1.</code> <code>LEXES2.</code> <code>LEXES1.</code> <code>LEXKSFR2.</code> <code>LEXKSES2.</code>
-      <code>DOSFR2.</code> <code>DOSFR1.</code> <code>DOSES2.</code> <code>DOSES1.</code>.</p>
+      <code>DOSFR3.</code> <code>DOSES3.</code> <code>DOSFR2.</code> <code>DOSFR1.</code> <code>DOSES2.</code> <code>DOSES1.</code>.</p>
     <p class="hint"><b>Paste the whole thing.</b> Select the code column in the Forms summary workbook — or the
       whole sheet, headings, timestamps, email addresses and all — and paste it here. Codes are found wherever
       they sit, in any column order, so nothing needs tidying first and a weekly copy is one action. Several
@@ -590,6 +590,9 @@ const FORMATS = {
   "LEXKSES2.":{kind:"lex",lang:"KSES"}, "LEXKSFR2.":{kind:"lex",lang:"KSFR"},
   /* DOSFR2 carries real scores; DOSFR1 is the older tick-only code and
      still decodes, so a student who has not refreshed the hub is not lost. */
+  /* DOSFR3 / DOSES3: the DOS*2 record written as bytes, short enough for the
+     form to be filled in by the site; unpackCode turns it back into that record. */
+  "DOSFR3.":{kind:"dos",lang:"FR"}, "DOSES3.":{kind:"dos",lang:"ES"},
   "DOSFR2.":{kind:"dos",lang:"FR"}, "DOSFR1.":{kind:"dos",lang:"FR"},
   "DOSES2.":{kind:"dos",lang:"ES"}, "DOSES1.":{kind:"dos",lang:"ES"}
 };
@@ -800,6 +803,28 @@ function bar(p){
   const cls = p<40 ? " low" : (p<70 ? " mid" : "");
   return '<span class="bar'+cls+'"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></span>';
 }
+function unpackCode(str, lang){
+  const s = atob(str.replace(/-/g,"+").replace(/_/g,"/")); let at = 0;
+  const byte = () => { if(at >= s.length) throw new Error("short"); return s.charCodeAt(at++); };
+  const vi = () => { let n=0, f=1, x; do{ x=byte(); n+=(x%128)*f; f*=128; }while(x>127); return n; };
+  const len = vi(); if(at+len > s.length) throw new Error("short");
+  const H = JSON.parse(decodeURIComponent(escape(s.slice(at, at+len)))); at += len;
+  const o = {}; ["done","total","opened","scored","avg","claimed","ans","ansT","mast","ts","comp"].forEach((k,i)=>{ o[k]=H[5][i]; });
+  const p = {v:2, n:H[0], t:H[1], k:H[2], m:H[3], o:o, s:{}, h:[], q:[], w:[]};
+  if(H[6]) H[6].split(" ").forEach(k=>{ const a=[vi(),vi(),vi()], v=byte(); a.push(v===255?null:v); p.s[k]=a; });
+  const cat = (((window.BBA_CATALOGUES||{})[lang]||{}).items)||[];
+  for(let n=vi(); n>0; n--){ const i=byte(); if(cat[i]) p.h.push(cat[i].id); }
+  const task = byte(); let r = "";
+  while(at < s.length){
+    const i = byte(); r += String.fromCharCode(i, byte(), byte());
+    const a = vi(), aT = task ? vi()-1 : -1, nn = vi();
+    if(a) p.q.push([i,a,aT]);
+    if(nn) p.w.push([i,vi(),nn]);
+  }
+  p.r = btoa(r);
+  if(H[4]) p.i = H[4];
+  return p;
+}
 function decode(line){
   line = line.trim();
   if(!line) return null;
@@ -810,7 +835,8 @@ function decode(line){
     throw new Error('unrecognised prefix "'+head+'…" — expected one of '+Object.keys(FORMATS).join(" "));
   }
   let p;
-  try{ p = JSON.parse(decodeURIComponent(escape(atob(line.slice(hit.length))))); }
+  try{ p = /^DOS..3/.test(hit) ? unpackCode(line.slice(hit.length), FORMATS[hit].lang)
+         : JSON.parse(decodeURIComponent(escape(atob(line.slice(hit.length))))); }
   catch(e){ throw new Error("could not decode — the code looks truncated or altered"); }
   if(typeof p!=="object" || p===null) throw new Error("decoded, but the contents are not a record");
   if(p.v!==1 && p.v!==2) throw new Error("unknown code version "+p.v);
@@ -2908,7 +2934,7 @@ function readBox(){
    renamed headings, and comma-vs-semicolon exports from a localised Excel.
    ============================================================ */
 const CODE_RE = new RegExp(
-  "(?:" + Object.keys(FORMATS).map(k=>k.replace(".","\\.")).join("|") + ")[A-Za-z0-9+/=]{16,}", "g");
+  "(?:" + Object.keys(FORMATS).map(k=>k.replace(".","\\.")).join("|") + ")[A-Za-z0-9+/=_-]{16,}", "g");
 
 /* A real CSV reader. Forms writes quoted fields that hold commas, quotes and
    newlines — the Signalements column is full of them — so splitting on commas
