@@ -365,8 +365,16 @@ function scoreFor(it){
 }
 function pctFor(it){
   var r = scoreFor(it);
-  return r && window.BBAProgress ? BBAProgress.pct(r) : null;
+  if (!r || !window.BBAProgress) return null;
+  if (r.open && !r.mk) return null;                 /* answered, but not marked yet */
+  if (!r.mk && LOOSE.indexOf(plain(it.file)) >= 0) return r.total ? Math.round(100 * Math.min(1, (r.score || 0) / r.total)) : null;
+  return BBAProgress.pct(r);
 }
+/* Pages that used to save unmarked answers as right: a best result kept
+   before the correction is not used there, only the last mark. */
+var LOOSE = ["3_Translations_into_French_History_Front_National.html", "AO3_atelier_gamme.html", "AO3_clinique_exactitude.html", "FN_RN_traduction_1.html", "FN_RN_traduction_2.html", "FN_RN_traduction_3.html", "FN_RN_traduction_4.html", "FN_RN_traduction_5.html", "FN_RN_traduction_6.html", "FR_2_3_festivals_oral_technique.html", "FR_2_3_festivals_traditions_savoirs.html", "FR_TL1_education_1.html", "FR_TL1_education_2.html", "FR_TL2_musique_1.html", "FR_TL2_musique_2.html", "FR_TL3_integration_1.html", "FR_TL3_integration_2.html", "French_Homework_for_9_October_2025.html", "LET_Camus_Ch_V__2eme_partie_-_master_the_final_chapter.html", "LET_Meursault_exclu_de_son_proces.html", "LEtranger_get_at_least_an_A_practice.html", "La_Haine_Essay_Self-Assessment.html", "Natalite_-_La_France_a_franchi_un_cap_historique_.html", "Paper_3_trainer_toutes_les_questions.html", "deep_Vichy_.html", "europe_apres_ceuta_comprehension_B2.html", "french_elections_comprehension.html", "french_grammar_practice-3.html", "french_participles_passé_composé.html", "french_revision_U7-U10.html", "la_haine_techniques_cinematographiques.html", "les_mots_arabes_utilise_s_par_les_ados_franc_ais.html", "makome_mbowole_translation.html", "participes_1.html", "participes_2.html", "participle_practice_present_past.html", "presidentielle_2027_dossier_B2.html", "vichy_cinema_dictation.html"];
+function plain(f){ try { return decodeURIComponent(f); } catch(e){ return f; } }
+function isMarked(it){ return pctFor(it) !== null; }
 /* Completion counts a recorded attempt. A tick with no attempt behind it
    still shows on the tile, but it is reported separately. */
 function isDone(it){
@@ -489,10 +497,11 @@ function tile(it){
     ev.innerHTML="";
     if (rec){
       var band = pct>=70 ? "hi" : pct>=45 ? "mid" : "lo";
-      ev.appendChild(el("span",{class:"score "+band}, pct + " %"));
+      if (pct === null) ev.appendChild(el("span",{class:"score none"},"answered, not marked yet"));
+      else ev.appendChild(el("span",{class:"score "+band}, pct + " %"));
       ev.appendChild(el("span",{class:"tries"},
         rec.attempts + (rec.attempts===1 ? " attempt" : " attempts")
-        + " · best " + Math.round((rec.best>1?rec.best/rec.total:rec.best)*rec.total) + " / " + rec.total));
+        + (pct === null ? "" : " · best " + Math.round(pct / 100 * rec.total) + " / " + rec.total)));
       if (rec.m) ev.appendChild(el("span",{class:"score hi"},"Core mastered \u2713"));
       if (rec.x && rec.x[1]) ev.appendChild(el("span",{class:"tries"},"extension " + rec.x[0] + " / " + rec.x[2]));
     } else if (r.done){
@@ -740,7 +749,7 @@ function renderWeek(){
   }
   a.rows.forEach(function(x){
     var it = x.it, st, cls;
-    if (x.done){ cls = "done"; st = CFG.weekDone + (x.rec ? " · " + pctFor(it) + " %" : ""); }
+    if (x.done){ cls = "done"; st = CFG.weekDone + (x.rec && isMarked(it) ? " · " + pctFor(it) + " %" : ""); }
     else if (x.opened){ cls = "opened"; st = CFG.weekOpened; }
     else { cls = "pending"; st = CFG.weekPending; }
     var a2 = el("a", {class:"btn", href:urlFor(it), target:"_blank", rel:"noopener"}, CFG.weekOpen);
@@ -795,7 +804,7 @@ function refresh(){
     if(r.opened||rec)open++;
     if(isDone(it))done++;
     if(r.conf===1)hard++;
-    if(rec){ scored++; pctSum += pctFor(it); }
+    if(rec && isMarked(it)){ scored++; pctSum += pctFor(it); }
     if(isClaimed(it))claimed++;
   });
   $("#kOpen").textContent=open; $("#kDone").textContent=done;
@@ -855,12 +864,21 @@ function buildCode(){
   var secs={}, scoredTotal=0, pctSum=0, claimed=0;
   SECTIONS.forEach(function(sec){
     var d=sec.items.filter(isDone).length;
-    var withScore=sec.items.filter(scoreFor);
+    var withScore=sec.items.filter(isMarked);
     var avg=withScore.length
       ? Math.round(withScore.reduce(function(a,it){return a+pctFor(it);},0)/withScore.length)
       : null;
     secs[sec.id]=[d, sec.items.length, withScore.length, avg];
   });
+  /* the day an activity was first completed; for work done before this was
+     kept, the last day it was worked on */
+  var finDay={};
+  function finishedOn(it,rec,dn){
+    if(dn&&dn.f) return dn.f;
+    var day=0; if(rec&&rec.lg) Object.keys(rec.lg).forEach(function(k){ if(+k>day) day=+k; });
+    var ts=Math.max(rec&&rec.t||0, dn&&dn.t||0);
+    return day || (ts?Math.floor(ts/86400000):0);
+  }
   var rows=[], hardIds=[], q=[], w=[], comp=0, ansAll=0, ansT=0, mast=0;
   /* how far into each activity: questions answered out of questions on the
      page (bba-done, written by the activity's counter); a page that only left
@@ -875,7 +893,7 @@ function buildCode(){
     var r=S.a[it.id]||{}, rec=scoreFor(it);
     if(r.conf===1) hardIds.push(it.id);
     if(!rec && !r.done && !r.opened && !openFor(it) && !doneFor(it)) return;   // untouched: nothing to send
-    if(rec){ scoredTotal++; pctSum+=pctFor(it); }
+    if(rec && isMarked(it)){ scoredTotal++; pctSum+=pctFor(it); }
     /* questions answered (all time, and since the task) and mastered = best ≥ 80 % */
     var op=openFor(it);
     if(rec || op){
@@ -889,7 +907,7 @@ function buildCode(){
     if(dn && dn.n){ dd=Math.min(dn.d||0, dn.n); nn=dn.n; }
     if(rec && rec.total && !rec.parts){ var fl=Math.min(rec.total, Math.round(rec.score||0));
       if(nn==null){ dd=fl; nn=rec.total; } else if(nn===rec.total) dd=Math.max(dd, fl); }
-    if(nn && i<=254){ w.push([i, dd, nn]); if(dd>=nn) comp++; }
+    if(nn && i<=254){ w.push([i, dd, nn]); if(dd>=nn){ comp++; finDay[i]=finishedOn(it,rec,dn); } }
     if(isClaimed(it)) claimed++;
     rows.push({index:i, pct:rec?pctFor(it):null, ticked:!!r.done,
                conf:r.conf||0, attempts:rec?rec.attempts:0});
@@ -905,10 +923,11 @@ function buildCode(){
     s:secs, h:hardIds.slice(0,25), q:q, w:w,
     r:BBAProgress.pack(rows)
   };
+  p.f=finDay;
   if(S.sid) p.i=S.sid;          // stable id: lets a record survive a change of name spelling
   return packCode(p);
 }
-/* The short code (DOSFR3 / DOSES3): the same record as before, written as bytes
+/* The short code (DOSFR4 / DOSES4; the 3s had no completion dates): the same record as before, written as bytes
    instead of text, so that name and code fit in the form's address and nothing
    has to be pasted. teacher.html > unpackCode reads it back into the same record. */
 function packCode(p){
@@ -928,10 +947,10 @@ function packCode(p){
     b.push(r.index, r.pct==null?255:r.pct, (r.ticked?1:0)|(r.conf<<1)|(r.attempts<<3));
     var a=q[r.index], d=w[r.index];
     vi(a?a[1]:0); if(task) vi(a?a[2]+1:0);
-    vi(d?d[2]:0); if(d) vi(d[1]);
+    vi(d?d[2]:0); if(d){ vi(d[1]); if(d[1]>=d[2]) vi(p.f&&p.f[r.index]?Math.max(0,p.f[r.index]-20000):0); }
   });
   var s=""; for(i=0;i<b.length;i++) s+=String.fromCharCode(b[i]);
-  return CFG.prefix.replace("2.","3.")+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return CFG.prefix.replace("2.","4.")+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
 /* One name for the whole site: the strip at the foot of every activity keeps it
    as "bba-name", and this page uses the same one, whichever was typed last. */
