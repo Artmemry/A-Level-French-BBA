@@ -663,7 +663,23 @@ function catFp(lang){ return (CATS[lang] && CATS[lang].fingerprint) || null; }
 
 /* Lesson titles for the two vocabulary sites, from bba-lessons.js. */
 const LESSONS = window.BBA_LESSONS || {};
+/* Lists a teacher made with "Make your own list" arrive in a part of their own (p.own), with
+   their titles: they are read as lists named "Own list: …". */
+const isOwnList = lid => /^(MIS|MES)\./.test(String(lid));
+function adoptOwn(e){
+  try{
+    if (!e || e.kind !== "lex" || !e.p || !Array.isArray(e.p.own)) return e;
+    const L = LESSONS[e.lang] || (LESSONS[e.lang] = {}), l = Array.isArray(e.p.l) ? e.p.l : (e.p.l = []);
+    e.p.own.forEach(x => {
+      if (!Array.isArray(x) || !isOwnList(x[0])) return;
+      L[x[0]] = "Own list: " + (x[1] || String(x[0]).slice(4));
+      if (!l.some(q => q[0] === x[0])) l.push([x[0], x[2]||0, x[3]||0, x[4]||0, x[5]||0, null, null, null, null, null, null]);
+    });
+  }catch(err){}
+  return e;
+}
 function lessonLabel(lid, lang){
+  if (isOwnList(lid)) return esc((LESSONS[lang] && LESSONS[lang][lid]) || "Own list");
   const t = LESSONS[lang] && LESSONS[lang][lid];
   return t ? esc(lid) + " &middot; " + esc(t) : esc(lid);
 }
@@ -869,7 +885,7 @@ function decode(line){
   if(p.v!==1 && p.v!==2) throw new Error("unknown code version "+p.v);
   if(!p.n) p.n = "(no name)";
   if(!p.t) p.t = 0;
-  return Object.assign({}, FORMATS[hit], {prefix:hit, p:p});
+  return adoptOwn(Object.assign({}, FORMATS[hit], {prefix:hit, p:p}));
 }
 
 /* exam average out of the x:[[day,score,count],…] array */
@@ -897,7 +913,7 @@ function wellFormed(e){ return !!(e && e.kind && e.lang && e.p && typeof e.p ===
 function load(){
   try{
     const raw = localStorage.getItem(LS);
-    if(raw){ const o = JSON.parse(raw); if(o && Array.isArray(o.entries)){ o.entries = o.entries.filter(wellFormed); return o; } }
+    if(raw){ const o = JSON.parse(raw); if(o && Array.isArray(o.entries)){ o.entries = o.entries.filter(wellFormed); o.entries.forEach(adoptOwn); return o; } }
   }catch(e){}
   return {v:1, entries:[]};
 }
@@ -2330,7 +2346,7 @@ function profileModel(key){
         .sort((a,b)=>String(a[0]).localeCompare(String(b[0]),undefined,{numeric:true}))
         .forEach(r => {
           const t = LESSONS[g.lang] && LESSONS[g.lang][r[0]];
-          S.items.push({name: String(r[0]) + (t ? " · " + t : ""), ans: typeof r[4] === "number" ? r[4] : null,
+          S.items.push({name: isOwnList(r[0]) ? (t || "Own list") : String(r[0]) + (t ? " · " + t : ""), ans: typeof r[4] === "number" ? r[4] : null,
                         since: typeof r[6] === "number" ? r[6] : null, acc: r[3] != null ? r[3] : null,
                         mast: typeof r[5] === "number" ? r[5] : null, seen: r[1]||0, of: r[2]||0,
                         accC: r.length > 8 ? r[8] : null, accP: r.length > 9 ? r[9] : null});
@@ -3234,7 +3250,7 @@ window.addEventListener("beforeprint", () => {
    Only tasks recorded with "Make the link" count; work the student did of their
    own accord is not listed here (it is in the overview and the Word profile). ── */
 function itemTitle(kind, L, n){
-  if (kind === "lex"){ const t = LESSONS[L] && LESSONS[L][n]; return n + (t ? " · " + t : ""); }
+  if (kind === "lex"){ const t = LESSONS[L] && LESSONS[L][n]; return isOwnList(n) ? (t || "Own list") : n + (t ? " · " + t : ""); }
   const C = catOf(L); let i = -1;
   C.forEach((it, j) => { let f = it.f; try{ f = decodeURIComponent(f); }catch(e){} if (f === n) i = j; });
   return i >= 0 ? actName(i, L) : n.replace(/\.html?$/i, "").replace(/_/g, " ");
