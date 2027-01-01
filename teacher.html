@@ -3984,7 +3984,8 @@ function siteItems(site){
     const lex = Object.keys(L).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(lid => ({
       key:"l|" + lid, label:lid + " · " + L[lid], short:lid + " · " + L[lid], sub:"",
       group:"1 · Vocab — " + s.lexName + " · " + lid.split(".")[0]}));
-    const hub = catOf(s.lang).filter(it => !/^https?:/.test(it.f)).map(it => {
+    const hub = catOf(s.lang).filter(it => !it.r && !/^https?:/.test(it.f))      /* r: no longer on the menu */
+                .map(it => {
       let f = it.f; try{ f = decodeURIComponent(f); }catch(e){}
       return {key:"a|" + f, label:it.t, short:it.t, sub:it.u, group:"2 · Site — " + s.hubName + " · " + it.s + " · " + it.sn};
     });
