@@ -287,6 +287,17 @@ body.pmeasure table.ov th{position:static}
 <link rel="stylesheet" href="bba-mobile.css">
 <script src="bba-mobile.js" defer></script>
 <script src="bba-theme.js"></script>
+<style>#tModeWrap input[type=checkbox]{width:auto;flex:none;margin:0}</style>
+<style>
+#trackerLink{margin-left:auto;align-self:center;text-decoration:none}
+details.more{margin:6px 0 10px;font-size:.9rem;color:var(--ink-soft);line-height:1.55}
+details.more>summary{cursor:pointer;display:list-item;list-style:disclosure-closed inside;font-weight:600}
+details.more[open]>summary{list-style-type:disclosure-open}
+details.more ul{margin:6px 0 0;padding-left:20px}
+details.more li{margin:3px 0}
+#legendCard details.more{margin:0}
+@media print{#legendCard{display:none!important}}
+</style>
 </head>
 <body>
 <header class="site">
@@ -301,16 +312,11 @@ body.pmeasure table.ov th{position:static}
 </header>
 
 <main>
-  <p class="intro">One dashboard for A-Level French and Spanish. Each language has two sites:
-  <b>1 · Vocab</b> (Le Lexique / El Léxico) and <b>2 · Site</b> (the exam-practice hub). Students send progress codes
-  through the Form; bring them in under <b>Add codes &amp; settings</b>. <b>Click a student's name</b> for their full
-  profile and a Word copy for students, parents and carers. Everything is decoded in this browser: nothing is
-  uploaded, and no server ever sees a student name.</p>
-
   <nav class="tabs" id="tabs" role="tablist">
     <button role="tab" data-pane="paneOverview" class="on">Class overview</button>
     <button role="tab" data-pane="paneTask">Set a task</button>
     <button role="tab" data-pane="paneSetup">Add codes &amp; settings</button>
+    <a class="btn small" id="trackerLink" href="https://arkschools.sharepoint.com/sites/BolingbrokeLanguages/Shared%20Documents/Homework%20tracker.xlsx?web=1" target="_blank" rel="noopener" title="Opens the spreadsheet in SharePoint, for teachers who have access to it">Open the homework tracker ↗</a>
   </nav>
 
   <section class="pane" id="paneOverview">
@@ -338,52 +344,26 @@ body.pmeasure table.ov th{position:static}
   <div id="printBreakdown" class="print-only"></div>
   <div id="printFine" class="print-only"></div>
   <div class="card" id="legendCard" style="display:none">
-    <h2>Reading the tables</h2>
-    <p class="legend">
-      <b>Questions answered</b> is the key figure, counted from the day the student started. <b>About</b> — Progress codes sent before 12 October 2026 did not record the number of answers, so on the vocabulary sites that earlier work is estimated at about 20 questions for each practice session. Later work is counted exactly.
-            Recent work is shown on its own. <b>The task</b> — the newest task recorded under <b>Set a task</b> for the
-      student's language and class: lists or activities done out of those set, and questions answered since its start
-      date, worked out from the codes received before and after that date (it does not matter whether the student
-      clicked the link). A vocabulary list counts as done once every word has been written at least once since the start
-      and 70 % of them written correctly (the vocabulary site's own rule; for codes from before 6 November 2026, once
-      the list has had as many answers as it has words); an activity once it has been checked with a score, or every
-      question has an answer. "No code since" means nothing has been sent since the
-      task was set. <b>This month so far</b> — answers during the month.
-      <br><b>Exam-practice sites</b> are measured in activities, because each one is a whole task:
-      <b>Activities completed</b> — checked by the student with a score recorded (as on the site's own progress ring), or every question answered; <b>Activities started</b>
-      — at least one answer; <b>Questions answered</b> — the share of the questions in the activities started that
-      have an answer (codes sent before 12 October 2026 only record the questions answered correctly, so for those
-      the share may be higher).
-      <br><b>Comprehension</b> and <b>Production</b> (vocab) are kept apart: comprehension is understanding the word in
-      the target language and giving the English; production is writing it in the target language from the English —
-      the exam skill. Each is the percentage of answers in that direction that were correct. Codes sent before 18
-      October 2026 report the two together, shown as "both together". <b>Words mastered</b> — answered correctly at
-      reviews spread over three weeks or more, in production (main figure) and in comprehension (small). <b>Average best score</b>
-      (exam practice) is, for each activity attempted, the best score reached as a percentage of questions correct,
-      averaged over those activities. <b>Words mastered</b> — words answered correctly often enough to leave the
-      review cycle.
-      <br>Click any heading to sort by it. An amber row means the current task has nothing on it yet: <b>no code received since it was set</b>,
-      or <b>no answers on it</b>, as the task column says. A task counts as current from its start date until a week
-      after it was due (two weeks after it was set if it has no due date). Every other figure the
-      codes carry is in <b>Every figure, one column each</b> and in the downloads.
-    </p>
+    <details class="more"><summary>What do the figures mean?</summary><ul>
+      <li><b>Questions answered</b>: everything since the student started. “About” marks an estimate for work sent before 12 October 2026.</li>
+      <li><b>The task</b>: how much of the newest homework is done. A vocabulary list is done when every word has been written and 70 % are right. An activity is done when it has a score or every question has an answer.</li>
+      <li><b>Words mastered</b>: still right in reviews spread over at least three weeks. The large figure is writing the word, the small one is understanding it.</li>
+      <li><b>Average best score</b>: the best score in each activity tried, averaged.</li>
+      <li><b>Amber row</b>: nothing yet for the current task. A task is current until a week after its due date, or for two weeks if it has none.</li>
+      <li>Click a heading to sort by it.</li></ul></details>
   </div>
   </section>
 
   <section class="pane" id="paneTask" hidden>
   <div class="card" id="taskCard">
     <h2>Set this week's task</h2>
-    <p class="hint">Pick the language, tick what the class should do — vocabulary lists and A-Level site
-      activities together in one link — give the task a name and a date, and copy the link. Post it where you
-      post the site's address — Teams, the Class Notebook, an email. A student who clicks it is taken through
-      the tasks in order, vocabulary first and then the site, with a <b>Next</b> button at the bottom of the
-      screen; the task stays on their device until a newer link replaces it. Nothing to edit, nothing to upload.
-      Choose the class and post the link in that class's own channel: the link then also tells the site which
-      class the student is in, so nobody is asked, the code they send carries the class, and the roster below
-      splits by it.</p>
-    <p class="hint"><b>Prefer to see exactly what you post?</b> <i>Make a list of links</i> gives one plain link per list or
-      activity, one per line, under the task name — copy the box and paste it into Teams. <i>Start afresh</i> unticks
-      everything and clears the old homework your own test links left in this browser.</p>
+    <details class="more"><summary>How does this work?</summary><ul>
+      <li>One link holds all the lists and activities you tick. Students are taken through them in order.</li>
+      <li>Choose the class and post the link in that class's own channel: the results then arrive under the right class.</li>
+      <li>A newer link replaces the older task on the student's device.</li>
+      <li><b>Make a list of links</b> gives a separate link for each list or activity instead.</li>
+      <li><b>Start afresh</b> unticks everything and clears homework that your test links left in this browser.</li></ul></details>
+    
     <div class="task-tabs" id="taskTabs"></div>
     <div class="task-form">
       <div class="wide"><label for="tLabel">Task name — what the student sees</label>
@@ -395,13 +375,18 @@ body.pmeasure table.ov th{position:static}
       <div><label for="tSince">Counts from</label><input id="tSince" type="date"></div>
       <div class="wide" id="tModeWrap"><label>How the vocabulary lists are practised</label>
         <div style="display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:6px;font-size:.9rem">
-          <label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="checkbox" id="tRead" checked> Reading first (into English), word by word until recognised</label>
-          <label style="font-weight:400;display:flex;gap:6px;align-items:center;color:var(--ink-soft)"><input type="checkbox" checked disabled> Writing (into the target language) — always; a list is done once every word has been written and 70 % written correctly</label>
+          <label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="checkbox" id="tRead" checked> Reading first (into English)</label>
+          <label style="font-weight:400;display:flex;gap:6px;align-items:center;color:var(--ink-soft)"><input type="checkbox" checked disabled> Writing (into the target language), always</label>
           <label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="checkbox" id="tDict"> Listening (dictation)</label>
         </div></div>
       <div class="wide" id="tNoteWrap"><label for="tNote">One line for the student (optional)</label>
         <input id="tNote" placeholder="e.g. Bring your score to Thursday's lesson"></div>
     </div>
+    <div class="task-form" id="tOwnWrap" style="margin-top:12px"><div class="wide">
+      <button class="btn" type="button" id="tOwnBtn">Add a list of your own</button>
+      <span class="hint" id="tOwnMsg" role="status" style="margin-left:8px"></span>
+      <div id="tOwnBox" hidden style="margin-top:10px;border:1.5px solid var(--muted);border-radius:8px;overflow:hidden"><iframe id="tOwnFrame" title="Make your own list" style="display:block;width:100%;height:640px;border:0"></iframe></div>
+    </div></div>
     <div class="task-filter"><input id="tFilter" type="search" placeholder="Filter the list…" aria-label="Filter activities"></div>
     <div class="task-list" id="tList"></div>
     <div class="btn-row">
@@ -416,7 +401,7 @@ body.pmeasure table.ov th{position:static}
       <p class="hint" id="tSendMsg" style="margin:6px 0 0"></p>
     </div>
     <div class="task-out hidden" id="tBatchOut">
-      <p class="hint" style="margin:0 0 6px">One line per list or activity, in order — vocabulary first. Copy the whole box and paste it into the Teams post: Teams turns every address into a link. Each link opens that list or activity directly. These links carry no class and no reading/dictation setting — use <i>Make the link</i> when you need those.</p>
+      <p class="hint" style="margin:0 0 6px">Copy the whole box and paste it into Teams. These links do not carry the class or the choice of reading and dictation.</p>
       <textarea class="code batch" id="tBatchText" readonly spellcheck="false"></textarea>
       <div class="btn-row">
         <button class="btn primary" id="tBatchCopy">Copy all the lines</button>
@@ -438,9 +423,7 @@ body.pmeasure table.ov th{position:static}
   </div>
   <div class="card" id="taskRecCard">
     <h2>Tasks recorded</h2>
-    <p class="hint">Every link made above is recorded here and shared with the roster. The Class overview measures
-      each student against the newest task for their language and class whose start date has passed — from their
-      codes, whether or not they clicked the link. Remove a task here if it was made by mistake.</p>
+    <p class="hint">Made one by mistake? Remove it with ×.</p>
     <div id="taskRecords"></div>
   </div>
   </section>
@@ -448,11 +431,7 @@ body.pmeasure table.ov th{position:static}
   <section class="pane" id="paneSetup" hidden>
   <div class="card">
     <h2>Import the Forms responses</h2>
-    <p class="hint">In Microsoft Forms choose <b>Open in Excel</b> and drop the Excel file that downloads straight
-      here — no need to save it as CSV. A CSV still works too, whichever separator and character set your
-      Excel used. Every code in the sheet is picked up, and each one keeps the school email beside it, so
-      one student is one row however they typed their name. Re-dropping a newer export later only adds
-      what's new, so this is safe to repeat each half-term.</p>
+    <p class="hint">In Microsoft Forms choose <b>Open in Excel</b>, then drop that file here. You can repeat this whenever you like: only new results are added.</p>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop the Forms export here, or press Enter to choose a file">
       <b>Drop the Forms export here</b>
       <span>or click to choose a file · .xlsx, .csv, .txt, .tsv</span>
@@ -463,13 +442,8 @@ body.pmeasure table.ov th{position:static}
 
   <div class="card">
     <h2>Paste codes</h2>
-    <p class="hint">Accepts <code>LEXFR2.</code> <code>LEXFR1.</code> <code>LEXES2.</code> <code>LEXES1.</code> <code>LEXKSFR2.</code> <code>LEXKSES2.</code>
-      <code>DOSFR3.</code> <code>DOSES3.</code> <code>DOSFR2.</code> <code>DOSFR1.</code> <code>DOSES2.</code> <code>DOSES1.</code>.</p>
-    <p class="hint"><b>Paste the whole thing.</b> Select the code column in the Forms summary workbook — or the
-      whole sheet, headings, timestamps, email addresses and all — and paste it here. Codes are found wherever
-      they sit, in any column order, so nothing needs tidying first and a weekly copy is one action. Several
-      codes from the same student over time are welcome: the newest is shown, with the change since the
-      previous one, and a code already in the roster is skipped rather than counted twice.</p>
+    
+    <p class="hint">Paste one code, or the whole sheet: the codes are found wherever they are, and none is counted twice.</p>
     <textarea class="code" id="codes" spellcheck="false"
       placeholder="LEXFR2.eyJ2IjoyLCJuIjo…&#10;DOSFR1.eyJ2IjoxLCJuIjo…&#10;LEXES2.eyJ2IjoyLCJuIjo…"></textarea>
     <div class="btn-row">
@@ -487,14 +461,9 @@ body.pmeasure table.ov th{position:static}
 
   <div class="card" id="classCard">
     <h2>Classes</h2>
-    <p class="hint">One student per line: the name as first name and surname initial, then <code>=</code>, then the
-      class. The class appears in the Class column, in the class buttons above the tables and on the profiles,
-      whatever the student's code says. Give yourself and colleagues who test the sites the class
-      <code>teacher</code>: staff are then left out of the overview, the printout and the Word profiles. Spaces, capitals and accents do not matter: <code>CharbelA</code>,
-      <code>Charbel A</code> and <code>charbel a.</code> are the same student. A full name works too and is
-      shortened to the first name and initial.</p>
+    <p class="hint">One student per line: <code>LeoC = Y13FR</code>. Give staff the class <code>teacher</code> to leave them out.</p>
     <textarea class="code" id="classAssign" spellcheck="false" style="min-height:120px"
-      placeholder="CharbelA = teacher&#10;ImogenH = Y13FR&#10;JosephC = Y13SP&#10;BiancaF = Y12SP"></textarea>
+      placeholder="AnaB = teacher&#10;LeoC = Y13FR&#10;MiaD = Y13SP&#10;NoahE = Y12SP"></textarea>
     <div class="btn-row">
       <button class="btn primary" id="btnClassAssign">Apply classes</button>
     </div>
@@ -504,11 +473,7 @@ body.pmeasure table.ov th{position:static}
 
   <div class="card" id="shareCard">
     <h2>Share the roster with the department</h2>
-    <p class="hint">The roster lives in this browser, so a colleague opening the dashboard sees their own.
-      Point every teacher at the same OneDrive-synced folder and the file in it becomes the shared one.
-      Nothing is ever overwritten: each sync reads what is there, merges it with what is here, and writes
-      the union back, so two people working on the same afternoon combine rather than clobber.
-      <b>Chrome and Edge only.</b></p>
+    <p class="hint">Choose the same synced OneDrive folder on each teacher's computer. The results are combined, and nothing is overwritten. Chrome and Edge only.</p>
     <div class="btn-row">
       <button class="btn primary" id="btnShare">Choose the shared folder</button>
       <span id="shareOn" style="display:none">
@@ -521,21 +486,13 @@ body.pmeasure table.ov th{position:static}
 
   <div class="card" id="identCard">
     <h2>Identities</h2>
-    <p class="hint"><b>Most of the time you will not need this.</b> A file exported from the Form carries each
-      student's school email beside their code, and that is what the roster groups on — so
-      <code>Toby</code>, <code>Toby G</code> and <code>(sans nom)</code> from one address are already one
-      student, named from the register. This box is for the leftovers: codes pasted with no email beside
-      them, or a student who sent from two different addresses.</p>
-    <p class="hint">The same student rarely spells themselves the same way twice — <code>ÇA</code>, <code>C Ackermann</code>,
-      <code>CAC</code>, <code>2435</code>. The page cannot know those are one person, so you state it here.
-      Left of the <code>=</code>, the identity — the candidate number where you have one. Right of it, the
-      name you want to read in the tables, then any other spellings, separated by <code>|</code>.</p>
-    <p class="hint"><b>Lines that end in the same name are one student.</b> So writing to the
-      first-name-and-initial convention, one line per spelling, works as you would expect:
-      <code>ÇA = Charbel A</code> on one line and <code>c Ackermann = Charbel A</code> on the next give
-      a single <i>Charbel A</i>, not two.</p>
+    <p class="hint">Only needed when one student appears twice.</p>
+    <details class="more"><summary>How do I join two names?</summary><ul>
+      <li>Write one line: <code>2435 = Sophie K | S Kowalski | SKO</code>. First the candidate number or any spelling, then the name you want to read, then the other spellings.</li>
+      <li>Lines with the same name after = are one student.</li>
+      <li><b>Suggest merges</b> looks for likely pairs.</li></ul></details>
     <textarea class="code" id="aliases" spellcheck="false" style="min-height:92px"
-      placeholder="2435 = C Ackermann | ÇA | CAC | Charbel Ackermann&#10;4417 = Sophie K. | S Kowalski | SKO"></textarea>
+      placeholder="2435 = Ana B | Anna B | AB&#10;4417 = Sophie K. | S Kowalski | SKO"></textarea>
     <div class="btn-row">
       <button class="btn primary" id="btnAliases">Apply identities</button>
       <button class="btn ghost" id="btnSuggest">Suggest merges</button>
@@ -556,7 +513,7 @@ body.pmeasure table.ov th{position:static}
       how a name that arrived without a number gets one. Nothing is attached until you press the button
       at the bottom.</p>
     <textarea class="code" id="classList" spellcheck="false" style="min-height:104px"
-      placeholder="2435  Charbel Ackermann&#10;3190  Herbert Karajan&#10;4417  Sophie Kowalski"></textarea>
+      placeholder="2435  Ana Blanco&#10;3190  Leo Costa&#10;4417  Sophie Kowalski"></textarea>
     <p class="hint" style="margin:7px 0 0">One student per line. Number and name in either order,
       separated by a tab, two spaces, a comma, a semicolon or <code>=</code> — so a column pair pasted
       straight out of a spreadsheet works.</p>
@@ -575,9 +532,7 @@ body.pmeasure table.ov th{position:static}
 </main>
 
 <footer class="site">
-  Codes carry aggregate statistics only — no answers, no free text. Decoded locally in this browser; no server, no upload.
-  These are snapshots a student chose to send, not live monitoring. The roster is stored in this browser only:
-  clearing site data, or opening the page on another machine, starts it empty — use the backup button to move it.
+  The results stay in this browser. Use “Back up roster” before you change computer.
 </footer>
 
 <script>
@@ -673,7 +628,7 @@ function adoptOwn(e){
     e.p.own.forEach(x => {
       if (!Array.isArray(x) || !isOwnList(x[0])) return;
       L[x[0]] = "Own list: " + (x[1] || String(x[0]).slice(4));
-      if (!l.some(q => q[0] === x[0])) l.push([x[0], x[2]||0, x[3]||0, x[4]||0, x[5]||0, null, null, null, null, null, null]);
+      if (!l.some(q => q[0] === x[0])) l.push([x[0], x[2]||0, x[3]||0, x[4]||0, x[5]||0, null, null, x[6] ? x[7]||0 : null, null, null, x[6] || null]);
     });
   }catch(err){}
   return e;
@@ -732,7 +687,7 @@ const GROUPS = [
   {kind:"lex",lang:"KSES",sec:"KS", title:"KS3 & KS4 Spanish · Vocab (not A-Level)",        sheet:"KS3-4 Spanish Vocab",tag:"LEXKSES"}
 ];
 const SECTIONS = {FR:"French A-Level", ES:"Spanish A-Level",
-                  KS:"KS3 & KS4 vocabulary — not A-Level, not used for this teaching"};
+                  KS:"KS3 & KS4 vocabulary"};
 const LS = "bba-teacher-roster-v1";
 
 /* ============================================================
@@ -3990,11 +3945,39 @@ function renderTaskCls(){
     b.addEventListener("click", ()=>{ taskCls = v; renderTaskCls(); renderTaskList(); });
     box.appendChild(b);
   });
-  $("#tClsHint").textContent = isKS(taskSite)
-    ? "Pick your group — the lists narrow to its year, and every code that class sends back carries the group's name."
-    : "The group's name rides in every code that class sends back, and shows in the Class column of the tracking sheet.";
+  $("#tClsHint").textContent = isKS(taskSite) && !taskCls ? "Choose the class to see only its lists." : "";
+}
+/* LISTS OF THE TEACHER'S OWN, as a part of the homework. "Make your own list" on the
+   vocabulary sites keeps each list in this browser (same address, same storage); the words
+   themselves travel inside the homework link (?own=…), in front of ?task=…, and the sites
+   read both. A link carries one such list. */
+function ownStore(site){ const L = TASK_SITES[site].lang; return "own-lists-" + (isKS(site) ? "ks-" : "") + L.slice(-2).toLowerCase() + ":v1"; }
+function ownLists(site){
+  try{
+    const u = TASK_SITES[site].lang.slice(-2) === "FR" ? "MES." : "MIS.", a = JSON.parse(localStorage.getItem(ownStore(site)) || "[]");
+    return (Array.isArray(a) ? a : []).filter(l => l && l.i && Array.isArray(l.w) && l.w.length).map(l => ({id:u + l.i, i:String(l.i), t:String(l.t || "My list"), w:l.w}));
+  }catch(e){ return []; }
+}
+function ownCode(l){ return squeeze(l.i + "\n" + l.t + "\n" + l.w.map(r => r[0] + "\t" + r[1]).join("\n")); }
+function ownKey(site, id){ return (TASK_SITES[site].kind === "seq" ? "l|" : "") + id; }
+function isOwnKey(k){ return isOwnList(String(k).replace(/^l\|/, "")); }
+function ownItems(site){
+  if (!/^(seq|lex)$/.test(TASK_SITES[site].kind)) return [];
+  return ownLists(site).map(l => {
+    const L = LESSONS[TASK_SITES[site].lang] || (LESSONS[TASK_SITES[site].lang] = {}); L[l.id] = "Own list: " + l.t;
+    return {key:ownKey(site, l.id), label:l.t, short:l.t, sub:l.w.length + (l.w.length === 1 ? " word" : " words"), group:"Your own lists (one for each homework)"};
+  });
+}
+/* the chosen list of the teacher's own, if there is one */
+function ownChosen(){ const k = chosen().filter(isOwnKey)[0]; return k ? ownLists(taskSite).filter(l => ownKey(taskSite, l.id) === k)[0] || null : null; }
+function ownAlone(){                       /* without a class, the tracker could not tell whose homework it is */
+  if (!isKS(taskSite) || taskCls || !ownChosen() || chosen().length > 1) return false;
+  alert("Choose the class first: this homework is only a list of your own, so the tracker cannot tell which classes it is for."); return true;
 }
 function taskItems(site){
+  return ownItems(site).concat(siteItems(site).filter(it => !isOwnKey(it.key)));
+}
+function siteItems(site){
   const s = TASK_SITES[site];
   if (s.kind === "seq"){
     const L = LESSONS[s.lang] || {};
@@ -4039,7 +4022,7 @@ function renderTaskTabs(){
     }
     const b = document.createElement("button");
     b.textContent = TASK_SITES[k].title; b.className = k===taskSite ? "on" : "";
-    b.addEventListener("click", ()=>{ taskSite = k; taskPicked = {}; $("#tFilter").value = ""; renderTaskTabs(); renderTaskCls(); renderTaskList(); });
+    b.addEventListener("click", ()=>{ taskSite = k; taskPicked = {}; ownClose(); $("#tFilter").value = ""; renderTaskTabs(); renderTaskCls(); renderTaskList(); });
     box.appendChild(b);
   });
   $("#tLabel").placeholder = "e.g. " + TASK_SITES[taskSite].ex;
@@ -4084,6 +4067,34 @@ function filterTaskList(){
     g.style.display = any ? "" : "none";
   });
 }
+/* the page "Make your own list" opens here, inside the task form */
+function ownSay(t){ $("#tOwnMsg").textContent = t; }
+function ownClose(){ const b = $("#tOwnBox"); if (!b || b.hidden) return; b.hidden = true; $("#tOwnFrame").removeAttribute("src"); $("#tOwnBtn").textContent = "Add a list of your own"; }
+function ownOpen(){
+  if (!$("#tOwnBox").hidden){ ownClose(); return; }
+  const f = $("#tOwnFrame"), site = taskSite, url = TASK_SITES[site].base + "make-list.html";
+  ownSay(""); $("#tOwnBtn").textContent = "Close"; $("#tOwnBox").hidden = false;
+  f.onload = function(){
+    if (!f.getAttribute("src")) return;
+    let d = null; try{ d = f.contentDocument; }catch(e){}
+    const make = d && d.getElementById("make");
+    if (!make){ ownClose(); window.open(url, "_blank", "noopener"); ownSay("The page has opened in a new tab. Create your list there, then come back here: it will be in the list below."); return; }
+    const st = d.createElement("style"); st.textContent = "header.site,main>h2,main>.lede,#try,#out,#bba-theme-btn{display:none!important}main{padding-top:12px!important}"; d.head.appendChild(st);
+    const h = d.querySelector("#step3 h3"); if (h) h.textContent = "3 · Add it to the homework";
+    make.textContent = "Add this list to the homework";
+    make.addEventListener("click", () => setTimeout(() => {
+      const l = ownLists(site)[0]; if (!l || site !== taskSite) return;
+      rememberTicks(); chosen().filter(isOwnKey).forEach(k => { delete taskPicked[k]; });
+      taskPicked[ownKey(site, l.id)] = 1; $("#tFilter").value = ""; ownClose(); renderTaskList(); $("#tList").scrollTop = 0;
+      ownSay("“" + l.t + "” (" + l.w.length + (l.w.length === 1 ? " word" : " words") + ") is ticked below. Now tick the other lists."); $("#tOwnWrap").scrollIntoView({block:"start"});
+    }, 0));
+    const cut = d.getElementById("divide");
+    if (cut) cut.addEventListener("click", () => setTimeout(() => { rememberTicks(); $("#tFilter").value = ""; ownClose(); renderTaskList(); $("#tList").scrollTop = 0; ownSay("Your table is now several shorter lists. Tick the one you want below."); $("#tOwnWrap").scrollIntoView({block:"start"}); }, 0));
+  };
+  f.src = url;
+}
+/* a list made, changed or removed in another tab appears here as well */
+window.addEventListener("storage", ev => { if (ev.key === ownStore(taskSite) && $("#tOwnBox").hidden){ rememberTicks(); renderTaskList(); } });
 function rememberTicks(){
   $("#tList").querySelectorAll("input").forEach(i => {
     if (i.checked) taskPicked[i.value] = 1; else delete taskPicked[i.value];
@@ -4099,6 +4110,8 @@ function makeTask(){
   const label = $("#tLabel").value.trim();
   if (!label){ alert("Give the task a name — it is what the student sees."); $("#tLabel").focus(); return; }
   if (!keys.length){ alert("Tick at least one " + (s.kind==="lex" ? "list" : "activity or list") + "."); return; }
+  if (ownAlone()) return;
+  const mine = ownChosen();
   const o = {label:label, since:$("#tSince").value || new Date().toISOString().slice(0,10), due:$("#tDue").value || "", t:Date.now()};
   if (taskCls) o.cls = taskCls;
   /* the teacher's choice of skills, only when it differs from the default (reading on, dictation off) */
@@ -4125,11 +4138,11 @@ function makeTask(){
     if (!lessons.length) base = s.hub;
   }
   else if (s.kind === "dos"){ o.items = keys; const n = $("#tNote").value.trim(); if (n) o.note = n; }
-  else o.lessons = keys;
-  const link = base + "?task=" + b64url(JSON.stringify(o));
+  else o.lessons = keys.filter(isOwnKey).concat(keys.filter(k => !isOwnKey(k)));      /* the teacher's own list opens first */
+  const link = base + "?" + (mine ? "own=" + ownCode(mine) + "&" : "") + "task=" + b64url(JSON.stringify(o));
   $("#tLink").value = link; $("#tOpen").href = link;
   const line = "window.ASSIGNMENT = " + JSON.stringify(Object.assign({}, o, {t:undefined})).replace(/,"t":null|"t":null,?/,"") + ";";
-  $("#tLine").value = s.kind === "seq" ? "// A two-site sequence lives only in the link — post the link." : line;
+  $("#tLine").value = s.kind === "seq" ? "// A two-site sequence lives only in the link — post the link." : mine ? "// A list of your own lives only in the link — post the link." : line;
   $("#tOut").classList.remove("hidden"); $("#tBatchOut").classList.add("hidden");
   const all = savedTasks(); all[taskSite] = o; try{ localStorage.setItem(TASK_LS, JSON.stringify(all)); }catch(e){}
   recordTask(taskSite, o);
@@ -4137,7 +4150,7 @@ function makeTask(){
     ? " — the student is taken through " + keys.length + " task" + (keys.length>1?"s":"") + " in order, vocabulary first, with a Next button"
     : "";
   $("#tNow").innerHTML = "Link made for <b>" + esc(label) + "</b>" + steps + (taskCls ? " · " + taskCls + " — post it in that class's channel only; it also tells the site which class the student is in" : " · everyone") + " · " + keys.length + " item" + (keys.length>1?"s":"") + (o.due ? " · due " + esc(o.due) : "") + ". Post it where the class will see it.";
-  if (link.length > 1800) $("#tNow").innerHTML += " <span style='color:var(--or)'>This link is long (" + link.length + " characters); some chat tools cut long links, so keep the name short or tick fewer items.</span>";
+  if (link.length > 1800) $("#tNow").innerHTML += " <span style='color:var(--or)'>This link is long (" + link.length + " characters); some chat tools cut long links, so " + (mine ? "post it in Teams rather than by email, or use fewer words of your own" : "keep the name short or tick fewer items") + ".</span>";
 }
 /* ── A LIST OF LINKS, ONE PER LINE ──────────────────────────────────
    The transparent alternative to the one-link task: every ticked list or
@@ -4156,6 +4169,8 @@ function makeBatch(){
   all.forEach((x, i) => pos[x.key] = i);
   const ks = keys.filter(k => k in pos).sort((a, b) => pos[a] - pos[b]);
   const clear = $("#tBatchClear").checked;
+  if (ownAlone()) return;
+  const mine = ownChosen();
   const lexBase = s.kind === "seq" ? s.base : (s.kind === "lex" ? s.base : null);
   const hubBase = s.kind === "seq" ? s.hub : (s.kind === "dos" ? s.base : null);
   const lessons = [], items = [], lines = [];
@@ -4166,7 +4181,7 @@ function makeBatch(){
     else if (s.kind === "dos"){ kind = "a"; id = k; }
     else { kind = "l"; id = k; }
     let url;
-    if (kind === "l"){ lessons.push(id); url = lexBase + "?l=" + encodeURIComponent(id) + (clear ? "&task=none" : ""); }
+    if (kind === "l"){ lessons.push(id); url = lexBase + (mine && mine.id === id ? "?own=" + ownCode(mine) : "?l=" + encodeURIComponent(id)) + (clear ? "&task=none" : ""); }
     else { items.push(id); url = hubBase + encodeURI(id); }
     lines.push((lines.length + 1) + " · " + stepTitle(it.short || it.label) + " — " + url);
   });
@@ -4206,7 +4221,7 @@ function startFresh(){
     if (localStorage.getItem("bba-seq-v1") !== null){ localStorage.removeItem("bba-seq-v1"); n++; }
     localStorage.removeItem(TASK_LS);
   }catch(e){}
-  taskPicked = {}; taskCls = "";
+  taskPicked = {}; taskCls = ""; ownClose();
   ["#tLabel", "#tNote", "#tDue", "#tFilter"].forEach(q => { const el = $(q); if (el) el.value = ""; });
   $("#tSince").value = new Date().toISOString().slice(0,10);
   $("#tOut").classList.add("hidden"); $("#tBatchOut").classList.add("hidden");
@@ -4402,7 +4417,14 @@ async function useDir(h, loud){
   $("#tSince").value = new Date().toISOString().slice(0,10);
   renderTaskTabs(); renderTaskList(); renderTaskCls();
   $("#tFilter").addEventListener("input", filterTaskList);
-  $("#tList").addEventListener("change", ()=>{ rememberTicks(); countTask(); });
+  $("#tList").addEventListener("change", ev=>{
+    if (ev.target.checked && isOwnKey(ev.target.value)){
+      let n = 0;
+      $("#tList").querySelectorAll("input:checked").forEach(i => { if (i !== ev.target && isOwnKey(i.value)){ i.checked = false; n++; } });
+      if (n) ownSay("One list of your own for each homework: the other one is no longer ticked.");
+    }
+    rememberTicks(); countTask(); });
+  $("#tOwnBtn").addEventListener("click", ownOpen);
   $("#tMake").addEventListener("click", makeTask);
   $("#tClearLink").addEventListener("click", ()=>{
     const link = TASK_SITES[taskSite].base + "?task=none";
